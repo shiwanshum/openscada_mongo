@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <!-- <meta http-equiv="refresh" content="0" /> -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>OpenSCADA</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="all,follow">
+    <!-- Bootstrap CSS-->
+    <link rel="stylesheet" href="{% static " vendor/DataTables/datatables.css" %}" />
+    <link rel="stylesheet" href="{% static " vendor/bootstrap/css/bootstrap.min.css"%}"/> <!-- Font Awesome CSS-->
+    <link rel="stylesheet" href="{% static " vendor/font-awesome/css/font-awesome.min.css"%}"/> <!-- Fontastic Custom icon font-->
+    <!-- <link rel="stylesheet" href="{%static "css/fontastic.css"%}"/> -->
+    <!-- Google fonts - Roboto -->
+    <link rel="stylesheet" href="{% static " css/fonts.css"%}"/> <!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700"> -->
+    <!-- jQuery Circle-->
+    <link rel="stylesheet" href="{% static " css/grasp_mobile_progress_circle-1.0.0.min.css"%}"/> <!-- Custom Scrollbar-->
+    <link rel="stylesheet" href="{% static " vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css"%}"/> <link rel="stylesheet" href="{% static " vendor/hullaballo/css/alert.css"%}"/> <link rel="stylesheet" href="{% static " vendor/hullaballo/css/style.css"%}"/> <link rel="stylesheet" href="{% static " scada_css/pump_css/bas.css"%}"/> <!-- theme stylesheet-->
+    <link rel="stylesheet" href="{% static " css/custom.css"%}"/> <link rel="stylesheet" href="{%static " css/style.blue.css" id="theme-stylesheet" %}" />
+    <!-- Custom stylesheet - for your changes-->
+    <!-- Favicon-->
+    <link rel="shortcut icon" href="{% static " img/favicon.ico"%}"/> <!-- Tweaks for older IEs-->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script><![endif]-->
+    {#
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.0/css/all.css" integrity="sha384-lKuwvrZot6UHsBSfcMvOkWwlCMgc0TaWr+30HWe3a4ltaBwTZhyTEggF5tJv8tbt" crossorigin="anonymous"> #}
+</head>
+
+<body>
+    <style media="screen">
+        .goog-te-banner-frame.skiptranslate {
+        display: none !important;
+      }
+    </style>
+    <!-- Side Navbar -->
+    <nav class="side-navbar shrink">
+        <div class="side-navbar-wrapper">
+            <!-- Sidebar Header    -->
+            <div class="sidenav-header d-flex align-items-center justify-content-center">
+                <!-- User Info-->
+                <div class="sidenav-header-inner text-center"><img src="{%static " img/tss.png" alt="person" class="img-fluid rounded-circle" %}" />
+                    <h2 class="h5">Taikisha Paint Shop</h2><span>Aluminium Wheel Shop</span>
+                </div>
+                <!-- Small Brand information, appears on minimized sidebar-->
+                <div class="sidenav-header-logo"><a href="" class="brand-small text-center"><img width="1" height="1" src="{%static " img/tss.png" alt="person" %}" /></a></div>
+            </div>
+            <!-- Sidebar Navigation Menus-->
+            <div class="main-menu">
+                <h5 class="sidenav-heading">Screens</h5>
+                <ul id="side-main-menu" class="side-menu list-unstyled">
+                    <li><a href="{%url 'Dashboard:index' %}"> <i class="fa fa-home"></i>Home </a></li>
+                    <li><a href="#exampledropdownDropdown" aria-expanded="false" data-toggle="collapse"> <i class="fa fa-industry"></i>Facilities</a>
+                        <ul id="exampledropdownDropdown" class="collapse list-unstyled ">
+                            <li><a href="{%url 'PlantMimics:Overview' %}">Plant Overview</a></li>
+                            <li><a href="{%url 'pretreatment_data:PTOverview' %}">Pre-Treatment Overview</a></li>
+                            <li><a href="{%url 'PlantMimics:OvenOverview' %}">Oven Overview</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="{% url 'alarm:currentalarms' %}"><i class="fa fa-exclamation-triangle"></i>Alarms</a></li>
+                    <li><a href="{% url 'reports:plantreport' %}"> <i class="fa fa-bar-chart"></i> OEE Reports</a></li>
+                    <li><a href="{% url 'alarm:MtbfVsMttr' %}"> <i class="fa fa-bar-chart"></i> MTTR & MTBF</a></li>
+                    <li><a href="{% url 'documents:documents' %}"> <i class="fa fa-file" aria-hidden="true"></i> Document</a></li>
+                    <li><a href="{% url 'quality:quality' %}"> <i class="fa fa-check-circle" aria-hidden="true"></i> Quality</a></li>
+                    <!-- <li><a href="login.html"> <i class="icon-interface-windows"></i>Login page                             </a></li>
+            <li> <a href="#"> <i class="icon-mail"></i>Demo
+                <div class="badge badge-warning">6 New</div></a></li> -->
+                    {% if user.is_superuser %}
+                    <li><a href="#equip" aria-expanded="false" data-toggle="collapse"> <i class="fa fa-gear"></i>Settings</a>
+                        <ul id="equip" class="collapse list-unstyled ">
+                            <li><a href="{% url 'TagDatabase:taginsert' %}">Tag Configurations</a></li>
+                            <li><a href="{% url 'alarm:alarminsert' %}">Alarm Configurations</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/logout"> <i class="fa fa-sign-out"></i>Logout</a></li>
+                    <!-- <li><a href="{%url 'TagDatabase:taginsert' %}"><i class="fa fa-gear"></i>Settings</a>
+            <ul id="equip" class="collapse list-unstyled ">
+              <li><a href="{% url 'TagDatabase:taginsert' %}">Tag Configurations</a></li>
+              <li><a href="{% url 'alarm:alarminsert' %}">Alarm Configurations</a></li>
+
+            </ul>
+             </li> -->
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="page active">
+        <!-- navbar-->
+        <header class="header">
+            <nav class="navbar">
+                <div class="container-fluid">
+                    <div class="navbar-holder d-flex align-items-center justify-content-between">
+                        <div class="navbar-header"><a id="toggle-btn" href="#" class="menu-btn"><i class="fa fa-bars"> </i></a>
+                            <a href="" class="navbar-brand">
+                                <div class="brand-text d-none d-md-inline-block"><span></span><strong class="text-primary">openscada</strong></div>
+                            </a>
+                            <div class="slogan">
+                                <p style="color:#2b90d9;font-size:21px;font-style: italic;font-weight:500;">顧客 第一 Customer first</p>
+                                <!-- <img src="{%static "img/mahindra.png" alt="person" %}" style="width:100%;"> -->
+                            </div>
+                        </div>
+                        <ul id="clock" class="nav-menu list-unstyled d-flex flex-md-row align-items-md-center ">
+                            <!-- Notifications dropdown-->
+                            <!-- Languages dropdown    -->
+                            <li class="nav-item dropdown">
+                                <a id="languages" rel="nofollow" data-target="#" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link language dropdown-toggle" style="color:#2b90d9;">
+                                    <img src=""><span class="d-none d-sm-inline-block notranslate">Change Language</span></a>
+                                <ul aria-labelledby="languages" class="dropdown-menu">
+                                    <li><a rel="nofollow" href="#googtrans(en|en)" class="dropdown-item lang-es lang-select" data-lang="en"> <img src="{% static " img/flags/16/GB.png" alt="English" %}"><span class="notranslate">&nbsp;&nbsp;&nbsp;&nbsp; English</span></a></li>
+                                    <li><a rel="nofollow" href="#googtrans(en|ja)" class="dropdown-item lang-es lang-select" data-lang="ja"> <img src="{% static " img/flags/16/JP.png" alt="English" class="mr-2" %}"><span class="notranslate">&nbsp;&nbsp;&nbsp;&nbsp; Japanese</span></a></li>
+                                    <li><a rel="nofollow" href="#googtrans(en|de)" class="dropdown-item lang-es lang-select" data-lang="de"> <img src="{% static " img/flags/16/DE.png" alt="English" class="mr-2" %}"><span class="notranslate">&nbsp;&nbsp;&nbsp;&nbsp; German</span></a></li>
+                                </ul>
+                            </li>
+                            <!-- Log out-->
+                            <!-- <ul class="datetime" >
+
+
+                <li id="time"  class="date" ></li>
+                <li id="date" class="time" ></li>
+                  </ul> -->
+                        </ul>
+                        <div class="username">
+                            <span><i class="fa fa-user"></i> {{request.user.first_name}} {{request.user.last_name}}</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        {% block body_block %}
+        {% endblock %}
+    </div>
+    <script type="text/javascript">
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({ pageLanguage: 'en', layout: google.translate.TranslateElement.FloatPosition.TOP_LEFT }, 'google_translate_element');
+    }
+
+    function triggerHtmlEvent(element, eventName) {
+        var event;
+        if (document.createEvent) {
+            event = document.createEvent('HTMLEvents');
+            event.initEvent(eventName, true, true);
+            element.dispatchEvent(event);
+        } else {
+            event = document.createEventObject();
+            event.eventType = eventName;
+            element.fireEvent('on' + event.eventType, event);
+        }
+    }
+
+    jQuery('.lang-select').click(function() {
+        var theLang = jQuery(this).attr('data-lang');
+        jQuery('.goog-te-combo').val(theLang);
+        // event.preventDefault();
+        // window.location  = location.href.replace(location.hash,"");
+        //alert(jQuery(this).attr('href'));
+        // window.location = jQuery(this).attr('href');
+        location.reload();
+
+    });
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+
+</html>

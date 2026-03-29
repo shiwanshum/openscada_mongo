@@ -1,0 +1,120 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block style_block%}
+
+{% compress css %}
+<link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+{% endcompress %}
+{% compress css %}
+<link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css"%}">
+{% endcompress %}
+{% endblock %}
+{% block body_block %}
+<div class="row p-t-20">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Create Maintenance Activity</h4>
+                <!-- <h6 class="card-subtitle">Export data to Copy, CSV, Excel, PDF & Print</h6> -->
+                <div class="table-responsive">
+                    <table id="example23" class="display responsive nowrap dataTable no-footer dtr-inline " cellspacing="0" width="100%">
+                        <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                            <tr>
+                              <th class="text-center" scope="col">MAINTENANCE ACTIVITIES</th>
+                              <th class="text-center" scope="col">DAILY</th>
+                              <th class="text-center" scope="col">WEEKLY</th>
+                              <th class="text-center" scope="col">MONTHLY</th>
+                              <th class="text-center" scope="col">YEARLY</th>
+                              <th class="text-center" scope="col">Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                              <form class="" action="." method="post">
+                                {% csrf_token %}
+                                <td class="text-center">
+                                  <input type="text" class="form-control form-control-success" id="inputSuccess1" name="activity" required>
+                                  <!-- <input type="text" class="form-control form-control-success" name="id" hidden value=""> -->
+                                </td>
+                                <td class="text-center"><div class="switch"><label><input type="checkbox" checked name="checks" value="daily"><span class="lever"></span></label></div></td>
+                                <td class="text-center"><div class="switch"><label><input type="checkbox" name="checks" value="weekly"><span class="lever"></span></label></div></td>
+                                <td class="text-center"><div class="switch"><label><input type="checkbox" name="checks" value="yearly"><span class="lever"></span></label></div></td>
+                                <td class="text-center"><div class="switch"><label><input type="checkbox" name="checks" value="monthly"><span class="lever"></span></label></div></td>
+                                <td class="text-center"><button type="sunbmit"  class="btn btn-default">Submit</button></td>
+                              </form>
+                              </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Maintenance Activity History</h4>
+                <!-- <h6 class="card-subtitle">Export data to Copy, CSV, Excel, PDF & Print</h6> -->
+                <div class="table-responsive">
+                    <table id="example23" class="display responsive nowrap dataTable no-footer dtr-inline " cellspacing="0" width="100%">
+                        <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                            <tr>
+                              <th class="text-center" scope="col">MAINTENANCE ACTIVITIES</th>
+                              <th class="text-center" scope="col">Scheduled</th>
+                              <th class="text-center" scope="col">Scheduled On</th>
+                              <th class="text-center" scope="col">Scheduled By</th>
+                              <th class="text-center" scope="col">Maintained By</th>
+                              <th class="text-center" scope="col">Maintained On</th>
+                              <th class="text-center" scope="col">Maintenance Message</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                          {% for maintenance_history in maintenance_histories %}
+                            <tr>
+                                <td class="text-center">{{maintenance_history.last_maintained_field.activity}}</td>
+                                <td class="text-center">
+                                  {% if maintenance_history.last_maintained_field.daily %}
+                                  DAILY
+                                  {% elif maintenance_history.last_maintained_field.weekly %}
+                                  WEEKLY
+                                  {% elif maintenance_history.last_maintained_field.monthly %}
+                                  MONTHLY
+                                  {% elif maintenance_history.last_maintained_field.yearly %}
+                                  YEARLY
+                                  {% endif %}
+
+                                </td>
+                                <td class="text-center">{{maintenance_history.last_maintained_field.created}}</td>
+                                <td class="text-center">{{maintenance_history.last_maintained_field.user.first_name}} {{maintenance_history.last_maintained_field.user.last_name}}</td>
+                                <td class="text-center">{% if maintenance_history.maintained_by %}{{maintenance_history.maintained_by}}{% else %} Not Maintained Yet {% endif %}</td>
+                                <td class="text-center">{% if maintenance_history.maintained_by %}{{maintenance_history.maintained_on}}{% else %} Not Maintained Yet {% endif %}</td>
+                                  <td class="text-center">{% if maintenance_history.maintained_by %}{{maintenance_history.details}}{% else %} Not Maintained Yet {% endif %}</td>
+
+                              </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block script_block %}
+{% compress js %}
+<script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+
+{% endblock %}

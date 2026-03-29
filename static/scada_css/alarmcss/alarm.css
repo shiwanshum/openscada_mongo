@@ -1,0 +1,8 @@
+.reject { opacity: 0.2 }
+.pending { background-color: #ff0000; }
+.pending { color: #ffffff; }
+.acknowledged { background-color: #FF7F50; }
+
+/* .applied { background-color: #F2CDBF; }
+.reviewed { background-color: #fdffd7; }
+.screen { background-color: #d7e0ff; } */

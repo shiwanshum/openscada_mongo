@@ -1,0 +1,241 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block style_block%}
+
+{% compress css %}
+<!-- <link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}"> -->
+{% endcompress %}
+{% compress css %}
+<!-- <link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css"%}" > -->
+{% endcompress %}
+{% compress css %}
+<link rel="stylesheet" href="/static/oscda/assets/plugins/dropify/dist/css/dropify.min.css">
+{% endcompress %}
+{% endblock %}
+{% block body_block %}
+
+<style>
+.dropify-message p {
+    text-align: center
+
+}
+
+</style>
+
+<div class="page-titles" style="text-align:center; font-size:20px;">
+    USER LEVEL CONFIGURATIONS
+ </div>
+
+ <div class="col-md-12">
+   <div class="card">
+      <div class="card-body p-b-0">
+        <!-- <h4 class="card-title">Customtab2 Tab</h4> -->
+        <!-- <h6 class="card-subtitle">Use default tab with class <code>customtab</code></h6> -->
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs customtab2" role="tablist">
+          <li class="nav-item"> 
+            <a class="nav-link active show" data-toggle="tab" href="#level_1" role="tab" aria-selected="true" onclick="getUsers(this)">
+              <span class="hidden-sm-up"><i class="ti-home"></i></span>
+              <span class="hidden-xs-down">Level 1</span>  
+             
+            </a> 
+          </li>
+          <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#level_2" role="tab" aria-selected="false" onclick="getUsers(this)">Level 2</a> </li>
+          <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#level_3" role="tab" aria-selected="false" onclick="getUsers(this)">Level 3</a> </li>
+          <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#level_4" role="tab" aria-selected="false" onclick="getUsers(this)">Level 4</a> </li>
+          <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#level_5" role="tab" aria-selected="false" onclick="getUsers(this)">Level 5</a> </li>
+          <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#level_6" role="tab" aria-selected="false" onclick="getUsers(this)">Level 6</a> </li>
+        </ul>
+
+        <div class="tab-content m-t-20" style="width:100%;">
+            <div class="tab-pane"  role="tabpanel">
+                <div id="education_fields"></div>
+               
+               
+            </div>
+        </div>
+     
+        <!-- Tab panes -->
+        <!-- <div class="tab-content">
+          <div class="tab-pane active show" id="level1" role="tabpanel">
+            <div class="p-20">
+              <h3>Here you can add new users.</h3>
+              <div class="form-group col-sm-11">
+                <div class="input-group ">
+                  <input type="text" class="form-control"  id="Degree" name="reason[]" value="" placeholder="Add More Users" disabled>
+                  <div class="input-group-append">
+                    <button class="btn btn-success" type="button" onclick="education_fields(1);"><i class="fa fa-plus"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div id="education_fields1"></div>
+            </div>
+          </div>
+          <div class="tab-pane p-20" id="level2" role="tabpanel">
+              <div class="p-20">
+                  <h3>Here you can add new users.</h3>
+                  <div class="form-group col-sm-11">
+                    <div class="input-group ">
+                      <input type="text" class="form-control" id="" name="reason[]" value="" placeholder="Add More Users" disabled>
+                      <div class="input-group-append">
+                        <button class="btn btn-success" type="button" onclick="education_fields(2);"><i class="fa fa-plus"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="education_fields2"></div>
+                </div>
+          </div>
+          <div class="tab-pane p-20" id="level3" role="tabpanel">
+          
+            <div class="p-20">
+              <h3>Here you can add new users.</h3>
+              <div class="form-group col-sm-11">
+                <div class="input-group ">
+                  <input type="text" class="form-control" id="" name="reason[]" value="" placeholder="Add More Users" disabled>
+                  <div class="input-group-append">
+                    <button class="btn btn-success" type="button" onclick="education_fields(3);"><i class="fa fa-plus"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div id="education_fields3"></div>
+            </div>
+          </div>
+          <div class="tab-pane p-20" id="level4" role="tabpanel">
+            <div class="p-20">
+              <h3>Here you can add new users.</h3>
+              <div class="form-group col-sm-11">
+                <div class="input-group ">
+                  <input type="text" class="form-control" id="" name="reason[]" value="" placeholder="Add More Users" disabled>
+                  <div class="input-group-append">
+                    <button class="btn btn-success" type="button" onclick="education_fields(4);"><i class="fa fa-plus"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div id="education_fields4"></div>
+            </div>
+          </div>
+          <div class="tab-pane p-20" id="level5" role="tabpanel">
+            <div class="p-20">
+              <h3>Here you can add new users.</h3>
+              <div class="form-group col-sm-11">
+                <div class="input-group ">
+                  <input type="text" class="form-control" id="" name="reason[]" value="" placeholder="Add More Users" disabled>
+                  <div class="input-group-append">
+                    <button class="btn btn-success" type="button" onclick="education_fields(5);"><i class="fa fa-plus"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div id="education_fields5"></div>
+            </div>
+          </div>
+          <div class="tab-pane p-20" id="level6" role="tabpanel">
+            <div class="p-20">
+              <h3>Here you can add users who receives SMS and Emails.</h3>
+              <div class="form-group col-sm-6">
+                <div class="input-group ">
+                  <label for="">Name:</label>
+                  <input type="text" class="form-control" id="" name="name[]" value="" placeholder="Name of User" >
+                </div>
+              </div>
+              <div class="form-group col-sm-6">
+                  <div class="input-group ">
+                  <div class="input-group-append">
+                      <label for="">Email:</label>
+                      <input type="email" class="form-control" id="" name="email[]" value="" placeholder="Email Of Users" >
+                    <button class="btn btn-success" type="button" onclick="education_fields(6);"><i class="fa fa-plus"></i></button>
+                  </div>
+                </div>
+              </div>
+              <div id="education_fields6"></div>
+            </div>
+          </div> -->
+        </div>
+      </div> 
+    </div>
+
+{% endblock %}
+{% block script_block %}
+
+<script type="text/javascript">
+$( document ).ready(function() {
+  getUsers('level_1');
+});
+var room = 1;
+// $(document).ready(function() {
+  function getUsers(obj){
+    // console.log(obj);
+    if (obj == "level_1"){
+      var level = obj;
+    }
+    else{
+    var level = obj.getAttribute("href").slice(1);
+}
+    $('.tab-pane').attr('id', level);
+    $('.tab-pane').show();
+    $.ajax({
+      "url": "/api/user/"+level+"/",
+      "method": "GET",
+      success:function(data) {
+        console.log(data.length);
+        document.getElementById('education_fields').innerHTML = "";
+        if (data.length == 0) {
+          document.getElementById('education_fields').innerHTML = "<div class='row'><div class='col-sm-12 text-center'><h1>No Data Available!..</h1></div></div>";
+        }
+        else{
+
+        for (i = 0; i < data.length; i++) {
+          var objTo = document.getElementById('education_fields');
+          var divtest = document.createElement("div");
+          divtest.setAttribute("class", " removeclass" + room);
+          var rdiv = 'removeclass' + room;
+          divtest.innerHTML = '<div class="row">'
+            +'<form action="/api/user/profile/'+data[i].id+'/" method="POST">'
+          +'<div class="col-sm-12">'
+          +'<div class="form-group">'
+          +'<div class="input-group">'
+              +'<div class="col-sm-2">'
+                +'<input type="text"   class="form-control" value="'+data[i].user.first_name+'" name="fisrt_name" disabled>'
+              +'</div>'
+              +'<div class="col-sm-2">'
+                +'<input type="text"   class="form-control" value="'+data[i].user.last_name+'" name="last_name" disabled>'
+              +'</div>'
+              +'<div class="col-sm-2">'
+                +'<input type="email"   class="form-control" value="'+data[i].email+'" name="email">'
+              +'</div>'
+              +'<div class="col-sm-2">'
+                +'<input type="text"   class="form-control" value="'+data[i].phone+'" name="phone">'
+              +'</div>'
+              +'<div class="col-sm-2">'
+                +'<input type="text"   class="form-control" value="'+data[i].level+'" name="level">'
+              +'</div>'
+              +'<div class="col-sm-2">'
+              +'<button type="button" class="btn waves-effect waves-light btn-success m-r-10">Delete</button>'
+              +'<button type="submit" class="btn waves-effect waves-light btn-success">Edit</button>'
+              +'</div>'
+              +'</div>'
+              +'</div>'
+              +'</div>'
+              +'</form>'
+              +'</div>'
+              +'<div class="clear"></div>'
+              +'</div>';
+
+              objTo.appendChild(divtest);
+            }
+        }
+}
+});
+  }
+// });
+
+
+
+</script>
+
+
+
+{% endblock %}

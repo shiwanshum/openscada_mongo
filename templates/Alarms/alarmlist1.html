@@ -1,0 +1,179 @@
+{% extends "Dashboard/base.html"%}
+{% load widget_tweaks %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static "scada_css/pump_css/vib.css" %}"/>
+<script src="{% static "js/paper.js"%}"></script>
+<script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+<script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+<!-- <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css"> -->
+<link rel="stylesheet" href="{% static "vendor/DataTables/datatables.css" %}"/>
+<link rel="stylesheet" href="{% static "tables/tables.css" %}"/>
+<link rel="stylesheet" href="{% static "scada_css/alarmcss/alarm.css" %}"/>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
+{% block body_block %}
+<style media="screen">
+  #myTable_filter label{
+    float: right;
+  }
+  #myTable_paginate{
+    float: right;
+  }
+</style>
+<div class="container" style="max-width:100%;">
+
+
+
+ <div class="modal fade" id="myModal">
+   <div class="modal-dialog modal-dialog-centered">
+     <div class="modal-content">
+
+       <!-- Modal Header -->
+       <div class="modal-header">
+         <h4 class="modal-title">Add Alarm</h4>
+         <button type="button" class="close" data-dismiss="modal">&times;</button>
+       </div>
+
+       <!-- Modal body -->
+       <form method="post" action=".">
+         {% csrf_token %}
+       <div class="modal-body">
+            <div class="well" style="margin-top: 0">
+
+              <div class="row">
+                {% for field in alarmhtml %}
+                   <div class="form-group col-sm-6">
+                       <label class="" style="text-transform:uppercase;">{{ field.label }}</label>
+                       {{ field}}
+                   </div>
+                {% endfor %}
+              </div>
+            </div>
+       </div>
+       <!-- Modal footer -->
+       <div class="modal-footer">
+         <button type="submit" class="btn btn-primary btn-md">
+            ADD ALARMS
+         </button>
+         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+       </div>
+     </form>
+     </div>
+   </div>
+ </div>
+ {%  if filter  %}
+<div class="row table_row">
+  <div class="col-sm-12 pad20">
+
+
+ <table class="table" id="myTable">
+   <thead class="thead-dark">
+     <tr>
+       <th class="text-center" scope="col"> TYPE</th>
+       <th class="text-center" scope="col">ZONE</th>
+       <th class="text-center" scope="col">I/O ADD</th>
+       <th class="text-center" scope="col">ALARM TEXT</th>
+       <th class="text-center" scope="col">PRIORITY</th>
+      </tr>
+   </thead>
+   <tbody>
+ {% for d in filter.qs %}
+     <tr>
+       <td   class="text-center" >{{d.type}}</td>
+       <td  class="text-center" >{{d.zone}}</td>
+       <td  class="text-center" >{{d.i_o}}</td>
+       <td  class="text-center" >{{d.name}}</td>
+       <td  class="text-center" >{{d.priority}}</td>
+     </tr>
+ {% endfor %}
+   </tbody>
+ </table>
+</div>
+</div>
+{% else %}
+ <h3> Duplicate Entry Is Provided , Please refresh the Page & insert Again</h3><a class="btn btn-warning btn-md" href="{% url 'alarm:alarminsert' %}"> <i class="fa fa-refresh"></i>Refresh From Here</a>
+
+
+ {%  endif %}
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <footer class="main-footer">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-sm-6">
+                  <p>OpenSCADA &copy; 2018-2019</p>
+                </div>
+                <div class="col-sm-6 text-right">
+                  <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a>&nbsp;&nbsp; <span style="color:#33b35a;"> 顧客 第一 Customer first</span></p>
+                  <!-- <span id="customer">顧客 第一<i>Customer first </i> </span>  -->
+                  <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+                </div>
+              </div>
+            </div>
+          </footer>
+
+
+
+
+          <!-- JavaScript files-->
+
+          <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+          <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+          <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+          <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+          <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+          <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+          <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+          <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+
+
+
+
+          <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+          <!-- <script src="{% static "js/charts-home.js"%}"></script> -->
+          <!-- <script src="{% static "js/paper.js"%}"></script>
+          <script src="{% static "js/equipchart.js"%}"></script>
+          <script src="{% static "js/slider.js"%}"></script> -->
+
+          <script src="{% static "vendor/DataTables/datatables.js"%}"></script>
+          <!-- <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script> -->
+          <script src="{% static "js/alarm.js"%}"></script>
+          <!-- Main File-->
+          <script src="{% static "js/front.js"%}"></script>
+          <script type="text/javascript">
+
+          var table = $('#myTable').DataTable({
+              "processing": true,
+              dom: 'Bfrtip',
+              buttons: [
+                       { text: 'ADD ALARM',
+                       action: function (e, node, config){
+                          $('#myModal').modal('show')
+                        },
+                         "className":'btn btn-default dt_pdf_button',
+                      },]
+
+           });
+           </script>
+
+
+
+
+
+
+{% endblock %}

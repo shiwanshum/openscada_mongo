@@ -1,0 +1,543 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body_block %}
+<!-- <div class="page-titles"> -->
+    <div style="text-align: right;margin-top: -55px; ">
+        <!-- <a href="/edit/dashboard/">
+        <button class="btn btn-info btn-rounded" id="edit_btn" style="font-size: inherit; background: #007bff;">Edit Layout</button></a> -->
+        <a class="btn btn-info btn-rounded"  style="font-size: inherit;color: #fff; background: #007bff;" data-toggle="modal" data-target="#logoutModal">
+            Delete Layout</a>
+  </div>
+  <!-- </div> -->
+  <br/>
+<style>
+  .box_click{
+      padding: 0.25rem!important;
+  }
+
+  h3{
+
+      line-height: 24px !important;
+  }
+
+  h5{
+      line-height: 15px !important;
+  }
+  .chart-loader{
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  left:0;
+  top: 200px;
+}
+
+.spinner{
+  width: 3rem;
+  height: 3rem;
+  display: inline-block;
+  border: 3px solid #1f88e5;
+  border-radius: 50%;
+  border-top-color: #26c6da;
+  margin-bottom: 10rem;
+  animation: 1s spin ease-in-out infinite;
+}
+@keyframes spin{
+  to{
+    transform: rotate(360deg);
+  }
+}
+</style>
+
+{% autoescape off %}
+
+{{ html }}
+
+<div style="display: none" id="data_graph"> </div>
+
+ 
+<div id="new_store"></div>
+
+
+<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
+          <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+       
+        <div class="modal-body">Select "Delete" below if you are want to Delete your current Dashboard.</div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="submit" data-dismiss="modal">Cancel</button>
+          <a class="btn btn-primary" href="" id="delete">Delete</a>
+        </div>
+    
+      </div>
+    </div>
+  </div>
+
+<style>
+.default_height{
+    height:500px
+}
+ .page-wrapper{
+    margin-top: 40px;
+    padding-top: 15px;
+ }
+</style>
+{% endautoescape %}
+{% endblock %}
+{% block script_block %}
+    <script src="{%static 'js/echarts.min.js' %}"></script>
+  <script>
+
+$( document ).ready(function() {
+    gas_consumption = "ids=TIPS.SML_OVEN.TAG_DATA.OEE_BFL_111_D8142_MONTHLY&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_BFP_101_D8142_MONTHLY&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_BFP_101_D8142_MONTHLY&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_BFP_101_D8142_MONTHLY"
+    water_consumption = "ids=TIPS.SML_ED.TAG_DATA.EEE_PUS_311_D8020_PV"
+    energy_consumption = "ids=TIPS.SML_OVEN.TAG_DATA.OEE_UTI_111_D8124_KWH&ids=TIPS.SML_ED.TAG_DATA.EEE_UTI_111_D8134_KWH&ids=TIPS.SML_PRETREATMENT.TAG_DATA.PXE_UTI_111_D8114_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.BTT_UTI_111_D8016_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.ATT_UTI_111_D8416_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.STT_UTI_111_D8616_KWH&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_UTI_111_D8124_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.BTC_UTI_111_D8016_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.AXC_UTI_111_D8416_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.SSC_UTI_111_D8616_KWH&ids=TIPS.CL_PRETREATMENT.TAG_DATA.PXC_UTI_111_D8114_KWH&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_UTI_111_D8122_KWH&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_UTI_111_D8124_KWH"
+    $.ajax({
+            url:"https://192.168.1.253:39320/iotgateway/read/?"+gas_consumption,
+            type: 'GET',
+            timeout: 500,
+            success:function (result) {
+            data = []
+            data_legends = ['PLC-OVEN', 'PLB-OVEN', 'PLA-DRY-OVEN', 'PLA-TOP-COAT-OVEN']
+            data.push({value: result.readResults[0]['v'], name: 'PLC-OVEN'},
+             {value: result.readResults[1]['v'], name: 'PLB-OVEN'},
+             {value: result.readResults[2]['v'], name: 'PLA-DRY-OVEN'},
+             {value: result.readResults[3]['v'], name: 'PLA-TOP-COAT-OVEN'})
+             drawPieChart('pie-chart1', data, data_legends)
+            },
+            error:function (jqXHR, exception){
+              jqXHR.abort();
+              
+            }, 
+              });
+    $.ajax({
+            url:"https://192.168.1.253:39320/iotgateway/read/?"+water_consumption,
+            type: 'GET',
+            timeout: 500,
+            success:function (result) {
+            data = []
+            data_legends = ['PLC-ED']
+            data.push({value: result.readResults[0]['v'], name: 'PLC-ED'},
+            //  {value: result.readResults[1]['v'], name: 'PLB-OVEN'},
+            //  {value: result.readResults[2]['v'], name: 'PLA-DRY-OVEN'},
+            //  {value: result.readResults[3]['v'], name: 'PLA-TOP-COAT-OVEN'}
+             )
+             drawPieChart('pie-chart3', data, data_legends)
+            },
+            error:function (jqXHR, exception){
+              jqXHR.abort();
+              
+            }, 
+              });          
+    $.ajax({
+            url:"https://192.168.1.253:39320/iotgateway/read/?"+energy_consumption,
+            type: 'GET',
+            timeout: 500,
+            success:function (result) {
+                    data = []
+                    data_legends = ['PLC-OVEN','PLC-ED', 'PLC-PT','PLB-BOOTH', 'PLB-ASU', 'PLB-WRS','PLB-OVEN', 'PLA-BOOTH', 'PLA-ASU','PLA-WRS', 'PLA-PT','PLA-DRY-OVEN', 'PLA-TOP-COAT-OVEN']
+            // for (i=0, i < result.length, i++) {
+              data.push({ value:result.readResults[0]['v'], name:'PLC-OVEN'},
+              { value:result.readResults[1]['v'], name:'PLC-ED'},
+              { value:result.readResults[2]['v'], name:'PLC-PT'},
+              { value:result.readResults[3]['v'], name:'PLB-BOOTH'},
+              { value:result.readResults[4]['v'], name:'PLB-ASU'},
+              { value:result.readResults[5]['v'], name:'PLB-WRS'},
+              { value:result.readResults[6]['v'], name:'PLB-OVEN'},
+              { value:result.readResults[7]['v'], name:'PLA-BOOTH'},
+              { value:result.readResults[8]['v'], name:'PLA-ASU'},
+              { value:result.readResults[9]['v'], name:'PLA-WRS'},
+              { value:result.readResults[10]['v'], name:'PLA-PT'},
+              { value:result.readResults[11]['v'], name:'PLA-DRY-OVEN'},
+              { value:result.readResults[12]['v'], name:'PLA-TOP-COAT-OVEN'})
+             drawPieChart('pie_chart2', data, data_legends)
+              },
+              error:function (jqXHR, exception){
+                jqXHR.abort()
+            }
+            });
+            // console.log(xhr_request.status, "request");
+    if ('{{graph_id0}}'){
+    $.ajax({
+        type:'GET',
+        url:'/api/i_o/charts/{{graph_id0}}',
+        
+        success:function(data){
+            console.log(data,"graph1");
+           Drawgraph('graph_id1', data.legends, data.time, data.data)
+           console.log(data.legends,data.time,data.data);
+        },
+        error:function(jqXHR, exception){
+            jqXHR.abort();
+        }
+    });
+}
+if ('{{graph_id1}}'){
+    $.ajax({
+        type:'GET',
+        url:'/api/i_o/charts/{{graph_id1}}',
+        success:function(data){
+            console.log(data,"graph2");
+            Drawgraph('graph_id2', data.legends, data.time, data.data)
+        },
+        error:function(jqXHR, exception){
+            jqXHR.abort();
+        }
+    });
+}
+if ('{{graph_id2}}'){   
+    $.ajax({
+        type:'GET',
+        url:'/api/i_o/charts/{{graph_id2}}',
+        success:function(data){
+            console.log(data,"graph3");
+            Drawgraph('graph_id3', data.legends, data.time, data.data)
+        },
+        error:function(jqXHR, exception){
+            jqXHR.abort();
+        }
+    }); 
+}       
+  });
+function drawPieChart(chartName, data, data_legends) {
+    // alert(chartName)
+  chartName = echarts.init(document.getElementById(chartName));
+  console.log(data);
+ chartName.showLoading();
+  option = {
+    // title: {
+    //     text: 'Pie Chart',
+    //     // subtext: '纯属虚构',
+    //     left: 'center'
+    // },
+    tooltip: {
+        trigger: 'item',
+        formatter: '{a} <br/>{b} : {c} ({d}%)'
+    },
+    // legend: {
+    //     orient: 'vertical',
+    //     left: 'left',
+    //     data: data_legends
+    // },
+    series: [
+        {
+            name: 'Pie Chart',
+            type: 'pie',
+            radius: '50%',
+            center: ['50%', '60%'],
+            data: data,
+            emphasis: {
+                itemStyle: {
+                    shadowBlur: 10,
+                    shadowOffsetX: 0,
+                    shadowColor: 'rgba(0, 0, 0, 0.5)'
+                }
+            }
+        }
+    ]
+};
+if (option && typeof option === "object") {
+
+    chartName.hideLoading();
+    chartName.setOption(option, true), $(function() {
+    function resize() {
+        setTimeout(function() {
+            chartName.resize()
+        }, 100)
+    }
+    $(window).on("resize", resize), $(".sidebartoggler").on("click", resize)
+});
+};
+// chartName.setOption(option);
+}
+
+
+function Drawgraph(graph_id, data_legends, x_data, y_data) {
+    graph_id = echarts.init(document.getElementById(graph_id));
+    // graph_id.showLoading();
+    option = {
+        title: {
+                text: ''
+                },
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+                type: 'cross',
+                label: {
+                    backgroundColor: '#6a7985'
+                    }
+                }
+            },
+        legend: {
+            data: data_legends
+            },
+        dataZoom: [
+            {
+                show: true,
+                realtime: true,
+                start: 65,
+                end: 85
+            },
+            {
+                type: 'inside',
+                realtime: true,
+                start: 65,
+                end: 85
+            }
+            ],
+        toolbox: {
+            feature: {
+                saveAsImage: {},
+                magicType: {type: ['line', 'bar']},
+                }
+            },
+        grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '3%',
+            containLabel: true
+        },
+        xAxis: [
+            {
+                type: 'category',
+                boundaryGap: false,
+                data: x_data
+            }
+        ],
+        yAxis: [
+            {
+                 type: 'value'
+            }
+        ],
+        series:[{
+            type: 'bar',
+            data : y_data
+
+        
+        },
+        {
+            type: 'bar',
+            data : y_data
+            
+        
+        }]
+    };
+    // setInterval(function () {
+    //     // x_data.shift()
+    //     // x_data.push(x_data)
+    //     // y_data.shift()
+    //     // y_data.push(y_data)
+    //     if (option && typeof option === "object") {
+           
+        graph_id.setOption(option, true);
+    // }
+// }, 1000);
+
+}
+    
+    // $.ajax({
+    //     type:"GET",
+    //     url:'',
+    //     success: function(data){
+    //         var graph_data = '{{tmp_fds}}';
+    //         console.log(graph_data.replace(/&#39;/g,'"'));
+    //         graph_data = JSON.parse(graph_data.replace(/&#39;/g,'"'));
+    //         // pie_data = JSON.parse(pie_data.replace(/&#39;/g,'"'));
+    //         // pie_data = [pie_data];
+    //     for(var i=0; i< graph_data.length; i++){
+    //         var keys = Object.keys(graph_data[i]).toString();
+    //         var val = Object.values(graph_data[i])
+    //         for(var j=0;j<val.length;j++){
+    //             var data = val[j]['data'];
+    //             var gpr_name = val[j]['legends'].toString();
+    //             var id_grab = gpr_name;
+    //             var graph_leg = gpr_name.replace(/,/g, ', ')
+    //             var graph_leg_space = graph_leg.split(', ')
+    //             gpr_name = gpr_name.split(',')
+    //             var time = val[j]['time'];
+    //                 for(var k=0;k<data.length;k++){
+    //                     if(id_grab == ''){
+    //                         continue
+    //                     }        
+    //                     else{        
+    //                         var dom = document.getElementById(id_grab);
+    //                         var myChart = echarts.init(dom);
+    //                         var app = {};
+    //                         option = null;
+    //                         var xaxis_data = time 
+    //                         option = {
+    //                             title: {
+    //                                     text: ''
+    //                                     },
+    //                             tooltip: {
+    //                                 trigger: 'axis',
+    //                                 axisPointer: {
+    //                                     type: 'cross',
+    //                                     label: {
+    //                                         backgroundColor: '#6a7985'
+    //                                         }
+    //                                     }
+    //                                 },
+    //                             legend: {
+    //                                 data: graph_leg_space
+    //                                 },
+    //                             dataZoom: [
+    //                                 {
+    //                                     show: true,
+    //                                     realtime: true,
+    //                                     start: 65,
+    //                                     end: 85
+    //                                 },
+    //                                 {
+    //                                     type: 'inside',
+    //                                     realtime: true,
+    //                                     start: 65,
+    //                                     end: 85
+    //                                 }
+    //                                 ],
+    //                             toolbox: {
+    //                                 feature: {
+    //                                     saveAsImage: {},
+    //                                     magicType: {type: ['line', 'bar']},
+    //                                     }
+    //                                 },
+    //                             grid: {
+    //                                 left: '3%',
+    //                                 right: '4%',
+    //                                 bottom: '3%',
+    //                                 containLabel: true
+    //                             },
+    //                             xAxis: [
+    //                                 {
+    //                                     type: 'category',
+    //                                     boundaryGap: false,
+    //                                     data: xaxis_data
+    //                                 }
+    //                             ],
+    //                             yAxis: [
+    //                                 {
+    //                                     type: 'value'
+    //                                 }
+    //                             ],
+    //                             series:data
+    //                         };
+                    
+    //                         if (option && typeof option === "object") {
+    //                             myChart.setOption(option, true);
+    //                         }
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     error:function (jqXHR, exception, data){
+    //             console.log("failed");
+    //             jqXHR.abort()
+    //         }
+
+    // });
+      setInterval(function(){
+        var some = []
+      
+        $('div.box_click').each(function () {
+           
+          some.push($(this).attr("id"))
+         
+});
+        
+
+    // var some = [];
+    //         $('ul.grab_id li').each(function () {
+    //           some.push($(this).attr("id"))
+    // });
+    // var card_data = '{{theme_data}}';
+    // if (card_data){
+    //     card_data = JSON.parse(card_data.replace(/&#39;/g,'"'));
+    // }
+    //    console.log(some);
+
+  $.ajax({
+        type: 'GET',
+        url: '/api/i_o/realtimedata/{{request.user.id}}',
+        dataType: 'json',
+
+        success: function(data) {
+             $('.color_data').remove()
+             
+             // var obj = JSON.parse(JSON.stringify(data))
+            for (var i = 0; i < data.length; i++) {
+                for (var j=0 ;j< some.length;j++){
+                    
+                    if ((some[j]) == Object.keys(data[i])) {
+                        
+                        $('div#'+some[j]).append('<h1 class="font-size: initial; color_data" style="font-weight: 500;color:rgba(255, 255, 255, 255)!important;">'+Object.values(data[i])+'</h1>')
+                        
+                    }
+                }
+                
+
+            }
+           
+
+
+            // for (var i = 0; i < data.length; i++) {
+            //     for (var j = 0; j < card_data.length; j++) {
+            //         if (Object.keys(card_data[j]) == Object.keys(data[i])) {
+            //             $('#' + card_data[j] + ' span').html(Object.values(data[i]))
+
+            //         }
+
+            //     }
+            // }
+
+        },
+        error:function (jqXHR, exception){
+                jqXHR.abort()
+            }
+    });
+}, 3000);
+
+
+$("#delete").click(function(){
+    var csrftoken = $("[name*='csrfmiddlewaretoken']").val();
+    function csrfSafeMethod(method) {
+    return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+}
+$.ajaxSetup({
+    beforeSend: function (xhr, settings) {
+        if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+        }
+    }
+});
+
+$.ajax({
+    type: 'POST',
+    url: '/delete/dashboard/template1/',
+    data: {
+        'template_name': 'template1',
+    
+    },
+    headers: {
+        'X-CSRF-Token': csrftoken
+    },
+    success: function (data) {
+        // console.log('filtered_data', data)
+        window.location.href = '/scada/sml_oven/';
+
+    },
+    error:function (jqXHR, exception){
+                jqXHR.abort()
+            }
+});
+
+});
+            </script>
+{% endblock %}

@@ -1,0 +1,52 @@
+@font-face {
+    font-family: rounded;
+   src: url('/static/fonts/rounded.ttf');
+             }
+  @font-face {
+    font-family: anascript;
+   src: url('/static/fonts/anascript.ttf');
+             }
+   #tspan4289{
+     font-family: anascript !important;
+   }
+  
+   #tspan855 {
+     font-family:  rounded !important;
+   }
+  
+   #tspan4289-1 {
+     font-family: digital !important;
+   }
+  
+   #tspan4292{
+     text-decoration: underline !important;
+     fill: blue !important;
+     cursor: pointer;
+   }
+   #tspan4236{
+     text-decoration: underline !important;
+     fill: blue !important;
+     cursor: pointer;
+   }
+  
+   /* @media screen and (max-width: 1166px) {
+    #logo-dark {
+        display:block;
+    }
+  } */
+
+
+    .closeinfo{
+      display:none;
+    }
+    /* highcharts-bj055k4-0 */
+    .highcharts-container{
+      width: 100%!important;
+    }
+    /* .hide_menu {
+      margin-bottom: 0;
+      padding: 0 15px;
+      margin: 15px 140px 0 27px;
+      height: 305px;
+  } */
+  

@@ -1,0 +1,107 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block style_block%}
+<!-- <link href="/static/oscda/assets/plugins/footable/css/footable.core.css" rel="stylesheet"> -->
+
+<link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+
+<link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css" %}">
+
+{% endblock %}
+{% block body_block %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Current Alarms</h4>
+                <!-- <h6 class="card-subtitle">Export data to Copy, CSV, Excel, PDF & Print</h6> -->
+                <div class="table-responsive">
+                    <table id="his_alarm_table" class="display responsive nowrap dataTable no-footer dtr-inline collapsed" cellspacing="0" width="100%">
+                        <thead class="topbar" style="color:#fff;position:relative!important;">
+                            <tr>
+                              <th class="text-center" scope="col"> TYPE</th>
+                              <th class="text-center" scope="col">PRIORITY</th>
+                              <th class="text-center" scope="col">ZONE</th>
+                              <th class="text-center" scope="col">I/O ADD</th>
+                              <th class="text-center" scope="col">ALARM TEXT</th>
+                              <th class="text-center" scope="col">Start</th>
+                              <th class="text-center" scope="col">End</th>
+                              <th class="text-center" scope="col">DURATION</th>
+                              <th class="text-center" scope="col">IS ACTIVE</th>
+                              <th class="text-center" scope="col">ACKNOWLEDGED</th>
+                              <th class="text-center" scope="col">ACKNOWLEDGED BY</th>
+                              <th class="text-center" scope="col">ACKNOWLEDGED AT</th>
+                              <th class="text-center" scope="col">ACKNOWLEDGEMENT MESSAGE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                          {% for historical_alram in historical_alrams %}
+
+                          <tr>
+
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{historical_alram.priority}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{historical_alram.zone}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{historical_alram.i_o}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{historical_alram.name}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{historical_alram.starttime}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{historical_alram.endtime}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{historical_alram.type}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{historical_alram.active}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{historical_alram.acknowledged}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{ack_detail.user.first_name}} {{ack_detail.user.last_name}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{ack_detail.created}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{ack_detail.action}}</td>
+                            <td class={% if historical_alram.priority == "P1"%}ribbon-danger {% elif historical_alram.priority == "P2"%}ribbon-warning {% elif historical_alram.priority == "P3"%}ribbon-success {% elif historical_alram.priority == "P4"%}alert alert-info{% endif %} "text-center" > {{duration}}</td>
+                          </tr>
+                          {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block script_block %}
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+{% compress js %}
+
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+{% endcompress %}
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js" %}"></script>
+{% endcompress %}
+
+
+{% compress js %}
+<script src="/static/js/alarm-custom.js"></script>
+{% endcompress %}
+<script type="text/javascript">
+  if ( data.priority == "P1" )
+   {
+          $('td', row).addClass('ribbon-danger');
+        }
+   else if ( data.priority == "P2" )
+   {
+       $('td', row).addClass('ribbon-warning');
+       }
+
+   else if ( data.priority == "P3" )
+   {
+       $('td', row).addClass('ribbon-success');
+     }
+   else if ( data.priority == "P4" )
+   {
+       $('td', row).addClass('alert alert-info');
+}
+
+</script>
+{% endblock %}

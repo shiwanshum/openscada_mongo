@@ -1,0 +1,1400 @@
+
+{% load static %}
+{% load compress %}
+{% load filename %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <!-- Favicon icon -->
+    <link rel="shortcut icon" href="{% static "img/favicon.ico"%}"/>
+    <!-- <link rel="icon" type="image/png" sizes="16x16" href="/static/oscda/assets/images/favicon.png"> -->
+    {% block tittle_block %}
+
+    <title>OpenSCADA</title>
+    {% endblock %}
+    {% compress css %}
+    <link href="/static/oscda/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+      {% endcompress %}
+    <!-- chartist CSS -->
+      {% compress css %}
+    <link href="/static/oscda/assets/plugins/chartist-js/dist/chartist.min.css" rel="stylesheet">
+    {% endcompress %}
+  <!-- chartist CSS -->
+    {% compress css %}
+    <link href="/static/oscda/assets/plugins/chartist-js/dist/chartist-init.css" rel="stylesheet">
+    {% endcompress %}
+    <!-- Vector CSS -->
+    {% compress css %}
+    <link href="/static/oscda/assets/plugins/vectormap/jquery-jvectormap-2.0.2.css" rel="stylesheet" />
+    {% endcompress %}
+  <!-- chartist CSS -->
+    {% compress css %}
+    <!-- Custom CSS -->
+    <link href="/static/oscda/assets/plugins/daterangepicker/daterangepicker.css" rel="stylesheet">
+    {% endcompress %}
+  <!-- chartist CSS -->
+    {% compress css %}
+    <link href="/static/oscda/css/style.css" rel="stylesheet">
+    {% endcompress %}
+  <!-- chartist CSS -->
+    {% compress css %}
+    <link href="{%static "oscda/css/custom.css" %}" rel="stylesheet">
+    {% endcompress %}
+  <!-- chartist CSS -->
+
+    <link href="/static/oscda/css/colors/blue.css" id="theme" rel="stylesheet">
+    <link href="/static/oscda/css/toastr.css"rel="stylesheet">
+
+<link rel="stylesheet" href="/static/css/layout_customize.css">
+    
+
+
+
+    {% block style_block %}
+    {% endblock %}
+   
+</head>
+
+<body class="fix-header fix-sidebar card-no-border mini-sidebar">
+{% csrf_token %}
+
+<style>
+   .rigth_toast_notification{
+      position: fixed;
+      right:0;
+      top:90px;
+      width:18%;
+   }
+   .rigth_toast_notification i{
+      position:absolute;
+      right:15px;
+      top:15px;
+      cursor:pointer;
+   }
+   .rigth_toast_notification ul {
+    overflow:scroll
+}
+.rigth_toast_notification p {
+   margin-bottom: 0;
+}
+   .rigth_toast_notification li h4{
+color:#fff;
+font-weight:bold
+   }
+   .rigth_toast_notification li {
+    background:#d81c0e;
+    list-style: none;
+   border-top-left-radius: 5px;
+   border-bottom-left-radius: 5px;
+    padding: 15px;
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+    color:#fff;
+    font-weight: 500;
+    margin-bottom:10px;
+    position: relative;
+    
+}
+   input.alert1 {
+    position: unset !important;
+    opacity: 1 !important;
+}
+  @font-face {
+  font-family: 'Dyuthi';
+  src: url('/static/fonts/Dyuthi.ttf/');
+}
+.toast-text {
+  font-size: 11px;
+}
+img.kubota {
+    position: absolute;
+    width: 175px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    top: 15px;
+    filter: brightness(0) invert(1);
+}
+.tyg {
+  width: 245px;
+    position: absolute;
+    top: -90px;
+    left: -10px;
+    height:unset;
+}
+.waves-effect.waves-dark:hover img {
+    filter: brightness(0) invert(1);
+}
+  .unclp {
+    position: absolute;
+    width: 220px;
+    left: -82px;
+    transform: rotate(-90deg);
+    bottom:0;
+}
+body.fix-header.fix-sidebar.card-no-border .unclp {
+    display: none;
+}
+body.fix-header.fix-sidebar.card-no-border.mini-sidebar .unclp{
+  display:block;
+}
+.blink{
+    animation:colorchange 200ms infinite alternate;
+}
+.blinks{
+    animation:colorchanges 200ms infinite alternate;
+}
+
+@keyframes colorchange {
+      0% {
+        
+        fill:#fff;
+      }
+      
+      25% {
+        
+        fill:#fff;
+      }
+      
+      50% {
+        
+        fill: #00FF00;
+      }
+      100% {
+        
+        fill:#00FF00;
+      }
+    }
+    
+@keyframes colorchanges {
+      0% {
+        
+        fill:#fff;
+      }
+      
+      25% {
+        
+        fill:#fff;
+      }
+      
+      50% {
+        
+        fill:#1e88e5;
+      }
+      100% {
+        
+        fill:#1e88e5;
+      }
+    }
+    .tygps{
+      width: 265px;
+    position: absolute;
+    top: -100px;
+    left: 0;
+    right: 0;
+    margin: 0 auto
+    }
+    .rigt_modal_test {
+    position: absolute;
+    right: -500px;
+    z-index: 9999;
+    transition: 0.7s;
+    background: #0000008a;
+   
+}
+
+  </style>
+   <div class="preloader">
+       <svg class="circular" viewBox="25 25 50 50">
+           <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10" /> </svg>
+   </div>
+ <!------------ GET DETAIL FUCTION ---------------------------->
+
+   <div id="rightpanel" class="rigt_modal_test">
+    <div class="modal-dialog modal-lg" style="margin-top: 70px;">
+        <div class="modal-content" style="height: 987px;">
+            <div class="modal-header">
+                <h4 class="modal-title" id="rightpanelequipid"></h4>
+                <!-- <a href="javasvript:void(0);" onclick="getlivechart('now');" class="w-100">
+                   <img src="{% static 'img/live.gif'%}" alt="gif" style="width: 30px;height: 30px;float:right;">
+                </a> -->
+                <button type="button" class="close" onclick="close_right()">×</button>
+                <!-- <h4 class="modal-title" id="rightpanelequipid">Large modal</h4> -->
+ 
+            </div>
+            <div class="modal-body" style="max-height: 849px; overflow-y: scroll;"> 
+                
+                <div class="row text-center p-10">
+                   <h4 id="equip_name" ></h4>
+                </div>
+                <div id="accordion">
+                  <div class="card">
+                          <h5 class="mb-0" id="headingOne" >
+                            <button class="b-none collapsed btn waves-effect waves-light btn-secondary selected" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne" style="width:100%;padding: 15px;text-align:left;">
+                                  MONITOR
+                                  <i class="mdi mdi-chevron-down" style="float:right;"></i>
+                            </button>
+                          </h5>
+                         <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+                          <div class="card-body" style="color:#333;">
+                               <table cellspacing="0" class="table table-striped m_table" >
+                                    
+                                   </table><hr/>
+                                   <table cellspacing="0" class="table table-striped sp_table" >
+                                    
+                                 </table>     
+
+
+                                   <div class="text-center m-b-10">
+                                        <img src="" alt=""id="equip_img" class="w-100"> 
+                                     </div>    
+                          </div>
+                        </div>
+                  </div>
+            
+                      <div class="card" id="controls">
+                         <h5 class="mb-0" id="headingTwo">
+                            <button class="btn waves-effect waves-light btn-secondary  b-none collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo" style="width:100%;padding: 15px;text-align:left;">
+                               CONTROL
+                               <i class="mdi mdi-chevron-down" style="float:right;"></i>
+                            </button>
+                          </h5>
+                        
+                        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                          <div class="card-body" style="color:#333;">
+                            <div class="row m-b-5">
+                               <!--   <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                       <!- <div class="col-6"> 
+                                             <input class="col-8 form-control" type="color" value="#563d7c" id="example-color-input">
+                                             <input class="col-8 form-control" type="text" id="ccv-id" hidden>
+                                             
+                                             
+                                             <input class="col-8 form-control" type="text" id="slug_name" hidden>
+                                          <!- </div> -->
+                                             <!-- <div class="col-4">  
+                                             <button type="col-4 button" class="btn  btn-rounded btn-success w-81" id="trigger1">Set</button>
+                                          <!- </div> 
+                               </div>
+                            </div>-->
+                         
+                               <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 col-xl-3" id ="delete_ccv">
+                                  <button type="button" class="btn  btn-rounded btn-danger w-100 bt-icon" ><i class="fa fa-power-off" title="start"></i> </button>
+                               </div>
+                               <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 col-xl-3" id ="create_ccv">
+                                  <button type="button" class="btn  btn-rounded btn-success w-100 bt-icon" > <i class="fas fa-edit" title="Create"></i></button>
+                               </div>
+                               <div class="col-xs-3 col-sm-3 col-md-4 col-lg-3 col-xl-3" id="analysiss">
+                                   <!-- <button  class="btn  btn-rounded btn-warning w-100 bt-icon" href="" target="_blank" id="equip_analysis"> <i class="fas fa-chart-line" title="Analysis"></i> </button> -->
+                                  <button type="button"  class="btn  btn-rounded btn-warning w-100 bt-icon" href="" target="_blank" id="equip_analysis"> <i style="font-size: 35px;
+                                    padding: 12px 0;" class="fas fa-chart-line" title="Analysis"></i> </button>
+                                </div>
+                                <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 col-xl-3" id="equip_maint">
+                                  <a  class="btn  btn-rounded btn-primary w-100 bt-icon" href="" target="_blank" > <i class="fa fa-wrench" title="Maintenance"></i> </a>
+                                 <!----<button type="button" class="btn btn-rounded btn-primary w-100">Maintenance History</button> -->
+                               </div>
+                            </div>
+                            
+                          
+                        </div>
+                      </div>
+                   </div>
+                    <div class="card" id="Alert">
+                        <h5 class="mb-0" id="headingFive">
+                              <button class="btn waves-effect waves-light btn-secondary  b-none collapsed" data-toggle="collapse" data-target="#collapseA" aria-expanded="true" aria-controls="collapseA" style="width:100%;padding: 15px;text-align:left;">
+                                 ALERT
+                                 <i class="mdi mdi-chevron-down" style="float:right;"></i>
+                              </button>
+                            </h5>
+                            <div id="collapseA" class="collapse" aria-labelledby="headingFive" id ="alertdata" data-parent="#accordion">
+                                 <div class="card-body" style="color:#333;">
+                                      <table cellspacing="0" class="table table-striped a_table" value="" >
+                                          </table><hr/>
+
+                               </div>
+                               <form id = 'alertdata_values'>
+                                        
+                                    <div class="card" id='enable' style="display: none;">
+                                          <div class="row m-b-5">
+                                             <div class="row m-b-6" style="margin-top: 10px; width: 100%; margin-left: 21px; margin-bottom: 19px; ">
+                                                      <!-- <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 form-group required" id="min"style="margin-top: 10px;margin:-2px; margin-left: 40px;">
+                                                         <label for="text1" style="color:#000; margin-left:-42px;">TAG DESCRIPTION : - </label>
+                                                         <input type="text"style="width:63px; margin:-2px;" id="tag_description" value="" required>
+                                                   
+
+                                                     </div>  -->
+                                                
+                                                      <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 form-group required" id="min"style="margin-top: 10px;margin:-2px; margin-left: 45px;">
+                                                            <label for="text1" style="color:#000; margin-left:-44px;">MIN VALUE : - </label>
+                                                            <input type="text"style="width:63px; margin:-3px;" id="text1" value="" required>
+                                                            
+
+                                                      </div>
+                                                      <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 form-group required" style="margin-top: 10px; margin:-2px; margin-left: 64px;">
+                                                         
+                                                            <label for="text2" style="color:#000; margin-left:-55px;">MAX VALUE : - </label>
+                                                            <input type="text" style="width:63px; margin:-4x; "  id="text2" value="" required>
+                                                         
+
+                                                   </div>
+                                                   
+                                                                                                                     
+                                             </div>
+                                             <div class="row m-b-5" style="margin-top: 30px;margin: 0; width: 100%; padding: 4px 55px;">
+                                                   <ul class ="list-inline" id = "List" >
+                                                      <li class=" list-inline-item custom-control custom-checkbox" value="false" id="push" style="padding:0;">
+                                                            <input type="checkbox" onclick="change()" class="fa fa-check-square-o" value="" id="sms">
+                                                            <label for="sms" style="color: #000;">Sms Alert</label>
+                                                            <select class="custom-select" id="smslevel" style="width:45%; color: #000; margin-left:12px;">
+                                                               
+                                                            </select>
+                                                         
+                                                      </li>
+
+                                                     <li class="list-inline-item custom-control custom-checkbox" value="false" id="push" style="padding:0;">
+                                                               <input type="checkbox" onclick="change1()" class="fa fa-check-square-o"  id="email" >
+                                                               <label for="email" style="color: #000;">Email Alert</label>
+                                                               <select class="custom-select" id="emailLevel" label ="Levels" style="width:44%; color: #000; margin-left:4px;">
+                                                                     
+                                                               </select> 
+                                                      </li>
+
+                                                   <li class=" list-inline-item custom-control custom-checkbox" value="false" id="push" style="padding:0;">
+                                                               <input type="checkbox"  class="fa fa-check-square-o" id="push_a" >
+                                                               <label for="push_a" style="color: #000;">Push Alert</label>
+                                                   </li>
+
+                                             </ul>
+                                          </div> 
+                                             
+                        
+
+                                                <div class="row m-b-5" style="margin-top: 30px;margin: 0; width: 100%; padding: 4px 187px;">
+                                                   <button type="submit" class="btn btn-success" id="view" onclick="alertUpdate()">update</button>
+                                             </div> 
+                                          </div>
+                                       </div> 
+                                    </form>  
+                                    </div> 
+                                     
+                            
+                   </div> 
+                      <div class="card">
+                        <h5 class="mb-0" id="headingThree">
+                            <button class="btn waves-effect waves-light btn-secondary  b-none collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree" style="width:100%;padding: 15px;text-align:left;">
+                                  INFO
+                                  <i class="mdi mdi-chevron-down" style="float:right;"></i>
+                            </button>
+                          </h5>
+                        
+                        <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordion">
+                          <div class="card-body" style="color:#333;">
+                            <div class="wrapper text-center">
+                            <a  id="clickonqr" class="qrclick" target="_blank"> 
+                               <img src="" alt="" id="qr_code" style="width: 65%;background: #000;">
+                               <a href="" id="redirect_link" target="_blank"></a> 
+                            </div>
+                               <table cellspacing="0" class="table table-striped">
+                                     <tbody>
+                                        <tr>
+                                           <td scope="col">SPEC:</td>
+                                           <td scope="row" id="equip_spec" >&nbsp;</td>
+                                           
+                                         </tr>
+                                         <tr>
+                                            <td>ACC:</td>
+                                            <td id="equip_acc">&nbsp;</td>
+                                            
+                                         <!-- </tr>
+                                         <tr>
+                                            <td>SHADE:</td>
+                                            <td id="ccv_shade"></td>
+                                            
+                                         </tr>
+                                         <tr>
+                                            <td>HEX-CODE:</td>
+                                            <td id="panel_manf">&nbsp;</td>
+                                            
+                                         </tr> -->
+                                      </tbody>
+                                   </table>
+ 
+                                  
+                          </div>
+                        </div>
+                      </div>
+                      <div class="card">
+                         <h5 class="mb-0" id="headingFour" >
+                           <button class="b-none btn waves-effect waves-light btn-secondary " data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" aria-controls="collapseFour" style="width:100%;padding: 15px;text-align:left;">
+                                 TROUBLESHOOT
+                                 <i class="mdi mdi-chevron-down" style="float:right;"></i>
+                           </button>
+                         </h5>
+                        <div id="collapseFour" class="collapse" aria-labelledby="headingFour" data-parent="#accordion">
+                         <div class="card-body" style="color:#333;">
+                            <table cellspacing="0" class="table table-striped">
+                               <tbody>
+                                  <tr>
+                                     <td style="width: 160px;" scope="col">Manual:</td>
+                                     <td scope="row"><a href="/media/documents/fan.pdf" target="_blank" rel="noopener noreferrer">Click Here</a> </td>
+                                     
+                                   </tr>
+                                   <tr>
+                                      <td>Contact:</td>
+                                      <td id="panel_model">Fan with Motor</td>
+                                      
+                                   </tr>
+                                   <tr>
+                                      <td>Contact Maker:</td>
+                                      <td>Kruger</td>
+                                      
+                                   </tr>
+                                   <tr>
+                                      <td>Conatct Address:</td>
+                                      <td>M/s Kruger Ventilation Industries Pvt. Ltd./Plot 
+                                        no 191 Sec-59 HSIDC faridabadHaryana-
+                                        121004</td>
+                                      
+                                   </tr>
+                                   <tr>
+                                     <td>Contact Person:</td>
+                                     <td>Mr. Pradeep</td>
+                                     
+                                  </tr>
+                                  <tr>
+                                     <td>Contact Number:</td>
+                                     <td>9717449696</td>
+                                  </tr>
+                                  <tr>
+                                     <td>Mail At:</td>
+                                     <td>kapil@krugerindia.com</td>
+                                  </tr>
+                                </tbody>
+                             </table>
+                                
+                         </div>
+                       </div>
+                     </div>
+                   </div>
+                    
+                    <!-- <a href="http://"></a> -->
+                
+                <h4 id="chart_name" style="display:none;" class="text-center text-white m-t-10"> Graphical Representation Of  </h4>
+                <div class="m-t-10"id="oven" style="width:100%; height:400px;text-align:center;display:none;">
+                   
+            </div>
+          </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger waves-effect text-left modalclosetest" data-dismiss="modal">Close</button>
+            </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+ </div>
+ </div>
+
+  <!------------END  GET DETAIL FUCTION ---------------------------->
+
+
+ 
+
+   <div id="main-wrapper">
+       <header class="topbar">
+         
+           <nav class="navbar top-navbar navbar-expand-md navbar-light">
+             
+               <!-- ============================================================== -->
+               <!-- Logo -->
+               <!-- ============================================================== -->
+               <div class="navbar-header" style="line-height:0px; height:70px">
+                
+                   <a class="navbar-brand" href="/">
+                       <!-- Logo icon -->
+                       <b id="test">
+                           <!--You can put here icon as well // <i class="wi wi-sunset"></i> //-->
+                           <!-- Dark Logo icon -->
+                           <img src="/static/oscda/assets/images/tss-logo-wh.png" alt="homepage" class="dark-logo" id="logo-dark" style="display:none!important;"/>
+                           <!-- Light Logo icon -->
+                           <img src="/static/oscda/assets/images/tss-logo-wh.png" alt="homepage" class="light-logo" id = "logo-light"/>
+                       </b>
+                       <!--End Logo icon -->
+                       <!-- Logo text --><span>
+                        <!-- dark Logo text -->
+                        <!-- <img src="/static/oscda/assets/images/tss-text.png" alt="homepage" class="dark-logo" /> -->
+                        <div  id = "logo-text-dark" class="dark-logo">
+                          <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+                            <!-- Created with Inkscape (http://www.inkscape.org/) -->
+                          
+
+                        </div>
+
+                       
+                        <div  id = "logo-text" class="light-logo">
+                           <svg class="tyg"
+                           xmlns:dc="http://purl.org/dc/elements/1.1/"
+                           xmlns:cc="http://creativecommons.org/ns#"
+                           xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+                           xmlns:svg="http://www.w3.org/2000/svg"
+                           xmlns="http://www.w3.org/2000/svg"
+                           xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+                           xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+                           version="1.1"
+                           id="Capa_1"
+                           x="0px"
+                           y="0px"
+                           viewBox="0 0 512 512"
+                           style="enable-background:new 0 0 512 512;"
+                           xml:space="preserve"
+                           sodipodi:docname="otherdemo2.svg"
+                           inkscape:version="0.92.4 (f8dce91, 2019-08-02)"><metadata
+                           id="metadata2556"><rdf:RDF><cc:Work
+                               rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type
+                                 rdf:resource="http://purl.org/dc/dcmitype/StillImage" /><dc:title></dc:title></cc:Work></rdf:RDF></metadata><defs
+                           id="defs2554" /><sodipodi:namedview
+                           pagecolor="#ffffff"
+                           bordercolor="#666666"
+                           borderopacity="1"
+                           objecttolerance="10"
+                           gridtolerance="10"
+                           guidetolerance="10"
+                           inkscape:pageopacity="0"
+                           inkscape:pageshadow="2"
+                           inkscape:window-width="1920"
+                           inkscape:window-height="960"
+                           id="namedview2552"
+                           showgrid="false"
+                           inkscape:zoom="2.6074562"
+                           inkscape:cx="88.537935"
+                           inkscape:cy="309.29894"
+                           inkscape:window-x="0"
+                           inkscape:window-y="27"
+                           inkscape:window-maximized="1"
+                           inkscape:current-layer="Capa_1"
+                           showguides="false" />
+                        <g
+                           id="g2463"
+                           transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)"
+                           style="stroke-width:3.98912787">
+                          <path
+                           style="fill:#dbd9dc;stroke-width:3.98912787"
+                           d="M 29.656,397.656 18.343,386.343 83.312,321.374 c 5.953,-5.957 14.195,-9.375 22.625,-9.375 H 152 v 16 h -46.063 c -4.211,0 -8.336,1.707 -11.313,4.688 z"
+                           id="path2455"
+                           inkscape:connector-curvature="0" />
+                          <path
+                           style="fill:#dbd9dc;stroke-width:3.98912787"
+                           d="M 406.063,200 H 360 v -16 h 46.063 c 4.211,0 8.336,-1.707 11.313,-4.688 l 64.969,-64.969 11.313,11.313 -64.969,64.969 C 422.734,196.582 414.492,200 406.063,200 Z"
+                           id="path2457"
+                           inkscape:connector-curvature="0" />
+                          <path
+                           style="fill:#dbd9dc;stroke-width:3.98912787"
+                           d="m 200,152 h -16 v -46.059 c 0,-4.27 -1.664,-8.289 -4.688,-11.316 l -64.969,-64.969 11.313,-11.313 64.969,64.969 c 6.047,6.051 9.375,14.086 9.375,22.629 z"
+                           id="path2459"
+                           inkscape:connector-curvature="0" />
+                          <path
+                           style="fill:#dbd9dc;stroke-width:3.98912787"
+                           d="M 386.344,493.656 321.375,428.687 C 315.328,422.636 312,414.601 312,406.058 V 360 h 16 v 46.059 c 0,4.27 1.664,8.289 4.688,11.316 l 64.969,64.969 z"
+                           id="path2461"
+                           inkscape:connector-curvature="0" />
+                        </g>
+                        <g
+                           id="g2473"
+                           transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)"
+                           style="stroke-width:3.98912787">
+                          <rect
+                           x="312"
+                           y="40"
+                           style="fill:#c9c6ca;stroke-width:3.98912787"
+                           width="16"
+                           height="112"
+                           id="rect2465" />
+                          <rect
+                           x="184"
+                           y="360"
+                           style="fill:#c9c6ca;stroke-width:3.98912787"
+                           width="16"
+                           height="112"
+                           id="rect2467" />
+                          <rect
+                           x="40"
+                           y="184"
+                           style="fill:#c9c6ca;stroke-width:3.98912787"
+                           width="112"
+                           height="16"
+                           id="rect2469" />
+                          <rect
+                           x="360"
+                           y="312"
+                           style="fill:#c9c6ca;stroke-width:3.98912787"
+                           width="112"
+                           height="16"
+                           id="rect2471" />
+                        </g>
+                        <g
+                           id="g2479"
+                           transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)"
+                           style="stroke-width:3.98912787">
+                          <path
+                           style="fill:#dbd9dc;stroke-width:3.98912787"
+                           d="M 280,416 V 96 c 0,-4.418 3.582,-8 8,-8 v 0 c 4.418,0 8,3.582 8,8 v 320 c 0,4.418 -3.582,8 -8,8 v 0 c -4.418,0 -8,-3.582 -8,-8 z"
+                           id="path2475"
+                           inkscape:connector-curvature="0" />
+                          <path
+                           style="fill:#dbd9dc;stroke-width:3.98912787"
+                           d="M 216,416 V 96 c 0,-4.418 3.582,-8 8,-8 v 0 c 4.418,0 8,3.582 8,8 v 320 c 0,4.418 -3.582,8 -8,8 v 0 c -4.418,0 -8,-3.582 -8,-8 z"
+                           id="path2477"
+                           inkscape:connector-curvature="0" />
+                        </g>
+                        <path
+                           style="fill:#c9c6ca;stroke-width:1"
+                           d="M 113.40678,321.35594 V 203.66103 c 0,-1.04929 0.94862,-1.89831 2.11864,-1.89831 1.17003,0 2.11865,0.84902 2.11865,1.89831 v 117.69491 c 0,1.04928 -0.94862,1.8983 -2.11865,1.8983 -1.17002,0 -2.11864,-0.84902 -2.11864,-1.8983 z"
+                           id="path2481"
+                           inkscape:connector-curvature="0" />
+                        <g
+                           id="g2487"
+                           transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)"
+                           style="stroke-width:3.98912787">
+                          <path
+                           style="fill:#dbd9dc;stroke-width:3.98912787"
+                           d="M 416,232 H 96 c -4.418,0 -8,-3.582 -8,-8 v 0 c 0,-4.418 3.582,-8 8,-8 h 320 c 4.418,0 8,3.582 8,8 v 0 c 0,4.418 -3.582,8 -8,8 z"
+                           id="path2483"
+                           inkscape:connector-curvature="0" />
+                          <path
+                           style="fill:#dbd9dc;stroke-width:3.98912787"
+                           d="M 416,296 H 96 c -4.418,0 -8,-3.582 -8,-8 v 0 c 0,-4.418 3.582,-8 8,-8 h 320 c 4.418,0 8,3.582 8,8 v 0 c 0,4.418 -3.582,8 -8,8 z"
+                           id="path2485"
+                           inkscape:connector-curvature="0" />
+                        </g>
+                        <path
+                           style="fill:#c9c6ca;stroke-width:1"
+                           d="M 181.20339,264.40679 H 49.847459 c -1.171081,0 -2.118643,-0.84997 -2.118643,-1.89831 0,-1.04834 0.947562,-1.8983 2.118643,-1.8983 H 181.20339 c 1.17108,0 2.11864,0.84996 2.11864,1.8983 0,1.04834 -0.94756,1.89831 -2.11864,1.89831 z"
+                           id="path2489"
+                           inkscape:connector-curvature="0" />
+                        <path
+                           style="fill:#ffffffc2;stroke-width:1"
+                           d="M 138.83051,290.98306 H 92.220341 c -4.680351,0 -8.474577,-3.39963 -8.474577,-7.59323 v -41.76271 c 0,-4.19358 3.794226,-7.59321 8.474577,-7.59321 h 46.610169 c 4.68034,0 8.47457,3.39963 8.47457,7.59321 v 41.76271 c 0,4.1936 -3.79423,7.59323 -8.47457,7.59323 z"
+                           id="path2491"
+                           inkscape:connector-curvature="0" />
+                        <path
+                           style="fill:#1e88e5;stroke-width:1"
+                           d="M 138.78257,287.18645 H 92.172402 c -2.340308,0 -4.237289,-1.6997 -4.237289,-3.79662 v -41.76271 c 0,-2.09692 1.896981,-3.7966 4.237289,-3.7966 h 46.610168 c 2.3403,0 4.23728,1.69968 4.23728,3.7966 v 41.76271 c 0,2.09692 -1.89698,3.79662 -4.23728,3.79662 z"
+                           id="path2493"
+                           inkscape:connector-curvature="0" />
+                        
+                        <g
+                           id="g2501"
+                           transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)"
+                           style="stroke-width:3.98912787">
+                          <circle class="blink"
+                           style="fill:#4bd7c8;stroke-width:3.98912787"
+                           cx="40"
+                           cy="192"
+                           r="16"
+                           id="circle2497" />
+                          <circle class="blink"
+                           style="fill:#4bd7c8;stroke-width:3.98912787"
+                           cx="472"
+                           cy="320"
+                           r="16"
+                           id="circle2499" />
+                        </g>
+                        <g
+                           id="g2507"
+                           transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)"
+                           style="stroke-width:3.98912787">
+                          <circle class="blink"
+                           style="fill:#99e9df;stroke-width:3.98912787"
+                           cx="24"
+                           cy="392"
+                           r="16"
+                           id="circle2503" />
+                          <circle class="blink"
+                           style="fill:#99e9df;stroke-width:3.98912787"
+                           cx="488"
+                           cy="120"
+                           r="16"
+                           id="circle2505" />
+                        </g>
+                        <g
+                           id="g2513"
+                           transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)"
+                           style="stroke-width:3.98912787">
+                          <circle class="blink"
+                           style="fill:#4bd7c8;stroke-width:3.98912787"
+                           cx="320"
+                           cy="40"
+                           r="16"
+                           id="circle2509" />
+                          <circle class="blink"
+                           style="fill:#4bd7c8;stroke-width:3.98912787"
+                           cx="192"
+                           cy="472"
+                           r="16"
+                           id="circle2511" />
+                        </g>
+                        <g
+                           id="g2519"
+                           transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)"
+                           style="stroke-width:3.98912787">
+                          <circle class="blink"
+                           style="fill:#99e9df;stroke-width:3.98912787"
+                           cx="120"
+                           cy="24"
+                           r="16"
+                           id="circle2515" />
+                          <circle class="blink"
+                           style="fill:#99e9df;stroke-width:3.98912787"
+                           cx="392"
+                           cy="488"
+                           r="16"
+                           id="circle2517" />
+                        </g>
+                        <g
+                           id="g2521">
+                        </g>
+                        <g
+                           id="g2523">
+                        </g>
+                        <g
+                           id="g2525">
+                        </g>
+                        <g
+                           id="g2527">
+                        </g>
+                        <g
+                           id="g2529">
+                        </g>
+                        <g
+                           id="g2531">
+                        </g>
+                        <g
+                           id="g2533">
+                        </g>
+                        <g
+                           id="g2535">
+                        </g>
+                        <g
+                           id="g2537">
+                        </g>
+                        <g
+                           id="g2539">
+                        </g>
+                        <g
+                           id="g2541">
+                        </g>
+                        <g
+                           id="g2543">
+                        </g>
+                        <g
+                           id="g2545">
+                        </g>
+                        <g
+                           id="g2547">
+                        </g>
+                        <g
+                           id="g2549">
+                        </g>
+                        <text
+                           xml:space="preserve"
+                           style="font-style:normal;font-weight:normal;font-size:192px;line-height:85.34999847;font-family:Dyuthi;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;-inkscape-font-specification:Dyuthi;font-stretch:normal;font-variant:normal;"
+                           x="234.30508"
+                           y="261.42374"
+                           id="text6806"><tspan
+                             sodipodi:role="line"
+                             id="tspan6804"
+                             x="234.30508"
+                             y="8504.8984" /></text>
+                        
+                        
+                        <text
+                           xml:space="preserve"
+                           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:87.9677887px;line-height:85.34999847;font-family:Dyuthi;-inkscape-font-specification:Dyuthi;letter-spacing:0px;word-spacing:0px;fill:#fff;fill-opacity:1;stroke:none;stroke-width:1;"
+                           x="168.57191"
+                           y="327.22345"
+                           id="text6822"
+                           transform="scale(1.1523615,0.86778324)"><tspan
+                             sodipodi:role="line"
+                             id="tspan6820"
+                             x="168.57191"
+                             y="327.22345"
+                             style="fill:#fff;fill-opacity:1;stroke-width:1;">i-Tips</tspan></text>
+                        
+                        
+                        <g
+                           id="g4797"
+                           transform="translate(6.136251)"><text
+                             transform="scale(1.0266301,0.97406066)"
+                             id="text1005"
+                             y="278.75613"
+                             x="89.400116"
+                             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;line-height:85.34999847;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';letter-spacing:0px;word-spacing:0px;fill:#fff;fill-opacity:1;stroke:none;stroke-width:1"
+                             xml:space="preserve"><tspan
+                               style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';fill:#fff;fill-opacity:1;stroke-width:1"
+                               y="278.75613"
+                               x="89.400116"
+                               id="tspan1003"
+                               sodipodi:role="line">I </tspan></text>
+                        <text
+                             xml:space="preserve"
+                             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:20.99293518px;line-height:85.34999847;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';letter-spacing:0px;word-spacing:0px;fill:#fff;fill-opacity:1;stroke:none;stroke-width:1"
+                             x="94.926537"
+                             y="286.05658"
+                             id="text1068"
+                             transform="scale(1.0584375,0.9447889)"><tspan
+                               sodipodi:role="line"
+                               id="tspan1066"
+                               x="94.926537"
+                               y="286.05658"
+                               style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:20.99293518px;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';fill:#fff;fill-opacity:1;stroke-width:1">o</tspan></text>
+                        <text
+                             xml:space="preserve"
+                             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;line-height:85.34999847;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';letter-spacing:0px;word-spacing:0px;fill:#fff;fill-opacity:1;stroke:none;stroke-width:1"
+                             x="108.73224"
+                             y="278.26398"
+                             id="text1072"
+                             transform="scale(1.0266301,0.97406066)"><tspan
+                               sodipodi:role="line"
+                               id="tspan1070"
+                               x="108.73224"
+                               y="278.26398"
+                               style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';fill:#fff;fill-opacity:1;stroke-width:1">T</tspan></text>
+                        </g></svg>
+                        </div>
+                      </span>
+                       </a>
+               </div>
+                  <div class="navbar-collapse">
+                    <ul class="navbar-nav mr-auto mt-md-0">
+                      <img class="kubota" src="/static/img/kubota.png" />
+
+                        <li class="nav-item"> <a class="nav-link nav-toggler hidden-md-up text-muted waves-effect waves-dark" href="javascript:void(0)"><i class="mdi mdi-menu"></i></a> </li>
+                        <li class="nav-item"> <a class="nav-link sidebartoggler hidden-sm-down text-muted waves-effect waves-dark" href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
+                        <li class="nav-item"> 
+                            <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+                            <svg class="tygps" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:svg="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" id="Capa_1" x="0px" y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve" sodipodi:docname="otherdemo2.svg" inkscape:version="0.92.4 (f8dce91, 2019-08-02)"><metadata id="metadata2556"><rdf:rdf><cc:work rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"></dc:type><dc:title></dc:title></cc:work></rdf:rdf></metadata><defs id="defs2554"></defs><sodipodi:namedview pagecolor="#ffffff" bordercolor="#666666" borderopacity="1" objecttolerance="10" gridtolerance="10" guidetolerance="10" inkscape:pageopacity="0" inkscape:pageshadow="2" inkscape:window-width="1920" inkscape:window-height="960" id="namedview2552" showgrid="false" inkscape:zoom="2.6074562" inkscape:cx="88.537935" inkscape:cy="309.29894" inkscape:window-x="0" inkscape:window-y="27" inkscape:window-maximized="1" inkscape:current-layer="Capa_1" showguides="false"></sodipodi:namedview>
+                              <g id="g2463" transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)" style="stroke-width:3.98912787">
+                                <path style="fill:#dbd9dc;stroke-width:3.98912787" d="M 29.656,397.656 18.343,386.343 83.312,321.374 c 5.953,-5.957 14.195,-9.375 22.625,-9.375 H 152 v 16 h -46.063 c -4.211,0 -8.336,1.707 -11.313,4.688 z" id="path2455" inkscape:connector-curvature="0"></path>
+                                <path style="fill:#dbd9dc;stroke-width:3.98912787" d="M 406.063,200 H 360 v -16 h 46.063 c 4.211,0 8.336,-1.707 11.313,-4.688 l 64.969,-64.969 11.313,11.313 -64.969,64.969 C 422.734,196.582 414.492,200 406.063,200 Z" id="path2457" inkscape:connector-curvature="0"></path>
+                                <path style="fill:#dbd9dc;stroke-width:3.98912787" d="m 200,152 h -16 v -46.059 c 0,-4.27 -1.664,-8.289 -4.688,-11.316 l -64.969,-64.969 11.313,-11.313 64.969,64.969 c 6.047,6.051 9.375,14.086 9.375,22.629 z" id="path2459" inkscape:connector-curvature="0"></path>
+                                <path style="fill:#dbd9dc;stroke-width:3.98912787" d="M 386.344,493.656 321.375,428.687 C 315.328,422.636 312,414.601 312,406.058 V 360 h 16 v 46.059 c 0,4.27 1.664,8.289 4.688,11.316 l 64.969,64.969 z" id="path2461" inkscape:connector-curvature="0"></path>
+                              </g>
+                              <g id="g2473" transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)" style="stroke-width:3.98912787">
+                                <rect x="312" y="40" style="fill:#c9c6ca;stroke-width:3.98912787" width="16" height="112" id="rect2465"></rect>
+                                <rect x="184" y="360" style="fill:#c9c6ca;stroke-width:3.98912787" width="16" height="112" id="rect2467"></rect>
+                                <rect x="40" y="184" style="fill:#c9c6ca;stroke-width:3.98912787" width="112" height="16" id="rect2469"></rect>
+                                <rect x="360" y="312" style="fill:#c9c6ca;stroke-width:3.98912787" width="112" height="16" id="rect2471"></rect>
+                              </g>
+                              <g id="g2479" transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)" style="stroke-width:3.98912787">
+                                <path style="fill:#dbd9dc;stroke-width:3.98912787" d="M 280,416 V 96 c 0,-4.418 3.582,-8 8,-8 v 0 c 4.418,0 8,3.582 8,8 v 320 c 0,4.418 -3.582,8 -8,8 v 0 c -4.418,0 -8,-3.582 -8,-8 z" id="path2475" inkscape:connector-curvature="0"></path>
+                                <path style="fill:#dbd9dc;stroke-width:3.98912787" d="M 216,416 V 96 c 0,-4.418 3.582,-8 8,-8 v 0 c 4.418,0 8,3.582 8,8 v 320 c 0,4.418 -3.582,8 -8,8 v 0 c -4.418,0 -8,-3.582 -8,-8 z" id="path2477" inkscape:connector-curvature="0"></path>
+                              </g>
+                              <path style="fill:#c9c6ca;stroke-width:1" d="M 113.40678,321.35594 V 203.66103 c 0,-1.04929 0.94862,-1.89831 2.11864,-1.89831 1.17003,0 2.11865,0.84902 2.11865,1.89831 v 117.69491 c 0,1.04928 -0.94862,1.8983 -2.11865,1.8983 -1.17002,0 -2.11864,-0.84902 -2.11864,-1.8983 z" id="path2481" inkscape:connector-curvature="0"></path>
+                              <g id="g2487" transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)" style="stroke-width:3.98912787">
+                                <path style="fill:#dbd9dc;stroke-width:3.98912787" d="M 416,232 H 96 c -4.418,0 -8,-3.582 -8,-8 v 0 c 0,-4.418 3.582,-8 8,-8 h 320 c 4.418,0 8,3.582 8,8 v 0 c 0,4.418 -3.582,8 -8,8 z" id="path2483" inkscape:connector-curvature="0"></path>
+                                <path style="fill:#dbd9dc;stroke-width:3.98912787" d="M 416,296 H 96 c -4.418,0 -8,-3.582 -8,-8 v 0 c 0,-4.418 3.582,-8 8,-8 h 320 c 4.418,0 8,3.582 8,8 v 0 c 0,4.418 -3.582,8 -8,8 z" id="path2485" inkscape:connector-curvature="0"></path>
+                              </g>
+                              <path style="fill:#c9c6ca;stroke-width:1" d="M 181.20339,264.40679 H 49.847459 c -1.171081,0 -2.118643,-0.84997 -2.118643,-1.89831 0,-1.04834 0.947562,-1.8983 2.118643,-1.8983 H 181.20339 c 1.17108,0 2.11864,0.84996 2.11864,1.8983 0,1.04834 -0.94756,1.89831 -2.11864,1.89831 z" id="path2489" inkscape:connector-curvature="0"></path>
+                              <path style="fill:#ffffffc2;stroke-width:1" d="M 138.83051,290.98306 H 92.220341 c -4.680351,0 -8.474577,-3.39963 -8.474577,-7.59323 v -41.76271 c 0,-4.19358 3.794226,-7.59321 8.474577,-7.59321 h 46.610169 c 4.68034,0 8.47457,3.39963 8.47457,7.59321 v 41.76271 c 0,4.1936 -3.79423,7.59323 -8.47457,7.59323 z" id="path2491" inkscape:connector-curvature="0"></path>
+                              <path style="fill:#1e88e5;stroke-width:1" d="M 138.78257,287.18645 H 92.172402 c -2.340308,0 -4.237289,-1.6997 -4.237289,-3.79662 v -41.76271 c 0,-2.09692 1.896981,-3.7966 4.237289,-3.7966 h 46.610168 c 2.3403,0 4.23728,1.69968 4.23728,3.7966 v 41.76271 c 0,2.09692 -1.89698,3.79662 -4.23728,3.79662 z" id="path2493" inkscape:connector-curvature="0"></path>
+                              
+                              <g id="g2501" transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)" style="stroke-width:3.98912787">
+                                <circle class="blink" style="fill:#4bd7c8;stroke-width:3.98912787" cx="40" cy="192" r="16" id="circle2497"></circle>
+                                <circle class="blink" style="fill:#4bd7c8;stroke-width:3.98912787" cx="472" cy="320" r="16" id="circle2499"></circle>
+                              </g>
+                              <g id="g2507" transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)" style="stroke-width:3.98912787">
+                                <circle class="blink" style="fill:#99e9df;stroke-width:3.98912787" cx="24" cy="392" r="16" id="circle2503"></circle>
+                                <circle class="blink" style="fill:#99e9df;stroke-width:3.98912787" cx="488" cy="120" r="16" id="circle2505"></circle>
+                              </g>
+                              <g id="g2513" transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)" style="stroke-width:3.98912787">
+                                <circle class="blink" style="fill:#4bd7c8;stroke-width:3.98912787" cx="320" cy="40" r="16" id="circle2509"></circle>
+                                <circle class="blink" style="fill:#4bd7c8;stroke-width:3.98912787" cx="192" cy="472" r="16" id="circle2511"></circle>
+                              </g>
+                              <g id="g2519" transform="matrix(0.26483051,0,0,0.23728813,47.728816,201.76272)" style="stroke-width:3.98912787">
+                                <circle class="blink" style="fill:#99e9df;stroke-width:3.98912787" cx="120" cy="24" r="16" id="circle2515"></circle>
+                                <circle class="blink" style="fill:#99e9df;stroke-width:3.98912787" cx="392" cy="488" r="16" id="circle2517"></circle>
+                              </g>
+                              <g id="g2521">
+                              </g>
+                              <g id="g2523">
+                              </g>
+                              <g id="g2525">
+                              </g>
+                              <g id="g2527">
+                              </g>
+                              <g id="g2529">
+                              </g>
+                              <g id="g2531">
+                              </g>
+                              <g id="g2533">
+                              </g>
+                              <g id="g2535">
+                              </g>
+                              <g id="g2537">
+                              </g>
+                              <g id="g2539">
+                              </g>
+                              <g id="g2541">
+                              </g>
+                              <g id="g2543">
+                              </g>
+                              <g id="g2545">
+                              </g>
+                              <g id="g2547">
+                              </g>
+                              <g id="g2549">
+                              </g>templates/scada/conveyor_layout.html
+                              <text xml:space="preserve" style="font-style:normal;font-weight:normal;font-size:192px;line-height:85.34999847;font-family:Dyuthi;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;-inkscape-font-specification:Dyuthi;font-stretch:normal;font-variant:normal;" x="234.30508" y="261.42374" id="text6806"><tspan sodipodi:role="line" id="tspan6804" x="234.30508" y="8504.8984"></tspan></text>
+                              
+                              
+                              <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:87.9677887px;line-height:85.34999847;font-family:Dyuthi;-inkscape-font-specification:Dyuthi;letter-spacing:0px;word-spacing:0px;fill:#fff;fill-opacity:1;stroke:none;stroke-width:1;" x="168.57191" y="327.22345" id="text6822" transform="scale(1.1523615,0.86778324)"><tspan sodipodi:role="line" id="tspan6820" x="168.57191" y="327.22345" style="fill:#fff;fill-opacity:1;stroke-width:1;">i-Tips</tspan></text>
+                              
+                              
+                              <g id="g4797" transform="translate(6.136251)"><text transform="scale(1.0266301,0.97406066)" id="text1005" y="278.75613" x="89.400116" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;line-height:85.34999847;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';letter-spacing:0px;word-spacing:0px;fill:#fff;fill-opacity:1;stroke:none;stroke-width:1" xml:space="preserve"><tspan style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';fill:#fff;fill-opacity:1;stroke-width:1" y="278.75613" x="89.400116" id="tspan1003" sodipodi:role="line">I </tspan></text>
+                              <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:20.99293518px;line-height:85.34999847;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';letter-spacing:0px;word-spacing:0px;fill:#fff;fill-opacity:1;stroke:none;stroke-width:1" x="94.926537" y="286.05658" id="text1068" transform="scale(1.0584375,0.9447889)"><tspan sodipodi:role="line" id="tspan1066" x="94.926537" y="286.05658" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:20.99293518px;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';fill:#fff;fill-opacity:1;stroke-width:1">o</tspan></text>
+                              <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;line-height:85.34999847;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';letter-spacing:0px;word-spacing:0px;fill:#fff;fill-opacity:1;stroke:none;stroke-width:1" x="108.73224" y="278.26398" id="text1072" transform="scale(1.0266301,0.97406066)"><tspan sodipodi:role="line" id="tspan1070" x="108.73224" y="278.26398" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:24px;font-family:'Bitstream Charter';-inkscape-font-specification:'Bitstream Charter';fill:#fff;fill-opacity:1;stroke-width:1">T</tspan></text>
+                              </g></svg>
+                         
+                        </li>
+                      </ul>
+                      <ul class="navbar-nav my-lg-0">
+                        <li class="nav-item dropdown">
+                           <a class="nav-link dropdown-toggle text-muted waves-effect waves-dark" href="" id="2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                             <i class="mdi mdi-power-plug" id ="connected" style="display:none;color: #55ce63;font-size: 22px;"></i>
+                             <i class="mdi mdi-power-plug-off" id ="disconnected" style="display:none;color:red;font-size: 22px;"></i>
+
+                            
+                           </a>
+
+                       </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-muted text-muted waves-effect waves-dark" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="mdi mdi-message"></i>
+                                <div class="notify"> <span class="heartbit"></span> <span class="point"></span> </div>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right mailbox scale-up">
+                                <ul>
+                                    <li>{% get_activities as activity %}
+                                        <div class="drop-title">Notifications</div>
+                                    </li>
+                                    <li>
+                                        <div class="message-center">
+                                            
+                                             {% for act in activity %}
+                                        {% if request.user == act.assigned_to %}
+                                            <a href="/eq/maint/{{act.equip_id|slugify}}/">
+                                                <div class="btn btn-danger btn-circle"><i class="fa fa-link"></i></div>
+                                                <div class="mail-contnet">
+                                                    <h5>{{act.activity_name}}</h5> <span class="mail-desc">{{act.equip_id}}</span> <span class="time"> {{act.from_date|date:'d-M-Y'}} to {{act.to_date|date:'d-M-Y'}}</span> 
+                                                </div>
+                                            </a>
+                                             {% endif %}
+                                      {% endfor %}
+                                        </div>
+                                       
+                                    </li>
+                                    <li>
+                                        <a class="nav-link text-center" href="/qr/maint/myactivity"> <strong>Check all notifications</strong> <i class="fa fa-angle-right"></i> </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-muted waves-effect waves-dark" href="" id="2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="mdi mdi-email"></i>
+                                <div class="notify"> <span class="heartbit"></span> <span class="point"></span> </div>
+                            </a>
+                 
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-muted waves-effect waves-dark" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                              {% if request.user.userprofile.profile_photo %}
+                                <img src="{{request.user.userprofile.profile_photo.url}}" alt="{{request.user.first_name}}" class="profile-pic" />
+                              {% else %}
+                                <p class="  btn-success btn btn-circle" style="padding:5px;width:auto;height:auto;margin-top:6px;">{{ request.user.first_name|make_list|first }}{{ request.user.last_name|make_list|first }}</p>
+                                {%endif%}
+                              </a>
+                            <div class="dropdown-menu dropdown-menu-right scale-up">
+                                <ul class="dropdown-user">
+                                    <li>
+                                        <div class="dw-user-box">
+                                            <div class="u-img">
+                                              {% if request.user.userprofile.profile_photo %}
+                                              <img src="{{request.user.userprofile.profile_photo.url}}" alt="{{request.user.first_name}}"></div>
+                                              {% else %}
+                                                <p class="  btn-success btn btn-circle" style="padding:5px;width:auto;height:auto;margin-top:6px;">{{ request.user.first_name|make_list|first }}{{ request.user.last_name|make_list|first }}</p>
+                                                {%endif%}
+                                            <div class="u-text">
+                                                <h4>{{request.user.first_name}} {{request.user.last_name}}</h4>
+                                                
+                                        </div>
+                                    </li>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href="#"><i class="ti-email"></i> Inbox</a></li>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href="{% url 'accounts:profile' request.user.username %}"><i class="ti-settings"></i> Account Setting</a></li>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href="{% url 'qr:myactivity' %}"><i class="mdi mdi-package-variant"></i> My Activity List</a></li>
+                                    <li role="separator" class="divider"></li>
+                                    <li><a href="/logout/"><i class="fa fa-power-off"></i> Logout</a></li>
+                                </ul>
+                            </div>
+                        </li>
+                       
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <aside class="left-sidebar" style="position:fixed;overflow-y:auto;">
+            <div class="scroll-sidebar" id="lftside">
+              <nav class="sidebar-nav">
+                    <ul id="sidebarnav">
+                        <li> <a class="waves-effect waves-dark" href="{% url 'Dashboard:index' %}" aria-expanded="false"><i class="mdi mdi-home"></i><span class="hide-menu">&nbsp;&nbsp;Home </span></a></li>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-factory"></i><span class="hide-menu">&nbsp;&nbsp;Sheet Metal Line </span></a>
+                          <ul aria-expanded="false" class="collapse">
+                            <li><a href="{% url 'scada:sml_oven' %}">&nbsp;&nbsp;Oven OverView</a></li>
+                            <li><a href="{% url 'scada:sml_pretreatment' %}">&nbsp;&nbsp;Pretreatment Overview</a></li>
+                            <li><a href="{% url 'scada:sml_edoverview' %}">&nbsp;&nbsp;ED Overview</a></li>
+                          </ul>
+                        
+                        
+                        
+                        
+                        
+                        </li>
+                            
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="fas fa-industry"></i>&nbsp;&nbsp;<span class="hide-menu">Top Coat Line </span></a>
+                          <ul aria-expanded="false" class="collapse">
+                            <li><a href="{% url 'scada:tcl_booth' %}">&nbsp;&nbsp;Booth Overview</a></li>
+                            <li><a href="{% url 'scada:tcl_asu' %}">&nbsp;&nbsp;ASU OverView</a></li>
+                            <li><a href="{% url 'scada:tcl_sludger' %}">&nbsp;&nbsp;Sludger OverView</a></li>
+                            <li><a href="{% url 'scada:tcl_topoven' %}">&nbsp;&nbsp;Oven OverView</a></li>
+                         </ul>
+                        
+                        </li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="fas fa-ticket-alt"></i><span class="hide-menu">&nbsp;&nbsp;Chassis Line </span></a>
+                          <ul aria-expanded="false" class="collapse">
+                            <li><a href="/scada/chassis_booth">Booth Overview</a></li>
+                            <li><a href="/scada/chassis_line_asu">ASU OverView</a></li>
+                            <li><a href="/scada/chassis_line_sludger">Sludger OverView</a></li>
+                            <li><a href="/scada/chassis_pt">Pretreatment OverView</a></li>
+                            <li><a href="/scada/chassis_dry_oven">Dry Oven OverView</a></li>
+                            <li><a href="/scada/chassis_top_coat_oven">Top Coat Oven OverView</a></li>
+                         </ul>
+                    </li>
+
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-alarm" id="alarm-icon"></i><span class="hide-menu">&nbsp;&nbsp;Alarms</span></a>
+                           <ul aria-expanded="false" class="collapse">
+                               <li><a href="{% url 'scada:AlarmLog' %}">&nbsp;&nbsp;Current Alarms</a></li>
+                               <li><a href="{% url 'scada:HistoricAlarm' %}">&nbsp;&nbsp;Historical Alarms {{marquee_alarms}}</a></li>
+                          </ul>
+                       </li>
+                        <!-- <li> <a class="waves-effect waves-dark" href="{# % url 'reports:plantreport' % #}" aria-expanded="false"><i class="mdi mdi-file-chart"></i>&nbsp;&nbsp;OEE Reports</a></li> -->
+                        <!-- <li> <a class="waves-effect waves-dark" href="{# % url 'oee:oee' % #}" aria-expanded="false"><i class="mdi mdi-file-chart"></i><span class="hide-menu">&nbsp;&nbsp;OEE Reports </span></a></li> -->
+
+                        <!-- <li> <a class="waves-effect waves-dark" href="{% url 'alarm:MtbfVsMttr' %}" aria-expanded="false"><i class="mdi mdi-chart-areaspline"></i><span class="hide-menu">&nbsp;&nbsp;MTTR & MTBF</span></a></li> -->
+                        <li> <a class="waves-effect waves-dark" href="{% url 'documents:documents' %}" aria-expanded="false"><i class="mdi mdi-file-multiple"></i><span class="hide-menu">&nbsp;&nbsp;Document</span></a></li>
+                       
+                        <!-- <li> <a class="waves-effect waves-dark" href="javascript::void(0)" aria-expanded="false"><i class="mdi mdi-package-variant"></i>&nbsp;&nbsp;Assets</a></li> -->
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-package-variant"></i><span class="hide-menu">&nbsp;&nbsp;Maintenance</span></a>
+                          <ul aria-expanded="false" class="collapse">
+                               <li><a href="{% url 'qr:maint' %}">&nbsp;&nbsp;Schedule Maintenance</a></li>
+                               <li><a href="{% url 'data_logs:log_script' %}">&nbsp;&nbsp;Script Log Maintenance</a></li>
+                               <li><a href="{% url 'data_logs:export_script' %}">&nbsp;&nbsp;Export Module</a></li>
+                               <li><a href="{% url 'scada:consumption' %}">&nbsp;&nbsp;Consumption Data</a></li>
+                          </ul>
+                        </li>
+                        
+                     <!-- <li> <a class="waves-effect waves-dark" href="javascript::void(0)" aria-expanded="false"><i class="mdi mdi-robot"></i>&nbsp;&nbsp;Robots</a>
+                          
+                          <ul aria-expanded="false" class="collapse">
+                            {# % get_booths as booth % #}
+                              {# % for data in booth % #}
+                            <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false">{{data.name}}</a>
+                              
+                              <ul aria-expanded="false" class="collapse">
+                                {# % for robot in data.robot_set.all % #}
+                                  
+                                <li><a href="{#% url 'robot:robot' data.slug  robot.slug %#}"> {{robot.name}} </a></li>
+                                
+                                {# % endfor % #}
+                              </ul>
+                            </li>
+                               {# % endfor % #}
+
+                          </ul>
+                        </li> -->
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-chart-scatterplot-hexbin" ></i><span class="hide-menu">&nbsp;&nbsp;Analysis</span></a>
+                                                <ul aria-expanded="false" class="collapse">
+                                                   <li><a href="{% url 'reports:Plantanalysis' %}">&nbsp;&nbsp;Plant Analog Analysis</a></li>
+                                                   <li><a href="{% url 'reports:Plantdigitalanalysis' %}">&nbsp;&nbsp;Plant Digital Analysis</a></li>
+                                                </ul>
+                        </li>
+                        
+                         
+                       
+                      <!-- <li> <a class="waves-effect waves-dark" href="{% url 'quality:trace' %}" aria-expanded="false"><i class="mdi mdi-shovel"></i><span class="hide-menu">&nbsp;&nbsp;Traceability</span></a></li> -->
+                      
+                      <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><img src="/static/img/convyor.png" style="height: 25px;"></i><span class="hide-menu">&nbsp;&nbsp;Conveyor layout</span></a>
+                        <ul aria-expanded="false" class="collapse">
+                           <li><a href="{% url 'scada:conveyor' %}">&nbsp;&nbsp;Main Conveyor Layout</a></li>
+                           <li><a href="{% url 'scada:plb_conveyor' %}">&nbsp;&nbsp;PLB Conveyor Layout</a></li>
+                           <li><a href="{% url 'scada:plc_conveyor' %}">&nbsp;&nbsp;PLC Conveyor Layout</a></li>
+                           
+                        </ul>
+                      </li>
+                      <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="fas fa-code-branch" ></i><span class="hide-menu">&nbsp;&nbsp;General layout</span></a>
+                        <ul aria-expanded="false" class="collapse">
+                           <li><a href="{% url 'scada:sheetmetal_layout' %}">&nbsp;&nbsp;Sheet Metal Layout</a></li>
+                           <li><a href="{% url 'scada:chassisline_layout' %}">&nbsp;&nbsp;Chassis layout</a></li>
+                           
+                        </ul>
+                      </li>
+                      <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><img src="/static/img/RO-UF.png" style="height: 25px;"></i><span class="hide-menu">&nbsp;&nbsp;RO & DM SYSTEM</span></a>
+                        <ul aria-expanded="false" class="collapse">
+                           <li><a href="{% url 'scada:RO_System' %}">&nbsp;&nbsp;RO SYSTEM</a></li>
+                           <li><a href="{% url 'scada:UF_System' %}">&nbsp;&nbsp;UF SYSTEM</a></li>
+                           <li><a href="{% url 'scada:DM_System' %}">&nbsp;&nbsp;DM SYSTEM</a></li>
+                        </ul>
+                      </li>
+                      <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="fas fa-sitemap"></i><span class="hide-menu">&nbsp;&nbsp;Network</span></a>
+                        <ul aria-expanded="false" class="collapse">
+                           <li><a href="{% url 'data_logs:ip_log' %}">&nbsp;&nbsp;PLC CONNECTION</a></li>
+                           
+                           
+                        </ul>
+                      </li>
+                      <li> <a class="waves-effect waves-dark" href="{% url 'documents:user_manual' %}" aria-expanded="false"><i class="mdi mdi-file-pdf"></i><span class="hide-menu">&nbsp;&nbsp;User Manual</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="sidebar-footer sidebar-nav" style="height:70px;">
+             <a  class="link dropdown-toggle " data-toggle="dropdown" style="padding:8px;"><i class="mdi mdi-settings "></i></a>
+                 <div class="dropdown-menu">
+                    <a class="dropdown-item" href="{% url 'configuration:Alertconfiguration' %}" style="font-size:14px;"><i class="mdi mdi-alert" style="color:#ffb22b;" ></i>&nbsp;&nbsp;Alert Configurations</a>
+                    <a class="dropdown-item right-side-toggle pull-right" href="javascript:void(0)" style="font-size:14px;"><i class="ti-settings"></i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Color Configurations</a>
+                    <a class="dropdown-item" href="{% url 'accounts:newuser' %}"style="font-size:14px;"><i class="mdi mdi-account-plus" ></i>&nbsp;&nbsp;Register New User</a>
+                    <a class="dropdown-item" href="/configuration/"  style="font-size:14px;"><i class="mdi mdi-tag " ></i>&nbsp;&nbsp;OpenSCADA Configurations</a>
+                    <a class="dropdown-item" href="{% url 'qr:qr_code' %}"  style="font-size:14px;"><i class="mdi mdi-tag " ></i>&nbsp;&nbsp;Generate QR Codes</a>
+                    
+                </div>
+             <a href="/chat/" class="link" data-toggle="tooltip" title="Chat" style="padding:8px;"><i class="mdi mdi-wechat"></i></a>
+             <a href="/logout/" class="link" data-toggle="tooltip" title="Logout" style="padding:8px;"><i class="mdi mdi-power "></i></a> </div>
+             
+        </aside>
+
+        
+
+
+
+      <div class="page-wrapper">
+          <div class="container-fluid">
+             
+              {% block body_block %}
+              {% endblock %}
+              <!-- <div class=""> 
+                  <button class="right-side-toggle waves-effect waves-light btn-success btn btn-circle btn-sm pull-right m-l-10"><i class="ti-settings text-white"></i></button>
+              </div> -->
+              <div class="right-sidebar">
+                    <div class="slimscrollright">
+                        <div class="rpanel-title"> Service Panel <span><i class="ti-close right-side-toggle"></i></span> </div>
+                        <div class="r-panel-body">
+                            <ul id="themecolors" class="m-t-20">
+                                <li><b>With Light sidebar</b></li>
+                                <li><a href="javascript:void(0)" data-theme="default" class="default-theme">1</a></li>
+                                <li><a href="javascript:void(0)" data-theme="green" class="green-theme">2</a></li>
+                                <li><a href="javascript:void(0)" data-theme="red" class="red-theme">3</a></li>
+                                <li><a href="javascript:void(0)" data-theme="blue" class="blue-theme working">4</a></li>
+                                <li><a href="javascript:void(0)" data-theme="purple" class="purple-theme">5</a></li>
+                                <li><a href="javascript:void(0)" data-theme="megna" class="megna-theme">6</a></li>
+                                <li class="d-block m-t-30"><b>With Dark sidebar</b></li>
+                                <li><a href="javascript:void(0)" data-theme="default-dark" class="default-dark-theme">7</a></li>
+                                <li><a href="javascript:void(0)" data-theme="green-dark" class="green-dark-theme">8</a></li>
+                                <li><a href="javascript:void(0)" data-theme="red-dark" class="red-dark-theme">9</a></li>
+                                <li><a href="javascript:void(0)" data-theme="blue-dark" class="blue-dark-theme">10</a></li>
+                                <li><a href="javascript:void(0)" data-theme="purple-dark" class="purple-dark-theme">11</a></li>
+                                <li><a href="javascript:void(0)" data-theme="megna-dark" class="megna-dark-theme ">12</a></li>
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+          </div>
+        </div>
+      </div>
+      <!-- <div id="chat-items"></div> -->
+      <footer class="footer"style="background-color: #1d88e5; height: 50px;"> 
+           
+        </footer>
+<div class="rigth_toast_notification" id="toast_not" style="display:none">
+   <ul>
+      {% conv_alerts as alerts %}
+     {% for d in alerts %}
+     <li><h4>Alarms!</h4> <p> {{d.name}}-{{d.des}}</p><i class="fa fa-times"></i>
+      <!-- {% if d.priority == "P1" %}
+      <li><h4>Alarms!</h4> <p> {{d.name}}-{{d.priority}}-{{d.name}}-{{d.zone}}</p><i class="fa fa-times"></i>
+      </li>
+      {% elif d.priority == "P2" %}
+      <li><h4>Alarms!</h4> <p>{{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}</p><i class="fa fa-times"></i>
+      </li>
+      {% elif d.priority == "P3" %}
+      <li><h4>Alarms!</h4> <p>{{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}</p><i class="fa fa-times"></i>
+      </li>
+      {% elif d.priority == "P4" %}
+      <li><h4>Alarms!</h4> <p>{{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}</p><i class="fa fa-times"></i>
+      </li>
+        
+      {% endif %} -->
+                      
+      {% endfor %}
+   </ul>
+</div>
+    {% compress js %}
+      <script src="/static/oscda/assets/plugins/jquery/jquery.min.js"></script>
+    {% endcompress %}
+
+    {% compress js %}
+        <script src="/static/oscda/assets/plugins/jquery/jquery.cookie.min.js"></script>
+    {% endcompress %}
+
+    {% compress js %}
+    <script src="/static/oscda/assets/plugins/popper/popper.min.js"></script>
+    {% endcompress %}
+
+    {% compress js %}
+    <script src="/static/oscda/assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    {% endcompress %}
+
+    {% compress js %}
+    <script src="/static/oscda/js/sidebarmenu.js"></script>
+    {% endcompress %}
+
+    {% compress js %}
+    <script src="/static/oscda/assets/plugins/sticky-kit-master/dist/sticky-kit.min.js"></script>
+    {% endcompress %}
+
+    {% compress js %}
+    <!-- <script src="/static/oscda/js/custom.js"></script> -->
+    <script src="/static/oscda/js/custom.min.js"></script>
+    {% endcompress %}
+    {% compress js %}
+      <script src="/static/oscda/js/jquery.slimscroll.js"></script>
+      {% endcompress %}
+    {% compress js %}
+    <!-- <script src="/static/oscda/js/dashboard3.js"></script> -->
+    {% endcompress %}
+
+    {% compress js %}
+    <script src="/static/oscda/assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+    {% endcompress %}
+    <!-- <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> -->
+    <!-- <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+    }
+    </script> -->
+
+    {% compress js %}
+    <script src="/static/oscda/assets/plugins/jquery/jquery.cookie.min.js" charset="utf-8"></script>
+    {% endcompress %}
+      <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/reconnecting-websocket/1.0.0/reconnecting-websocket.js"></script> -->
+      <script src="/static/oscda/js/toastr.min.js"></script>
+      
+
+    {% compress js %}
+    <script type="text/javascript">
+    var set = function () {
+        
+        var width = (window.innerWidth > 0) ? window.innerWidth : this.screen.width;
+        var topOffset = 70;
+        // if (width < 1170) {
+            $("body").addClass("mini-sidebar");
+            $('.navbar-brand span').hide();
+            $(".scroll-sidebar, .slimScrollDiv").css("overflow-x", "visible").parent().css("overflow", "visible");
+            $(".sidebartoggler i").addClass("ti-menu");
+            $('#logo-light').show();
+        // }
+        // else {
+        //     $("body").removeClass("mini-sidebar");
+        //     $('.navbar-brand span').show();
+        //     $(".sidebartoggler i").removeClass("ti-menu");
+        // }
+
+        var height = ((window.innerHeight > 0) ? window.innerHeight : this.screen.height) - 1;
+        height = height - topOffset;
+        if (height < 1) height = 1;
+        if (height > topOffset) {
+            $(".page-wrapper").css("min-height", (height) + "px");
+        }
+
+};
+          $(".sidebartoggler ").click(function(){
+            if(document.getElementById('lftside').style.overflowX == "visible"){
+                  $('#logo-light').hide();
+                  $('#test').hide();
+                  // toastr["warning"]("Hellooooooooooooo")
+                 
+                }
+            else{
+               $('#logo-light').show();
+               $('#test').show();
+              }
+
+          });
+          $(document).ready(function() {
+      
+            
+$(window).ready(set);
+$(window).on("resize", set);
+            // $('body').addClass('mini-sidebar');
+          })
+            if($(window).width()== 1166 || $(window).width() < 1166){
+              $('#logo-light').show();
+            }else if($(window).width() > 1166){
+              $('#logo-light').hide();
+            }
+$('.rigth_toast_notification i').click(function() {
+   $(this).parent().hide()
+});
+if($('#toast_not li').length > 0){
+ $('#toast_not').show()
+}
+else{
+   $('#toast_not').hide()
+}
+// if($('#toast_not li').length > 6){
+//  $('#toast_not ul').css('height', '750px')
+// }
+// else{
+//    $('#toast_not ul').css('height', 'unset')
+// }
+
+$.ajax({
+            url:"/api/i_o/faultalarms/",
+            type: 'GET',
+            success:function (result) {
+              console.log('resultsssssssss', result);
+          
+             
+            },
+            error:function (jqXHR, exception){
+              jqXHR.abort();
+              
+            }, 
+              });   
+
+              function close_right(){
+                 $('#rightpanel').css('right', '-500px')
+                 $('.modal-backdrop').remove()
+              }       
+    </script>
+    {% endcompress %}
+    {% block script_block %}
+    {% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,143 @@
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% block body_block %}
+
+<link rel="stylesheet" href="{% static "scada_css/pump_css/vib.css" %}"/>
+<script src="{% static "js/paper.js"%}"></script>
+<script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+<script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+<!-- <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css"> -->
+<link rel="stylesheet" href="{% static "vendor/DataTables/datatables.css" %}"/>
+<link rel="stylesheet" href="{% static "tables/tables.css" %}"/>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
+
+{%  if data  %}
+
+<table class="table" id="myTable">
+  <thead class="thead-dark">
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">EQUIPMENT ID</th>
+      <th scope="col">TEMPERATURE</th>
+      <th scope="col">VIBRATION</th>
+      <th scope="col">FREQUENCY</th>
+      <th scope="col">CURRENT</th>
+      <th scope="col">DATE</th>
+
+    </tr>
+  </thead>
+
+  <tbody>
+{% for d in data %}
+    <tr>
+
+      <td>{{d.id}}</td>
+      <td>{{d.equip_id}}</td>
+      <td>{{d.temperature}}</td>
+      <td>{{d.vibration}}</td>
+      <td>{{d.frequency}}</td>
+      <td>{{d.current}}</td>
+      <td>{{ d.date|date:'Y-m-d h:m:s' }}</td>
+    </tr>
+{% endfor %}
+  </tbody>
+
+</table>
+
+
+
+
+
+
+{% else %}
+<h3> You don't have any data</h3>
+
+{%  endif %}
+<div class="row">
+      <div class="col-lg-6">
+        <div class="card line-chart-example">
+          <div class="card-header d-flex align-items-center">
+            <h4>Relational Graph</h4>
+          </div>
+          <div class="card-body">
+            <canvas id="main2" width="800" height="600"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card bar-chart-example">
+          <div class="card-header d-flex align-items-center">
+            <h4>Average graph</h4>
+          </div>
+          <div class="card-body">
+            <canvas id="myChart2" width="800" height="600"></canvas>
+          </div>
+        </div>
+      </div>
+</div>
+
+
+
+
+
+            <footer class="main-footer">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-sm-6">
+                  <p>OpenSCADA &copy; 2018-2019</p>
+                </div>
+                <div class="col-sm-6 text-right">
+                  <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a></p>
+                  <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+                </div>
+              </div>
+            </div>
+          </footer>
+
+
+
+
+          <!-- JavaScript files-->
+
+          <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+          <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+          <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+          <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+          <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+          <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+          <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+          <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+          <script src="{% static "js/echarts.min.js"%}"></script>
+
+          <!-- <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/95368/echarts.min-v3110-english.js"></script> -->
+          <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/95368/infographic.js"></script>
+          <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/95368/tooltip.js"></script>
+
+
+
+
+
+          <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+          <!-- <script src="{% static "js/charts-home.js"%}"></script> -->
+          <!-- <script src="{% static "js/paper.js"%}"></script>
+          <script src="{% static "js/equipchart.js"%}"></script>
+          <script src="{% static "js/slider.js"%}"></script> -->
+
+          <script src="{% static "vendor/DataTables/datatables.js"%}"></script>
+          <!-- <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script> -->
+          <script src="{% static "js/tables.js"%}"></script>
+          <!-- Main File-->
+          <script src="{% static "js/front.js"%}"></script>
+          <script type="text/javascript">
+          $("#myTable").DataTable();
+
+          </script>
+
+
+
+
+
+
+
+        {% endblock %}

@@ -1,0 +1,441 @@
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% block body_block %}
+
+<!-- <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css"> -->
+<!-- <link rel="stylesheet" href="{% static "vendor/DataTables/datatables.css" %}"/> -->
+<!-- <link rel="stylesheet" href="{% static "scada_css/pump_css/vib.css" %}"/> -->
+<!-- <script src="{% static "js/paper.js"%}"></script> -->
+<!-- <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script> -->
+<!-- <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css"> -->
+<!-- <link rel="stylesheet" href="{% static "tables/tables.css" %}"/> -->
+<link rel="stylesheet" href="{% static "scada_css/alarmcss/alarmlog.css" %}"/>
+<style media="screen">
+#loader {
+position: absolute;
+left: 50%;
+top: 50%;
+z-index: 1;
+width: 150px;
+height: 150px;
+margin: -75px 0 0 -75px;
+border: 16px solid #f3f3f3;
+border-radius: 50%;
+border-top: 16px solid #3498db;
+width: 120px;
+height: 120px;
+-webkit-animation: spin 2s linear infinite;
+animation: spin 2s linear infinite;
+}
+
+@-webkit-keyframes spin {
+0% { -webkit-transform: rotate(0deg); }
+100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+/* Add animation to "page content" */
+.animate-bottom {
+position: relative;
+-webkit-animation-name: animatebottom;
+-webkit-animation-duration: 1s;
+animation-name: animatebottom;
+animation-duration: 1s
+}
+
+@-webkit-keyframes animatebottom {
+from { bottom:-100px; opacity:0 }
+to { bottom:0px; opacity:1 }
+}
+
+@keyframes animatebottom {
+from{ bottom:-100px; opacity:0 }
+to{ bottom:0; opacity:1 }
+}
+</style>
+
+<!-- <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script> -->
+
+<!-- <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script> -->
+<div class="container " style="max-width:100%;">
+  <!-- <div class="box table_row pad20">
+    <div class="row">
+    <div class="col-sm-0.5">
+    <a href="#" class="btn btn-sq-xxs btn-color">
+    <i class="fa fa-print "></i><br/>
+    </a>
+      </div>
+
+      <div class="col-0.5">
+      <a href="#" class="btn btn-sq-xxs btn-color">
+      <i class="fa fa-dashboard fa-1x"></i><br/>
+      </a>
+        </div>
+
+        <div class="col-0.5">
+        <a href="{% url  'alarm:useralrnlog' %}" class="btn btn-sq-xxs btn-color">
+        <i class="fa fa-bar-chart"></i><br/>
+        </a>
+          </div>
+
+          <div class="col-sm-0.5">
+          <a href="#" class="btn btn-sq-xxs btn-color"   id="play" >
+          <i class="fa fa-play fa-1x"></i><br/>
+          </a>
+            </div>
+
+            <div class="col-sm-0.8">
+            <a href="#" class="btn btn-sq-xxs btn-color " id="pause">
+            <i class="fa fa-pause fa-1x"></i><br/>
+            </a>
+              </div>
+    </div>
+  </div> -->
+  <div class="box table_row pad20" >
+
+<h2  class="text-center" >CURRENT ALARMS</h2>
+
+<div class=" table-responsive dataTables_wrapper no-footer">
+<table class="table display responsive nowrap dataTable no-footer dtr-inline collapsed" id="p_alarm_table" style="width:100%;">
+  <thead class="thead-dark">
+    <tr>
+
+      <th class="text-center" scope="col"> TYPE</th>
+      <th class="text-center" scope="col">PRIORITY</th>
+      <th class="text-center" scope="col">ZONE</th>
+      <th class="text-center" scope="col">I/O ADD</th>
+      <th class="text-center" scope="col">ALARM TEXT</th>
+      <th class="text-center" scope="col">Start</th>
+      <th class="text-center" scope="col">End</th>
+      <th class="text-center" scope="col">DURATION</th>
+      <th class="text-center" scope="col">IS ACTIVE</th>
+      <th class="text-center" scope="col">ACKNOWLEDGED</th>
+      <th class="text-center" scope="col">ACKNOWLEDGED BY</th>
+      <th class="text-center" scope="col">ACKNOWLEDGED AT</th>
+      <th class="text-center" scope="col">ACKNOWLEDGED ACTION</th>
+      <th class="text-center" scope="col">ID</th>
+
+     </tr>
+  </thead>
+  <div class="row">
+    <div id="loader" style="display:block;"></div>
+
+  </div>
+  <tbody id="table_data" style="display:none;">
+
+  </tbody>
+
+</table>
+</div>
+</div>
+</div>
+ <div class="modal fade" id="alarm-log-modal">
+   <div class="modal-dialog">
+     <div class="modal-content">
+       <div class="modal-header">
+         <h4 class="modal-title" style="text-align:center;">ACKNOWLEDGE ALARM</h4>
+         <div id="txtblnk" style="left: 80%;position: absolute; transform: translate(-80%);"> <p><strong><font color="red" id="text"></font></strong></p> </div>
+         <button type="button" class="close" data-dismiss="modal">&times;</button>
+       </div>
+       <form method="post" action=".">
+         {% csrf_token %}
+       <div class="modal-body">
+            <div class="well" style="margin-top: 0">
+              <div class="row">
+                <div class="form-group col-sm-6 col-xs-6 col-md-6">
+                  <label class="">ID:</label>
+                      <input type="text" name="ids" class="form-control" required="" id="log_id" >
+                   </div>
+                   <div class="form-group col-sm-6 col-xs-6 col-md-6">
+                     <label class="">I_O_ADDRESS :</label>
+                         <input type="text" name="i_o" class="form-control" required="" id="i_o" disabled>
+                      </div>
+                         <div class="form-group col-sm-6 col-xs-6 col-md-6">
+                              <label class="">PRIORITY</label>
+                              <select name="priority" class="form-control" id="priority" disabled>
+                                <option value="P1">P1</option>
+                                <option value="P2">P2</option>
+                                <option value="P3">P3</option>
+                                <option value="P4">P4</option>
+                              </select>
+                            </div>
+                    <div class="form-group col-sm-6 col-xs-6 col-md-6">
+                       <label class="" style="text-transform:uppercase;">Zone</label>
+                       <select name="zone" class="form-control" id="zone" disabled>
+                        <option value="PRETREATMENT">PRETREATMENT</option>
+                        <option value="DRY-OFF OVEN">DRY-OFF OVEN</option>
+                        <option value="BOOTH">BOOTH</option>
+                        <option value="ED-COAT">ED-COAT</option>
+                        <option value="ED-OVEN">ED-OVEN</option>
+                        <option value="CONVEYOR">CONVEYOR</option>
+                      </select>
+                   </div>
+                   <div class="form-group col-sm-12 col-xs-12 col-md-12">
+                     <label class="">ALARM TEXT :</label>
+                     <input type="text" name="a_t" class="form-control" required="" id="a_t" disabled>
+                   </div>
+                   <div class="form-group col-sm-12 col-xs-12 col-md-12">
+                     <label class="" >ACTION TAKEN :</label>
+                     <textarea type="text" name="reason" class="form-control" required="" id="reason" style="min-height:218px;"></textarea>
+                   </div>
+                          </div>
+                        </div>
+                      </div>
+       <!-- Modal footer -->
+       <div class="modal-footer">
+         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+         <button type="submit" class="btn btn-primary btn-md" id='created'>
+            ACKNOWLEDGE
+         </button>
+       </div>
+     </form>
+     </div><!-- /.modal-content -->
+   </div><!-- /.modal-dialog -->
+ </div><!-- /.modal -->
+ <footer class="main-footer">
+   <div class="container-fluid">
+     <div class="row">
+       <div class="col-sm-6">
+         <p>OpenSCADA &copy; 2018-2019</p>
+       </div>
+       <div class="col-sm-6 text-right">
+         <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a>&nbsp;&nbsp; <span style="color:#33b35a;"> 顧客 第一 Customer first</span></p>
+       </div>
+     </div>
+   </div>
+ </footer>
+
+
+           <!-- JavaScript files-->
+           <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+           <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+           <script src="{% static "vendor/DataTables/datatables.js"%}"></script>
+           <script src="{% static "js/alarm.js"%}"></script>
+           <script src="{% static "js/alarmlog.js"%}"></script>
+          <script src="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.bootstrap.min.css" %}"></script>
+           <script type="text/javascript">
+          if (document.readyState == "loading"){
+              $('#loader').show();
+          }
+          $(window).bind("load", function() {
+            $('#loader').hide();
+            $('#table_data').show();
+
+          });
+          var table = $('#p_alarm_table').DataTable({
+                "serverSide": true,
+              "ajax": {
+                  "url": "/logs/",
+                  "type": "GET",
+                  "dataSrc": "user_data",
+              },
+              responsive: true,
+              "rowCallback": function( row, data, index ) {
+                if ( data.priority == "P1" )
+                 {
+                     $('td', row).addClass('fault');
+                 }
+                 else if ( data.priority == "P2" )
+                 {
+                     $('td', row).addClass('warning');
+                 }
+                 else if ( data.priority == "P3" )
+                 {
+                     $('td', row).addClass('general');
+                 }
+                 else if ( data.priority == "P4" )
+                 {
+                     $('td', row).addClass('info');
+             }
+             if(data.acknowledged == "Pending"){
+                  $('td', row).eq(9).addClass('ack');
+             }
+           },
+
+              "columns": [
+                  { "data": "type" },
+                  { "data": "priority" },
+                  { "data": "zone" },
+                  { "data": "i_o" },
+                  { "data": "name" },
+                  { "data": "starttime" },
+                  {  mRender : function(data, type, row) {
+                              if (row.endtime){
+                                  return row.endtime
+                              }else{
+                                return "Still Active"
+                              }
+                              }
+                  },
+                  {  mRender : function(data, type, row) {
+                                  if (row.endtime){
+                                    duration = new Date(row.endtime) - new Date(row.starttime);
+                                      return duration
+                                  }else{
+                                    return "Still Active"
+                                  }
+                              }
+                  },
+                  { "mRender": function(data, type, row) {
+                    if(row.active=="true"){
+                      return 'YES'
+                    }else{
+                      return 'NO'
+                    }
+                        } },
+                  { "mRender": function(data, type, row) {
+                    if(row.acknowledged == 'Pending'){
+                      return ' <button class="btn btn-primary btn_rad">'+row.acknowledged+'</button> '
+                    }else{
+                      return row.acknowledged
+                    }
+                        }
+                      },
+                  {  mRender : function(data, type, row) {
+                              if (row.user){
+                                return row.user.user__first_name
+                              }else{
+                                return "Not Acknowledged"
+                              }
+
+                              }
+                  },
+                  {  mRender : function(data, type, row) {
+                                if (row.user){
+                                    return row.user.action
+                                }else{
+                                  return "Not Acknowledged"
+                                }
+                              }
+                  },
+                  {  mRender : function(data, type, row) {
+                              if (row.user){
+                                return row.user.created
+                              }else{
+                                return "Not Acknowledged"
+                              }
+                              }
+                  },
+                  { "data": "id" },
+
+              ],
+                "processing": true,
+                dom: 'Bfrtip',
+
+                buttons: [
+                         { text: '<i class="fa fa-play fa-1x"></i>',
+                           attr:  {
+                             title: 'Play',
+                             id: 'play'
+                           },
+                           action: function ( e, dt, node, config ) {
+                                if ( this.active(true)){
+                                  table.button( 1 ).active(false);
+                                  refresh = setInterval(function(){table.ajax.reload();},5000)
+                                }
+                                // this.active(false); // disable button
+                              },
+                          "className":'btn btn-warning dt_pdf_button active',
+                        },
+                        { text: '<i class="fa fa-pause fa-1x"></i>',
+                          action: function ( e, dt, node, config ) {
+                            this.active(true);
+                                  if ( this.active(true)){
+                                    table.button( 0 ).active(false);
+                                    clearInterval(refresh);
+
+                                  }
+                                   // this.disable(); // disable button
+                                  },
+                          "className":'btn btn-default dt_print_btn'
+                        },
+                        { text: '   <i class="fa fa-bar-chart"></i>',
+                        action: function ( e, dt, node, config ) {
+                                window.location = '/useralarmlog/'
+
+                              },
+
+
+                          "className":'btn btn-default dt_print_btn'
+                        },
+                        {"extend": 'pdf', "text":'PDF     <i class="fa fa-download" aria-hidden="true"></i>',"className": 'btn btn-default dt_pdf_button'},
+                        {"extend": 'print', "text":'PRINT   <i class="fa fa-print" aria-hidden="true"></i>',"className": 'btn btn-default dt_print_btn'},
+                        {"extend": 'pageLength',"className": 'btn btn-default dt_print_btn'},
+                        {"extend": 'colvis', "text":'Column Visiblity',"className": 'btn btn-default '},
+
+               ],
+               responsive:true,
+             });
+             console.log(table.data());
+$(document).ready(function() {
+  $.fn.dataTable.ext.errMode = 'throw';
+    // new $.fn.dataTable.FixedHeader( table );
+    if(table.button( 0 ).active(true)){
+      refresh =  setInterval(function(){table.ajax.reload();},5000);
+    }
+    });
+
+//
+// table.button( 1 ).action( function () {
+//     this.active( true );
+//     table.button( 0 ).active( false );
+//
+//     // ... set button index 1's mode of operation
+// } );
+
+            // function alert() {
+            //    swal({
+            //        title: "Created!",
+            //        text: "Your alarm log is generated Successfully.",
+            //        icon: "success",
+            //        timer: 1000,
+            //      });
+            //    }
+
+
+             </script>
+             <script type="text/javascript">
+             // $(document).ready(function () {
+function chal(){
+  alert("clicked");
+}
+
+
+     $('#p_alarm_table').on('click', 'button', function () {
+         var id = $(this).closest('tr').children()[13].textContent;
+         console.log(id);
+         table.button( 0 ).active( false );
+         clearInterval(refresh);
+
+         $('#alarm-log-modal').modal("show");
+         // blinkeffect('#txtblnk');
+         var log = $("#log_id").val($(this).closest('tr').children()[13].textContent).val(); //getting id from row from array of alarm log data
+         var i_o_defined =$("#i_o").val($(this).closest('tr').children()[3].textContent).val(); //getting i_o_id of row from array of alarm log data
+         var priority_defined =$("#priority").val($(this).closest('tr').children()[1].textContent).val();
+         var zone_defined =$("#zone").val($(this).closest('tr').children()[2].textContent).val();
+         var text = $('#a_t').val($(this).closest('tr').children()[4].textContent).val();
+         if($(this).closest('tr').children()[8].textContent == "false"){
+                      var div = document.getElementById('text');
+            div.innerHTML += 'Inactive';
+         }
+         else{
+           var div = document.getElementById('text');
+            div.innerHTML += 'Active';
+         }
+         // var text = $('#a_t').val($(this).closest('tr').children()[4].textContent).val();
+     });
+ // });
+ // function acknowledge(id){}
+//  function blinkeffect(selector) {
+//         $(selector).fadeOut('slow', function() {
+//         $(this).fadeIn('slow', function() {
+//         blinkeffect(this);
+//         });
+// });
+// }
+             </script>
+            {% endblock %}

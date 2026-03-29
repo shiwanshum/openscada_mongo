@@ -1,0 +1,1591 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block style_block %}
+    <!--alerts CSS -->
+    <link href="/static/oscda/assets/plugins/sweetalert/sweetalert.css" rel="stylesheet" type="text/css">
+     <link href="/static/oscda/css/step_bh.css" rel="stylesheet" type="text/css">
+     <link href="/static/oscda/assets/plugins/wizard/steps.css" rel="stylesheet">
+     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/1.0.7/css/responsive.dataTables.min.css">
+     {% endblock %}
+{% block body_block %}
+<div class="row page-titles">
+        <div class="col-md-12 col-12 align-self-center">
+        <h3 id="editor" class="text-themecolor" style="text-align: center!important;">I Tips Configuration</h3>
+        </div>
+    </div>
+
+
+    <!---Please Dont delete this step checker-->
+    {% for djngo in step %}
+   <li style="display: none;" class="{{djngo}}"> {{djngo}}</li>
+    {% endfor %}
+    <!--end-->
+    <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body wizard-content">
+                        <div class="tab-wizard wizard-circle">
+                            <!-- Step 1 -->
+                            <h6>Step 1</h6>
+                            <section id="step_1"  class="tab-pane active">
+                                     <h2>Project Table</h2>
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                      <div>
+                                        <button id="bulkDeleteProjects" class="btn btn-danger btn-sm" disabled><i class="fa fa-trash"></i> Delete Selected</button>
+                                      </div>
+                                    </div>
+                                    <table id="example23" class="display nowrap table table-hover table-striped table-bordered text-center" cellspacing="0" width="100%">
+                                        <thead class="topbar" style="color:#fff;position:relative!important;">
+                                            <tr>
+                                                <th style="width:40px"><input type="checkbox" id="project_select_all"></th>
+                                                <th scope="col">Project ID</th>
+                                                <th scope="col">Project Name</th>
+                                                <th scope="col">Project Code</th>
+                                                <th scope="col">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </section>
+                            <!-- Step 2 -->
+                            <h6>Step 2</h6>
+                            <section id="step_2"  class="tab-pane">
+                                    <h2>Equipment List Table</h2>
+                                   <table id="equipmentlist" class="display responsive nowrap text-center" cellspacing="0" width="100%">
+                                       <thead class="topbar" style="color:#fff;position:relative!important;">
+                                           <tr>
+                                                   <th>Id</th>
+                                                   <th>Name</th>
+                                                   <th>Facility</th>
+                                                   <th>Zone</th>
+                                                   <th>Type</th>
+                                                   <th>Descr.</th>
+                                                   <th>Spec.</th>
+                                                   <th>Acc.</th>
+                                                   <th>Model</th>
+                                                   <th>Manf.</th>
+                                                   <th>Agent</th>
+                                                   <th>Made In</th>
+                                                   <th>Created</th>
+                                                   <th>Actions</th>
+                                           </tr>
+                                       </thead>
+                                       <tbody></tbody>
+                                   </table>
+                               </section>
+                            <!-- Step 3 -->
+                            <h6>Step 3</h6>
+                            <section id="step_3"  class="tab-pane">
+                                    <h2>Equipment Tag List Table</h2>
+                                    <table id="eqtaglist"class="display responsive nowrap text-center" cellspacing="0" width="100%">
+                                            <thead class="topbar" style="color:#fff;position:relative!important;">
+                                            <tr>
+                                                <th>Tag Address</th>
+                                                <th>Tag Description</th>
+                                                <th>Data Type</th>
+                                                <th>Facility </th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </section> 
+                            <!-- Step 4 -->
+                            <h6>step 4</h6>
+                            <section id="step_4"  class="tab-pane">
+                                    <h2>Alarm List Table</h2>
+                                    <table id="alarmlisttable" class="display responsive nowrap text-center" cellspacing="0" width="100%">
+                                            <thead class="topbar" style="color:#fff;position:relative!important;">
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Alarm Type</th>
+                                                <th>Facility Name</th>
+                                                <th>Equipment Id</th>
+                                                <th>Tag Address</th>
+                                                <th>Alarm Text</th>
+                                                <th>Priority</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                            </section>
+                            <h6>Step 5</h6>
+                            <section id="step_3"  class="tab-pane">
+                            
+                                    <h2>I-tips Modules List Table</h2>
+                                    <table id="eqtaglist"class="display responsive nowrap text-center" cellspacing="0" width="100%">
+                                            <thead class="topbar" style="color:#fff;position:relative!important;">
+                                            <tr>
+                                                <th>Modules</th>
+                                                <th>License Key</th>
+                                                <th>Requested By</th>
+                                                <th>Status</th>
+                                                <th>Requested On </th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </section> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+<!-- 
+<div class="row " id="validation">
+
+    
+        <div class="col-12">
+            <div class="card wizard-content">
+                <div class="card-body">
+                    <h4 class="card-title">I-Tips Initial Configuration</h4>
+                     <div class="row">
+                        <div class="col-md-12 col-12 align-self-center">
+                            <div class="tab-wizard wizard-circle"></div>
+                            <ul class="nav nav-tabs">
+                                <li class="nav-item active"> <a class="nav-link step   active" data-toggle="tab" data-target="#step_1" value="s1"  style="color:#1e88e5;"><span class="">1</span> Step 1</a></li>             
+                                <li class="nav-item"> <a class="nav-link step {% if s1 %}active{% endif %}" value="s2" data-toggle="tab" data-target="#step_2"  style="{% if equip %}color:#1e88e5;{% endif %}">2</a></li>    
+                                <li class="nav-item"><a class="nav-link step" value="s3" data-toggle="tab" data-target="#step_3" style="{% if taglist %}color:#1e88e5;{% endif %}" disabled="disabled">3</a></li>    
+                                <li class="nav-item"> <a class="nav-link step after" value="s4" data-toggle="tab" data-target="#step_4"  style="{% if alarmlist %}color:#1e88e5;{% endif %}">4</a></li>    
+                            </ul>
+                        </div>
+                      
+                    </div>
+                     <form  class="validation-wizard wizard-circle"> -->
+                        <!-- Step 1 -->
+                    <!-- <div class="tab-content">
+                        <section id="step_1"  class="tab-pane active">
+                            <h6 value="step1.1">Step 1</h6>
+                            <h2>Project Table</h2>
+                            <table id="example23" class="display nowrap table table-hover table-striped table-bordered text-center" cellspacing="0" width="100%">
+                                <thead class="topbar" style="color:#fff;position:relative!important;">
+                                    <tr>
+                                        <th scope="col">Project ID</th>
+                                        <th scope=“col”>Project Name</th>
+                                        <th scope=“col”>Project Code</th>
+                                        <th scope=“col”>Show Facilities</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </section> -->
+                 
+                        <!-- Step 2 -->
+                       
+                            
+                        <!-- Step 3 -->
+                       
+                       
+                        <!-- Step 4 -->
+                        
+                   <!-- </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+<!-- Add New Project Modal -->
+<div id="AddNewProjectModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+    
+        <!-- Modal content-->
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Add New Project</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="wfirstName2"> Project Name : <span class="danger">*</span> </label>
+                            <input type="text" name="project" hidden>
+                            <input type="text" class="form-control required" id="create_project_name" name="create_project_name"> </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="wlastName2"> TM CODE: <span class="danger">*</span> </label>
+                            <input type="text" class="form-control required" id="create_tm_no" name="create_tm_no"> </div>
+                    </div>
+                </div>
+                
+        </div>
+        <div class="modal-footer">
+                <button type="button" onclick="create_project()" class="btn btn-success waves-effect waves-light m-r-10">Submit</button>
+                
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Update Project Modal -->
+{% for p in projects %}
+<div id="updateprojectmodal{{p.id}}" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+    
+        <!-- Modal content-->
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Update Project</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="wfirstName2"> Project Name : <span class="danger">*</span> </label>
+                            <input type="text" class="form-control" value="{{p.project_name}}" id="update_project_name{{p.id}}"  name="update_name"> </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="wlastName2"> TM CODE: <span class="danger">*</span> </label>
+                            <input type="text" class="form-control" value="{{p.tm_no}}" id="update_tm_no{{p.id}}" name="update_no" > </div>
+                    </div>
+                    
+                </div>
+        </div>
+        <div class="modal-footer">
+                <button type="button" onclick="update_project('{{p.id}}', $(this))" class="btn btn-success waves-effect waves-light m-r-10">
+                Submit</button>
+                
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+    </div>
+    </div>
+</div>
+{% endfor %}
+
+    <!-- Add Facility Modal -->
+<div id="AddFacilityModal" class="modal fade" role="dialog" >
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Add Facility</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                        <div class="form-group">
+                            <input type="text" hidden name="facility">
+                            <label for="exampleInputEmail1">Project Name</label>
+                            <Select name="create_fac_project_name" id="create_fac_project_name" class="form-control">
+                                <option value="">-----------</option>
+                                {% for project in projects %}
+                                <option value="{{project.project_name}}">{{project.project_name}}</option>
+                                {% endfor %}
+                            </Select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputEmail1">Facility Name</label>
+                            <input type="text" class="form-control" id="create_fac_facility_name" placeholder="Facility Name" name="create_fac_facility_name">
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputPassword1">IP Address</label>
+                            <input type="text" class="form-control" id="create_ip_address" placeholder="IP Address" name= "create_ip_address">
+                        </div>
+                        <div class="form-group">
+                            <div class="checkbox checkbox-success">
+                                <input id="create_remote_network" type="checkbox" name="create_remote_network">
+                                <label for="checkbox1"> Remote Network</label>
+                            </div>
+                        </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="create_facility()" class="btn btn-success waves-effect waves-light m-r-10">Submit</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--  Show Facility Modal -->
+<div id="ShowFacilitiesListModal" class="modal fade bs-example-modal-lg" role="dialog">
+        <div class="modal-dialog modal-lg">
+        
+            <!-- Modal content-->
+            <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add New Project</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                
+                <table id="FacilityTable" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%" style="width: 100%;">
+                        <thead class="topbar" style="color:#fff;position:relative!important;">
+                            <tr>
+                                <th scope=“col”>Facility Name</th>
+                                <th scope=“col”>IP ADDRESS</th>
+                                <!-- <th scope=“col”>REMOTE NETWORK</th> -->
+                                <!-- <th scope=“col”>Project Name</th> -->
+                                <th scope=“col”>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    
+                  
+                    
+            </div>
+            <div class="modal-footer">
+                <button id="closed" type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+<!-- Update Facilty Modal -->
+
+
+<!-- ADD Equipment List -->
+<div id="ADDEquipModal" class="modal bs-example-modal-lg fade" role="dialog">
+        <div class="modal-dialog modal-lg">
+        
+            <!-- Modal content-->
+            <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add New Equipment</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wfirstName2"> Equip_id<span class="danger">*</span> </label>
+                                <input type="text" name="equip" hidden>
+                                <input type="text" class="form-control required" id="create_equip_id" name="create_equip_id"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Equip_name <span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_equip_name" name="create_equip_name"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Facility <span class="danger">*</span> </label>
+                                <Select name="create_facility_name" id="create_facility_name" class="form-control">
+                                    <option value="">-----------</option>
+                                        {% for eq in facilities %}
+                                    <option value="{{eq.id}}">{{eq.facility_name}}</option>
+                                        {% endfor %}
+                                </Select>                       
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Facility Zone<span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_zone_of_facility" name="create_zone_of_facility"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> equip_type <span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_equip_type" name="create_equip_type"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> active <span class="danger">*</span> </label>
+                                <Select name="create_active" id="create_active" class="form-control">
+                                        <option value="">-----------</option>
+                                        <option value="True">True</option>
+                                       <option value="False">False</option>
+                                    </Select>   
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label for="wlastName2"> des <span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_des" name="create_des"> </div>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label for="wlastName2"> spec <span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_spec" name="create_spec"> </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> acc <span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_acc" name="create_acc"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> model <span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_model" name="create_model"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> manf <span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_manf" name="create_manf"> </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> agent <span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_agent" name="create_agent"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> made_in <span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_made_in" name="create_made_in"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> upload file <span class="danger">*</span> </label>
+                                <input type="file" class="form-control required" id="create_file" name="create_file"> </div>
+                        </div>
+                    </div>
+                
+            </div>
+            <div class="modal-footer">
+                    <button type="button" onclick="create_equip()" class="btn btn-success waves-effect waves-light m-r-10">Submit</button>
+                    
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+<!-- Update Equipment Modal -->
+{% for eq in equip %}
+<div id="updateequipmodal{{eq.id}}" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+    
+        <!-- Modal content-->
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Update Equipment List </h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+              <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wfirstName2"> Equip_id<span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.equip_id}}" id="update_equip_id{{eq.id}}" name="update_equip_id"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Equip_name <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.equip_name}}" id="update_equip_name" name="update_equip_name"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Facility <span class="danger">*</span> </label>
+                                <Select name="update_facility_name" id="update_facility_name" class="form-control">
+                                    <option value="{{eq.facility}}">{{eq.facility}}</option>
+                                        {% for eq_fac in facilities %}
+                                    <option value="{{eq_fac.facility_name}}">{{eq_fac.facility_name}}</option>
+                                        {% endfor %}
+                                </Select>                       
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Facility Zone<span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.zone_of_facility}}" id="update_zone_of_facility" name="update_zone_of_facility"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> equip_type <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.equip_type}}" id="update_equip_type" name="update_equip_type"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> active <span class="danger">*</span> </label>
+                                <Select name="update_active" id="update_active" class="form-control">
+                                        <option value="{{eq.active}}">{{eq.active}}</option>
+                                    {% if eq.active == 'True' %}
+                                    <option value="False">False</option>
+                                    {% elif eq.active == 'False' %}
+                                    <option value="True">True</option>
+                                    {% else %}
+                                    <option value="True">True</option>
+                                    <option value="False">False</option>
+                                    {% endif %}
+                                    </Select>   
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label for="wlastName2"> des <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.des}}" id="update_des" name="update_des"> </div>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label for="wlastName2"> spec <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.spec}}" id="update_spec" name="update_spec"> </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> acc <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.acc}}" id="update_acc" name="update_acc"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> model <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.model}}" id="update_model" name="update_model"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> manf <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.manf}}" id="update_manf" name="update_manf"> </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> agent <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.agent}}" id="update_agent" name="update_agent"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> made_in <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{eq.made_in}}" id="update_made_in" name="update_made_in"> </div>
+                        </div>
+        </div>
+        <div class="modal-footer">
+                <button type="button" onclick="update_equip('{{eq.id}}', $(this))" class="btn btn-success waves-effect waves-light m-r-10">Submit</button>
+              <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+{% endfor %}
+
+<!-- Add EQ TAG  -->
+<div id="ADDEquipTagModal" class="modal bs-example-modal-lg fade" role="dialog" value="step_1">
+        <div class="modal-dialog">
+        
+            <!-- Modal content-->
+            <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add New Equipment Tag</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wfirstName2"> Tag Address<span class="danger">*</span> </label>
+                                <input type="text" name="taglist" hidden>
+                                <input type="text" class="form-control required" id="create_tag_address" name="create_tag_address"> </div>
+                        </div>
+                        <div class="col-xs-5 col-sm-5 col-md-5">
+                            <div class="form-group">
+                                <label for="wlastName2">Tag Description <span class="danger"> *</span> </label>
+                                <input type="text" class="form-control required" id="create_tag_description" name="create_tag_description"> </div>
+                        </div>
+                        <div class="col-xs-3 col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label for="wlastName2"> Data Type <span class="danger">*</span> </label>
+                                <input type="text" class="form-control required" id="create_data_type" name="create_data_type"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Equipment <span class="danger">*</span> </label>
+                                <Select name="create_tag_equip_id" id="create_tag_equip_id" class="form-control">
+                                        <option value="">-----------</option>
+                                            {% for tag in equip %}
+                                        <option value="{{tag.equip_id}}">{{tag.equip_id}}</option>
+                                            {% endfor %}
+                                </Select>      
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Facility Name <span class="danger">*</span> </label>
+                                <Select name="create_tag_facility_name" id="create_tag_facility_name" class="form-control">
+                                        <option value="">-----------</option>
+                                            {% for tag in facilities %}
+                                        <option value="{{tag.facility_name}}">{{tag.facility_name}}</option>
+                                            {% endfor %}
+                                </Select>  
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="create_equip_tag()" class="btn btn-success waves-effect waves-light m-r-10">Submit</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+        </div>
+    </div>
+</div>
+<!-- Update EQ Modal -->
+{% for tag in taglist %}
+<div id="updateequiptagmodal{{tag.id}}" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+    
+        <!-- Modal content-->
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Update Equip Tag List</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+                <div class="row">
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wfirstName2"> Tag Address<span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{tag.tag_address}}" name="update_tag_address" id="update_tag_address{{tag.id}}"> </div>
+                        </div>
+                        <div class="col-xs-5 col-sm-5 col-md-5">
+                            <div class="form-group">
+                                <label for="wlastName2">Tag Description <span class="danger"> *</span> </label>
+                                <input type="text" class="form-control" value="{{tag.tag_description}}" id="update_tag_description{{tag.id}}" name="update_tag_description"> </div>
+                        </div>
+                        <div class="col-xs-3 col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label for="wlastName2"> Data Type <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="{{tag.data_type}}" name="update_data_type" id="update_data_type{{tag.id}}"> </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Equipment <span class="danger">*</span> </label>
+                                <Select name="update_equip_id" class="form-control" id="update_equip_id{{tag.id}}">
+                                        <option value="{{tag.equip_id}}">{{tag.equip_id}}</option>
+                                            {% for tag_eq in equip %}
+                                        <option value="{{tag_eq.equip_id}}">{{tag_eq.equip_id}}</option>
+                                            {% endfor %}
+                                </Select>      
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Facility Name <span class="danger">*</span> </label>
+                                <Select name="update_facility_name" class="form-control" id="update_facility_name{{tag.id}}">
+                                        <option value="{{tag.facility_name}}">{{tag.facility_name}}</option>
+                                            {% for tag_fac in facilities %}
+                                        <option value="{{tag_fac.facility_name}}">{{tag_fac.facility_name}}</option>
+                                            {% endfor %}
+                                </Select>  
+                            </div>
+                        </div>
+                    </div>
+        </div>
+        <div class="modal-footer">
+                <button type="button" onclick="update_equip_tag('{{tag.id}}', $(this))" class="btn btn-success waves-effect waves-light m-r-10">Submit</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+{% endfor %}
+
+<!-- Add Alarm List Modal -->
+<div id="ADDAlarmListModal" class="modal bs-example-modal-lg fade" role="dialog" value="step_1">
+        <div class="modal-dialog">
+        
+            <!-- Modal content-->
+            <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Add New Alarm</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="wfirstName2">Alarm Type<span class="danger">*</span> </label>
+                            <input type="text" name="alarmlist" hidden>
+                            <input type="text" class="form-control required" id="create_alarm_type" name="create_alarm_type"> </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="wlastName2">Facility Name <span class="danger">*</span> </label>
+                                <Select name="create_alarm_facility_name" id="create_alarm_facility_name" class="form-control">
+                                    <option value="">-----------</option>
+                                        {% for alarm in facilities %}
+                                    <option value="{{alarm.facility_name}}">{{alarm.facility_name}}</option>
+                                        {% endfor %}
+                                </Select>                               
+                            </div>
+                        </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="wlastName2">Equipment <span class="danger">*</span> </label>
+                                    <Select name="create_alarm_equip_id" id="create_alarm_equip_id" class="form-control">
+                                        <option value="">-----------</option>
+                                        {% for alarm in equip %}
+                                        <option value="{{alarm.equip_id}}">{{alarm.equip_id}}</option>
+                                        {% endfor %}
+                                    </Select>       
+                            </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="wlastName2"> Tag Address <span class="danger">*</span> </label>
+                                    <input type="text" class="form-control required" id="create_alarm_tag_address" name="create_alarm_tag_address"> </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="wlastName2"> Alarm Text <span class="danger">*</span> </label>
+                                    <input type="text" class="form-control required" id="create_alarm_text" name="create_alarm_text"> </div>
+                            </div>
+                            <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="wlastName2"> Priority <span class="danger">*</span> </label>
+                                        <input type="text" class="form-control required" id="create_priority" name="create_priority"> </div>
+                                </div>
+                        </div>
+                    
+                </div>   
+                <div class="modal-footer">
+                    <button type="button" onclick="create_alarm()" class="btn btn-success waves-effect waves-light m-r-10">Submit</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+        </div>
+    </div>
+</div>
+
+<!-- Update Alarm List Modal -->
+{% for alarm in alarmlist %}
+<div id="updatealarmmodal{{alarm.id}}" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+    
+        <!-- Modal content-->
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Update Alarm</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="wfirstName2">Alarm Type<span class="danger">*</span> </label>
+                            <input type="text" class="form-control" value="{{alarm.alarm_type}}" id="update_alarm_type{{alarm.id}}" name="update_alarm_type"> 
+                        </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="wlastName2">Facility Name <span class="danger">*</span> </label>
+                                <Select name="alarm_facility_name" class="form-control" id="alarm_facility_name{{alarm.id}}">
+                                    <option value="">{{alarm.facility_name}}</option>
+                                        {% for alarm in facilities %}
+                                    <option value="{{alarm.facility_name}}">{{alarm.facility_name}}</option>
+                                        {% endfor %}
+                                </Select>                               
+                            </div>
+                        </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="wlastName2">Equipment <span class="danger">*</span> </label>
+                                    <Select name="update_equip_id" class="form-control" id="update_equip_id{{alarm.id}}">
+                                        <option value="{{alarm.equip_id}}">{{alarm.equip_id}}</option>
+                                        {% for alarm_equip in equip %} 
+                                        <option value="{{alarm_equip.equip_id}}">{{alarm_equip.equip_id}}</option>
+                                        {% endfor %}
+                                    </Select>       
+                            </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="wlastName2"> Tag Address <span class="danger">*</span> </label>
+                                    <input type="text" class="form-control" value="{{alarm.tag_address}}" id="update_tag_address{{alarm.id}}"  name="update_tag"> </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="wlastName2"> Alarm Text <span class="danger">*</span> </label>
+                                    <input type="text" class="form-control" name="update_alarm_text" value="{{alarm.alarm_text}}" id="update_alarm_text{{alarm.id}}"  name="update_text"> </div>
+                            </div>
+                            <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="wlastName2"> Priority <span class="danger">*</span> </label>
+                                        <input type="text" class="form-control" value="{{alarm.priority}}" id="update_alarm_priority{{alarm.id}}"  name="update_alarm_priority"> </div>
+                                </div>
+                        </div>
+        </div>
+        <div class="modal-footer">
+                <button type="button" onclick="update_alarm('{{alarm.id}}', $(this))" class="btn btn-success waves-effect waves-light m-r-10">Submit</button>
+                
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+</div>
+{% endfor %}
+
+{% endblock %}
+{% block script_block %}  
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables/media/js/dataTables.bootstrap.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/JSZip-2.5.0/jszip.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/pdfmake.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/vfs_fonts.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.bootstrap4.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"></script>
+<script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+<script src="/static/oscda/assets/plugins/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script src="/static/oscda/assets/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js"></script>
+<script src="/static/oscda/assets/plugins/daterangepicker/daterangepicker.js"></script>
+<script src="/static/js/jquery_ui.js"></script>
+<script src="/static/oscda/assets/plugins/moment/min/moment.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.steps.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.validate.min.js"></script>
+<!-- Sweet-Alert  -->
+<script src="/static/oscda/assets/plugins/sweetalert/sweetalert.min.js"></script>
+
+<script>
+    var step1 = {% if facilities %} true {% else %} false {% endif%};
+    var step2 = {% if equip %} true {% else %} false {% endif %};
+    var step3 = {% if taglist %} true {% else %} false {% endif%};
+    var step4 = {% if alarmlist %} true {% else %} false {% endif%};
+   $( document ).ready(function() {
+    if (step1 == false){      
+            $(".steps ul li:nth-child(1)").removeClass("first")._aria("disabled", "false")._aria("selected", "true").addClass();
+        
+       }
+       if (step1 == true){      
+            $(".steps ul li:nth-child(2)").removeClass("disabled done first")._aria("disabled", "false")._aria("selected", "true").addClass("currents");
+            $("#steps-uid-0-t-1").click()
+        
+       }
+       if (step2 == true){      
+            $(".steps ul li:nth-child(2)").removeClass("disabled done currents")._aria("disabled", "false")._aria("selected", "true").addClass("current2");
+            $(".steps ul li:nth-child(3)").removeClass("disabled done currents")._aria("disabled", "false")._aria("selected", "true").addClass("current3");
+            $("#steps-uid-0-t-2").click()
+        
+       }
+       if (step3 == true){      
+            $(".steps ul li:nth-child(3)").removeClass("disabled last current")._aria("disabled", "false")._aria("selected", "true").addClass("current4");
+            $(".steps ul li:nth-child(4)").removeClass("disabled last current")._aria("disabled", "false")._aria("selected", "true").addClass("current5");
+            $("#steps-uid-0-t-3").click()
+       }
+       if (step4 == true){      
+            $(".steps ul li:nth-child(4)").removeClass("disabled last current")._aria("disabled", "false")._aria("selected", "true").addClass("current6");
+            $(".steps ul li:nth-child(5)").removeClass("disabled last current")._aria("disabled", "false")._aria("selected", "true").addClass("current7");
+            $("#steps-uid-0-t-4").click()
+            
+
+       }
+
+            });
+    $(".tab-wizard").steps({
+        headerTag: "h6", 
+        bodyTag: "section", 
+        transitionEffect: "fade", 
+        titleTemplate: '<span class="step">#index#</span> #title#',
+        onStepChanged: function (event, currentIndex, newIndex)
+        { 
+
+            if (currentIndex < newIndex){
+                if (currentIndex == 0 && step1 ==true) {
+                    var EquipmentListtable = $('#equipmentlist').DataTable({
+                     'responsive': true,
+                    "ajax": "/api/configuration/equipment/?format=datatables",
+                    "columns": [      
+                        {"data": "equip_id", "searchable": false},
+                        {"data": "equip_name"},
+                        {"data": "facility_name", "class": "none"},
+                        {"data": "zone_of_facility", "class": "none"},
+                        {"data": "equip_type"},
+                        // {"data": "active"},
+                        {"data": "des", "class": "none"},
+                        {"data": "spec", "class": "none"},
+                        {"data": "acc"},
+                        {"data": "model", "class": "none"},
+                        {"data":"manf"},
+                        {"data":"agent" },
+                        {"data":"made_in"},
+                        {"data":"created"},
+                        {  mRender: function(data, type, row) {
+                    
+                    return '<i class="btn btn-success fa fa-edit" data-toggle="modal" data-target="#updateequipmodal'+row.id+'"></i> <i class="btn btn-danger fa fa-trash" onclick="delete_equip('+row.id+', $(this))"></i>'
+                
+                    }
+                    },
+                        
+                    ],
+                    
+                    dom: 'Bfrtip',
+                    destroy: true,
+                    "buttons": [
+                        
+                    { text: '<i class="mdi mdi-plus-circle"></i> ADD NEW EQUIPMENT',
+                                    action: function ( e, dt, node, config ) {
+                                        $("#ADDEquipModal").modal("show");
+
+                                                },
+                                    "className": 'btn btn-default dt_print_btn',
+                        },
+                        
+                        ],
+                })
+
+                return true
+                
+            }
+            else if(currentIndex == 1 && step1 ==true && step2 == true ){
+                $('#eqtaglist').DataTable({
+              
+                    "ajax": "/api/configuration/equipmenttag/?format=datatables",
+                    "columns": [
+                        {"data": "tag_address", "searchable": false},
+                        {"data": "tag_description"},
+                        {"data": "data_type"},
+                        {"data": "facility_name"},
+                        {  mRender: function(data, type, row) {
+                    
+                        return '<i class="btn btn-success fa fa-edit" data-toggle="modal" data-target="#updateequiptagmodal'+row.id+'"></i> <i class="btn btn-danger fa fa-trash" onclick="delete_equip_tag('+row.id+', $(this))"></i>'
+                    
+                        }
+                        },
+                        
+                    ],
+                    dom: 'Bfrtip',
+                    destroy: true,
+                    "buttons": [
+                        
+                    { text: '<i class="mdi mdi-plus-circle"></i> ADD NEW EQUIPMENT TAG',
+                                    action: function ( e, dt, node, config ) {
+
+                                                $("#ADDEquipTagModal").modal("show");
+
+                                                },
+                                    "className": 'btn btn-default dt_print_btn',
+                        },
+                        
+                        ],
+                    });
+                return true
+                
+            }
+            else if(currentIndex == 2 && step1 ==true && step2 == true && step3 == true ){
+                $("#alarmlisttable").DataTable({
+                    // "serverSide": true,
+                    "ajax": "/api/configuration/alarmlist/?format=datatables",
+                    "columns": [
+                        {"data": "alarm_type", "searchable": false},
+                        {"data": "id" },
+                        {"data": "facility_name"},
+                        {"data": "equip_name"},
+                        {"data": "tag_address"},
+                        {"data": "alarm_text"},
+                        {"data": "priority"},
+                        {  mRender: function(data, type, row) {
+                        // console.log(row);
+                        return '<i class="btn btn-success fa fa-edit" data-toggle="modal" data-target="#updatealarmmodal'+row.id+'"></i> <i class="btn btn-danger fa fa-trash" onclick="delete_alarmlist('+row.id+', $(this))"></i>'
+                    
+                        }
+                        },
+                    ],
+                    dom: 'Bfrtip',
+                    destroy: true,
+                    "buttons": [
+                        
+                    { text: '<i class="mdi mdi-plus-circle"></i> ADD NEW ALARM LIST',
+                                    action: function ( e, dt, node, config ) {
+                                        // console.log("test");
+                                        
+                                                $("#ADDAlarmListModal").modal("show");
+
+                                                },
+                                    "className": 'btn btn-default dt_print_btn',
+                        },
+                        
+                        ],
+                })    
+                return true
+                
+            }
+            else if(currentIndex == 3 && step1 ==true && step2 == true && step3 == true && step4 == true){
+                return true
+                
+            }
+            else{
+                alert("Step "+String(currentIndex+1)+" not completed")
+            }
+               
+            }
+            else{
+                return true
+            }
+           
+           
+            
+            
+            
+            },
+            
+        })
+
+ 
+   
+
+
+function showfacilities(proj_id) {
+    
+    $('#ShowFacilitiesListModal').modal('show');
+
+    $.ajax({
+            url: "/api/configuration/facilities/"+proj_id+"/get_facilities/",
+            type:'GET',
+            success:function (result) {
+                // console.log(result);   
+                for (var i =0; i<result.length; i++)  {
+                    $('#FacilityTable tbody').append('<tr><td><input type="text" name="fac_facility_name" id="fac_facility_name'+result[i].id+'" value="'+result[i]['facility_name']+'"</td><td><input type="text" id="fac_ip_address'+result[i].id+'" name="fac_ip_address" value="'+result[i]['ip_address']+'"</td><td><i class="btn btn-success fa fa-edit" onclick="update_facility('+result[i].id+')"></i></td><td> <i class="btn btn-danger fa fa-trash" onclick="delete_facility('+result[i].id+')"></i></td></tr>');
+                }
+
+                },
+
+        });
+ 
+    
+}
+
+$("i.fa.fa-plus.togg").on("click", function() {
+       $(this).toggleClass("fa-minus fa-plus")
+       $(this).closest("tr").next("tr").toggle();
+     });
+     $("#closed").on("click", function() {
+     location.reload()
+     });
+            $(document).ready(function() {
+
+                var table = $('#example23').DataTable({
+        "ajax": "/api/configuration/projects/?format=datatables",
+        "pageLength": 10,
+        "lengthMenu": [[10, 25, 50, -1],[10,25,50,"All"]],
+        "columns": [
+            { data: null, orderable: false, searchable: false, render: function(data, type, row){
+                return '<input type="checkbox" class="project-select" value="'+row.id+'">';
+            }},
+            {"data":"id"},
+            {"data": "project_name", "searchable": false},
+            {"data": "tm_no"},
+            {  mRender: function(data, type, row) {
+                return '<i class="btn btn-success fa fa-edit"  data-toggle="modal" data-target="#updateprojectmodal'+row.id+'" ></i> <i class="btn btn-info fa fa-eye"  onclick="showfacilities('+row.id+')"></i> <i class="btn btn-success fa fa-plus" data-toggle="modal" data-target="#AddFacilityModal"></i> <i class="btn btn-danger fa fa-trash" onclick="delete_project('+row.id+', $(this))"></i>'
+              }
+            },
+        ],
+        dom: 'Bfrtip',
+        destroy: true,
+        order: [[1,'asc']],
+        "buttons": [
+        { text: '<i class="mdi mdi-plus-circle"></i> ADD NEW PROJECT',
+                          action: function ( e, dt, node, config ) {
+                                       $("#AddNewProjectModal").modal("show");
+                                      },
+                          "className": 'btn btn-default dt_print_btn',
+              },
+            ],
+    });
+
+    // checkbox interactions
+    $('#project_select_all').on('change', function(){
+        var checked = this.checked;
+        $('#example23 tbody .project-select').prop('checked', checked);
+        toggleBulkDelete();
+    });
+
+    $('#example23 tbody').on('change', '.project-select', function(){
+        if(!this.checked){
+            $('#project_select_all').prop('checked', false);
+        }
+        toggleBulkDelete();
+    });
+
+    function toggleBulkDelete(){
+        var anyChecked = $('#example23 tbody .project-select:checked').length > 0;
+        $('#bulkDeleteProjects').prop('disabled', !anyChecked);
+    }
+
+    $('#bulkDeleteProjects').on('click', function(){
+        var ids = [];
+        $('#example23 tbody .project-select:checked').each(function(){ ids.push($(this).val()); });
+        if(!ids.length){ return; }
+        if(!confirm('Delete selected projects? Delete their Facilities first to avoid orphan data.')){ return; }
+        var csrftoken = $("[name*='csrfmiddlewaretoken']").val();
+        ids.forEach(function(pid){
+            $.ajax({
+                url:"/api/configuration/projects/"+pid+"/detele_project/",
+                type:'DELETE',
+                headers:{'X-CSRF-Token': csrftoken},
+                complete:function(){
+                    table.ajax.reload(null,false);
+                    $('#project_select_all').prop('checked', false);
+                    toggleBulkDelete();
+                }
+            });
+        });
+    });
+
+            });   
+
+
+function delete_project(project_id, row){
+    var confirmation = confirm("Delete this project? Please delete its Facilities first to avoid orphan data.");
+     if( confirmation == true ) {
+      var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+   }
+   $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+           if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+               xhr.setRequestHeader("X-CSRFToken", csrftoken);
+           }
+       }
+   });
+    $.ajax({
+                 url:"/api/configuration/projects/"+project_id+"/detele_project/",
+                type: 'DELETE',
+                headers: {
+                    'X-CSRF-Token': csrftoken 
+                      
+                    },
+                success:function (result) {
+                    row.closest('tr').remove();
+                    window.location.href = "/configuration/"
+                    
+                },
+            });
+}  
+}
+            
+function update_project(project_id){
+    
+    var proj_name = $("#update_project_name"+project_id+"").val();
+    var tm_no = $("#update_tm_no"+project_id+"").val();
+
+    $.ajax({
+                url:"/api/configuration/projects/"+project_id+"/",
+                type: 'PUT',
+                data:{
+                    "csrfmiddlewaretoken" : "{{csrf_token}}",
+                    'project_name':proj_name,
+                    'tm_no':tm_no,
+                },
+            
+                success:function (result) {
+                    window.location.href = "/configuration/"
+                },
+            });
+
+}
+function getCookie(name) {
+    var cookieValue = null;
+    if (document.cookie && document.cookie != '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = jQuery.trim(cookies[i]);
+            // Does this cookie string begin with the name we want?
+            if (cookie.substring(0, name.length + 1) == (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+var csrftoken = getCookie('csrftoken');
+    function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+    }
+    $.ajaxSetup({
+        beforeSend: function(xhr, settings) {
+           if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+               xhr.setRequestHeader("X-CSRFToken", csrftoken);
+         }
+      }
+});
+
+function create_project(){
+    
+    var proj_name = $("#create_project_name").val();
+    var tm_no = $("#create_tm_no").val();
+
+    $.ajax({
+                url:"/api/configuration/projects/",
+                type: 'POST',
+                data:{
+                    "csrfmiddlewaretoken" : "{{csrf_token}}",
+                    "project_name":proj_name,
+                    "tm_no":tm_no,
+                },
+                
+                success:function (result) {
+                    console.log(result)
+                    window.location.href = "/configuration/"
+                },
+            });
+
+}
+ $('#myTable tbody').append('<tr class="child"><td></td></tr>');
+function delete_equip(equip_id, row){
+    var confirmation = confirm("Delete this equipment? Delete its Tags/Alarms first to keep hierarchy clean.");
+    if( confirmation !== true ) {
+        return;
+    }
+    
+    $.ajax({
+                url:"/api/configuration/equipment/"+equip_id+"/detele_equipment/",
+                type: 'DELETE',
+                success:function (result) {
+                    row.closest('tr').remove();
+                    window.location.href = "/configuration/"
+                },
+            });
+}  
+
+
+function update_equip(eq_id){
+    var equip_id = $("#update_equip_id"+eq_id+"").val();
+    var equip_name = $("#update_equip_name").val();
+    var zone_of_facility = $("#update_zone_of_facility").val();
+    var facility = $("#update_facility_name").val();
+    var equip_type = $("#update_equip_type").val();
+    var active = $("#update_active").val();
+    var des = $("#update_des").val();
+    var acc = $("#update_acc").val();
+    var spec = $("#update_spec").val();
+    var model = $("#update_model").val();
+    var made_in = $("#update_made_in").val();
+    var manf = $("#update_manf").val();
+    var agent = $("#update_agent").val();
+
+    $.ajax({
+                 url:"/api/configuration/equipment/"+eq_id+"/",
+                type: 'PUT',
+                data:{
+                    "csrfmiddlewaretoken" : "{{csrf_token}}",
+                    'equip_id':equip_id,
+                    'equip_name':equip_name,
+                    'zone_of_facility': zone_of_facility,
+                    'equip_type': equip_type,
+                    'facility': facility,
+                    'des': des,
+                    'acc': acc,
+                    'spec': spec,
+                    'model': model,
+                    'made_in': made_in,
+                    'manf': manf,
+                    'agent': agent,
+                },
+                
+                success:function (result) {
+                    window.location.href = "/configuration/"
+                    
+                },
+            });
+}
+function create_equip(){
+    var equip_id = $("#create_equip_id").val();
+    var equip_name = $("#create_equip_name").val();
+    var zone_of_facility = $("#create_zone_of_facility").val();
+    var facility = $("#create_facility_name").val();
+    var equip_type = $("#create_equip_type").val();
+    var active = $("#create_active").val();
+    var des = $("#create_des").val();
+    var acc = $("#create_acc").val();
+    var spec = $("#create_spec").val();
+    var model = $("#create_model").val();
+    var made_in = $("#create_made_in").val();
+    var manf = $("#create_manf").val();
+    var agent = $("#create_agent").val();
+    var upload_file = $("#create_upload_file").val();
+
+    $.ajax({
+                 url:"/api/configuration/equipment/",
+                type: 'POST',
+                data:{
+                    "csrfmiddlewaretoken" : "{{csrf_token}}",
+                    'equip_id':equip_id,
+                    'equip_name':equip_name,
+                    'zone_of_facility': zone_of_facility,
+                    'equip_type': equip_type,
+                    'facility': facility,
+                    'active':active,
+                    'des': des,
+                    'acc': acc,
+                    'spec': spec,
+                    'model': model,
+                    'made_in': made_in,
+                    'manf': manf,
+                    'agent': agent,
+                    'upload_file': upload_file,
+                },
+                headers: {
+                    'X-CSRF-Token': csrftoken 
+                      
+                    },
+                success:function (result) {
+                    window.location.href = "/configuration/"
+                    
+                },
+            });
+}
+
+
+function delete_equip_tag(tag_id, row){
+    var confirmation = confirm("Delete this tag? Ensure no dashboards depend on it.");
+     if( confirmation == true ) {
+      var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+   }
+   $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+           if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+               xhr.setRequestHeader("X-CSRFToken", csrftoken);
+           }
+       }
+   });
+    $.ajax({
+                 url:"/api/configuration/equipmenttag/"+tag_id+"/detele_equiptag/",
+                type: 'DELETE',
+                headers: {
+                    'X-CSRF-Token': csrftoken 
+                      
+                    },
+                success:function (result) {
+                    row.closest('tr').remove();
+                    window.location.href = "/configuration/"
+                },
+            });
+}  
+}
+function update_equip_tag(tag_id){
+    var tag_address = $("#update_tag_address"+tag_id+"").val();
+    var tag_description = $("#update_tag_description"+tag_id+"").val();
+    var data_type = $("#update_data_type"+tag_id+"").val();
+    var equip_id = $("#update_equip_id"+tag_id+"").val();
+    var facility_name = $("#update_facility_name"+tag_id+"").val();
+
+    $.ajax({
+                 url:"/api/configuration/equipmenttag/"+tag_id+"/",
+                type: 'PUT',
+                data:{
+                    "csrfmiddlewaretoken" : "{{csrf_token}}",
+                    'tag_address': tag_address,
+                    'tag_description': tag_description,
+                    'data_type': data_type,
+                    'equip_id': equip_id,
+                    'facility_name': facility_name,
+                },
+    
+                success:function (data) {
+                    window.location.href = "/configuration/"
+                    
+                },
+            });
+}
+function create_equip_tag(){
+    var tag_address = $("#create_tag_address").val();
+    var tag_description = $("#create_tag_description").val();
+    var data_type = $("#create_data_type").val();
+    var equip_id = $("#create_tag_equip_id").val();
+    var facility_name = $("#create_tag_facility_name").val();
+
+
+    $.ajax({
+                 url:"/api/configuration/equipmenttag/",
+                type: 'POST',
+                data:{
+                    "csrfmiddlewaretoken" : "{{csrf_token}}",
+                    'tag_address': tag_address,
+                    'tag_description': tag_description,
+                    'data_type': data_type,
+                    'equip_id': equip_id,
+                    'facility_name': facility_name,
+                },
+
+                success:function (data) {
+                    window.location.href = "/configuration/"
+                    
+                },
+            });
+}
+
+function delete_alarmlist(alarm_id, row){
+    var confirmation = confirm("Delete this alarm? Make sure related equipment/tags are handled first.");
+     if( confirmation == true ) {
+      var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+   }
+   $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+           if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+               xhr.setRequestHeader("X-CSRFToken", csrftoken);
+           }
+       }
+   });
+    $.ajax({
+                url:"/api/configuration/alarmlist/"+alarm_id+"/detele_alarm/",
+                type: 'DELETE',
+                headers: {
+                    'X-CSRF-Token': csrftoken 
+                      
+                    },
+                success:function (result) {
+                    row.closest('tr').remove();
+                    window.location.href = "/configuration/"
+                    
+                },
+            });
+}  
+}
+
+function update_alarm(alarm_id){
+
+    var alarm_type = $("#update_alarm_type"+alarm_id+"").val();      
+    var update_facility_name = $("#alarm_facility_name"+alarm_id+"").val();      
+    var update_equip_id = $("#update_equip_id"+alarm_id+"").val();      
+    var update_tag_address = $("#update_tag_address"+alarm_id+"").val();      
+    var update_alarm_text = $("#update_alarm_text"+alarm_id+"").val();      
+    var update_alarm_priority = $("#update_alarm_priority"+alarm_id+"").val();     
+
+    $.ajax({
+                 url:"/api/configuration/alarmlist/"+alarm_id+"/",
+                type: 'PUT',
+                data:{
+                    "csrfmiddlewaretoken" : "{{csrf_token}}",
+                    'alarm_type':alarm_type,
+                    'facility_name':update_facility_name,
+                    'equip_id':update_equip_id,
+                    'tag_address':update_tag_address,
+                    'alarm_text':update_alarm_text,
+                    'priority':update_alarm_priority,
+                },
+
+                success:function (data) {
+                    window.location.href = "/configuration/"
+                    
+                },
+            });
+}
+function create_alarm(){
+
+    var alarm_type = $("#create_alarm_type").val();      
+    var update_facility_name = $("#create_alarm_facility_name").val();      
+    var update_equip_id = $("#create_alarm_equip_id").val();      
+    var update_tag_address = $("#create_alarm_tag_address").val();      
+    var update_alarm_text = $("#create_alarm_text").val();      
+    var update_alarm_priority = $("#create_priority").val();      
+
+    $.ajax({
+                 url:"/api/configuration/alarmlist/",
+                type: 'POST',
+                data:{
+                    "csrfmiddlewaretoken" : "{{csrf_token}}",
+                    'alarm_type':alarm_type,
+                    'facility_name':update_facility_name,
+                    'equip_id':update_equip_id,
+                    'tag_address':update_tag_address,
+                    'alarm_text':update_alarm_text,
+                    'priority':update_alarm_priority,
+                },
+                success:function (data) {
+                    window.location.href = "/configuration/"
+                    
+                },
+            });
+}
+
+
+function update_facility(fac_id){
+
+    var facility_name = $("#fac_facility_name"+fac_id+"").val();
+    var ip_address = $("#fac_ip_address"+fac_id+"").val();
+    // var project_name = $("fac_project_name"+fac_id+"").val();
+
+    // var remote_network = $("#fac_remote_network_address"+fac_id+"").val();
+
+    $.ajax({
+                url:"/api/configuration/facilities/"+fac_id+"/",
+                type: 'PUT',
+                data: {
+                    "csrfmiddlewaretoken" : "{{csrf_token}}",
+                    'facility_name':facility_name,
+                    'ip_address':ip_address,
+                    // 'project_name':project_name,
+                    // 'remote_network':remote_network,
+
+                },
+
+                success:function (data) {
+                    window.location.href = "/configuration/"
+                    
+                },
+            });
+}
+
+
+function delete_facility(fac_id, row){
+    var confirmation = confirm("Delete this facility? Delete its Equipment/Tags/Alarms first.");
+     if( confirmation == true ) {
+      var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+   }
+   $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+           if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+               xhr.setRequestHeader("X-CSRFToken", csrftoken);
+           }
+       }
+   });
+    $.ajax({
+                 url:"/api/configuration/facilities/"+fac_id+"/detele_facility/",
+                type: 'DELETE',
+                headers: {
+                    'X-CSRF-Token': csrftoken 
+                      
+                    },
+                success:function (result) {
+                    row.closest('tr').remove();
+                    window.location.href = "/configuration/"
+                    
+                },
+            });
+}
+}
+function create_facility(){
+
+    var proj_name = $("#create_fac_project_name").val();
+    var facility_name = $("#create_fac_facility_name").val();
+    var ip_address = $("#create_ip_address").val();
+    var remote_network = $("#create_remote_network").val();
+
+    $.ajax({
+                url:"/api/configuration/facilities/create_facility/",
+                type: 'POST',
+                data:{
+                    "csrfmiddlewaretoken" : "{{csrf_token}}",
+                    'project_name':proj_name,
+                    'facility_name':facility_name,
+                    'ip_address':ip_address,
+                    'remote_network':remote_network,
+                },
+
+                success:function (result) {
+                    window.location.href = "/configuration/"
+                },
+            });
+
+}  
+
+
+            </script>
+{% endblock %}

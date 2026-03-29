@@ -1,0 +1,195 @@
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% block body_block %}
+<link rel="stylesheet" href="{% static "scada_css/alarmcss/alarmlog.css" %}"/>
+<style media="screen">
+	#main, #MTTR{
+		max-width:100%;
+	}
+</style>
+<div class="container " style="max-width:100%;">
+	<div class="row d-flex">
+	   <div class="col-xs-6 col-sm-6 col-md-6">
+	        <div class="card bar-chart-example">
+						   <div class="card-body">
+						        <canvas id="main" width="800" height="600"></canvas>
+						      </div>
+						    </div>
+								<div class="row">
+											<div class="col-xs-6 col-sm-6 col-md-6">
+										<div class="card income text-center" style="width:100%;">
+											<p style="text-align:left;margin:0;padding: 10px 20px 0px 20px;font-size: 18px;">Total Downtime Hours</p>
+										 <div class="number" style="background:#1ed7c5;color:white;margin:10px 20px 25px 20px">
+											 <i class="fa fa-clock-o" style="color:white;float:left;padding: 20px;font-size:40px;"></i>
+										 <p style="padding-top: 25px;font-size: 23px;">573.45 Hours</p>
+									 </div>
+									 </div>
+									 </div>
+									 <div class="col-xs-6 col-sm-6 col-md-6">
+										 <div class="card income text-center" style="width:100%;">
+		  									<p style="text-align:left;margin:0;padding: 10px 20px 0px 20px;font-size: 18px;">Total MTBF</p>
+		  								 <div class="number" style="background:#edae49;color:white;margin:10px 20px 25px 20px">
+		  									 <i class="fa fa-clock-o" style="color:white;float:left;padding: 20px;font-size:40px;"></i>
+		  								 <p style="padding-top: 25px;font-size: 23px;">1573.45 Hours</p>
+		  							 </div>
+		  							 </div>
+		  							 </div>
+								</div>
+						</div>
+	           <div class="col-xs-6 col-sm-6 col-md-6">
+	              	<div class="card bar-chart-example">
+
+						      <div class="card-body">
+						        <canvas id="MTTR" width="800" height="600"></canvas>
+						      </div>
+						    </div>
+								<div class="row">
+									<div class="col-xs-6 col-sm-6 col-md-6">
+										<div class="card income text-center" style="width:100%;">
+											<p style="text-align:left;margin:0;padding: 10px 20px 0px 20px;font-size: 18px;">Total MTTR</p>
+										 <div class="number" style="background:#1ed7c5;color:white;margin:10px 20px 25px 20px">
+											 <i class="fa fa-clock-o" style="color:white;float:left;padding: 20px;font-size:40px;"></i>
+										 <p style="padding-top: 25px;font-size: 23px;">3.45 Hours</p>
+									 </div>
+									 </div>
+									 </div>
+							 <div class="col-xs-6 col-sm-6 col-md-6">
+								 <div class="card income text-center" style="width:100%;">
+  									<p style="text-align:left;margin:0;padding: 10px 20px 0px 20px;font-size: 18px;">Total Time Spent</p>
+  								 <div class="number" style="background:#edae49;color:white;margin:10px 20px 25px 20px">
+  									 <i class="fa fa-clock-o" style="color:white;float:left;padding: 20px;font-size:40px;"></i>
+  								 <p style="padding-top: 25px;font-size: 23px;">1603.45 Hours</p>
+  							 </div>
+							 </div>
+  							 </div>
+  							 </div>
+							</div>
+						</div>
+	            </div>
+
+ <footer class="main-footer">
+   <div class="container-fluid">
+     <div class="row">
+       <div class="col-sm-6">
+         <p>OpenSCADA &copy; 2018-2019</p>
+       </div>
+       <div class="col-sm-6 text-right">
+         <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a>&nbsp;&nbsp; <span style="color:#33b35a;"> 顧客 第一 Customer first</span></p>
+       </div>
+     </div>
+   </div>
+ </footer>
+
+
+           <!-- JavaScript files-->
+
+					 <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/4.1.0/echarts.js" charset="utf-8"></script>
+           <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+           <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+           <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+           <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+           <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+           <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+           <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+           <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+
+
+
+
+           <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+           <!-- <script src="{% static "js/charts-home.js"%}"></script> -->
+           <!-- <script src="{% static "js/paper.js"%}"></script>
+           <script src="{% static "js/equipchart.js"%}"></script>
+           <script src="{% static "js/slider.js"%}"></script> -->
+
+           <script src="{% static "vendor/DataTables/datatables.js"%}"></script>
+           <!-- <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script> -->
+           <script src="{% static "js/alarm.js"%}"></script>
+           <!-- Main File-->
+           <script src="{% static "js/front.js"%}"></script>
+           <script src="{% static "js/p_alarm.js"%}"></script>
+					 <script type="text/javascript">
+					 var myChart = echarts.init(document.getElementById('main'));
+					 	var option = {
+							title:{
+        text:'MTBF',
+        subtext:'Feb 2018 to Aug 2018',
+        x:'center',
+        y:'top',
+        textAlign:'center'
+    },
+							 xAxis: {
+									 type: 'category',
+									 data: ['Feb 2018', 'Mar 2018', 'April 2018', 'May 2018', 'June 2018', 'Jul 2018', 'August 2018']
+							 },
+							 yAxis: {
+									 type: 'value',
+									 scale: true,
+									 max:20,
+							 },
+							 series: [{
+									 data: [5, 3, 2, 4, 10, 1, 0],
+									 type: 'line',
+									 symbol: 'circle',
+									 smooth:true,
+									 symbolSize: 8,
+									 lineStyle: {
+											 normal: {
+													 color: '#1e90ff',
+													 type: 'solid'
+											 }
+									 },
+									 itemStyle: {
+											 normal: {
+													 borderWidth: 2,
+													 borderColor: 'white',
+													 color: '#1e90ff'
+											 }
+									 }
+							 }]
+						};
+						myChart.setOption(option);
+
+						var myChart = echarts.init(document.getElementById('MTTR'));
+ 					 	var option = {
+ 							title:{
+         text:'MTTR',
+         subtext:'Feb 2018 to Aug 2018',
+         x:'center',
+         y:'top',
+         textAlign:'center'
+     },
+ 							 xAxis: {
+ 									 type: 'category',
+ 									 data: ['Feb 2018', 'Mar 2018', 'April 2018', 'May 2018', 'June 2018', 'Jul 2018', 'August 2018']
+ 							 },
+ 							 yAxis: {
+ 									 type: 'value',
+ 									 scale: true,
+ 									 max:5000,
+ 							 },
+ 							 series: [{
+ 									 data: [1100, 2000, 4800, 756, 548, 1250, 125],
+ 									 type: 'line',
+ 									 symbol: 'circle',
+ 									 smooth:true,
+ 									 symbolSize: 8,
+ 									 lineStyle: {
+ 											 normal: {
+ 													 color: '#1e90ff',
+ 													 type: 'solid'
+ 											 }
+ 									 },
+ 									 itemStyle: {
+ 											 normal: {
+ 													 borderWidth: 2,
+ 													 borderColor: 'white',
+ 													 color: '#1e90ff'
+ 											 }
+ 									 }
+ 							 }]
+ 						};
+ 						myChart.setOption(option);
+					 </script>
+
+            {% endblock %}

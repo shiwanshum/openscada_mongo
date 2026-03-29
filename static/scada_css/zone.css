@@ -1,0 +1,13 @@
+#zones{
+
+  position: absolute;
+  top: 100px;
+  left: 100px;
+}
+
+#zone1click{
+  cursor: pointer;
+}
+#zone2click{
+  cursor: pointer;
+}

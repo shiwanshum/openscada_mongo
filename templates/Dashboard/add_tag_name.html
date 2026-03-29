@@ -1,0 +1,653 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block body_block %}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css">
+<style>
+
+    .alert-warning {
+        text-align: center;
+        font-size: large;
+        color: #090752;
+    }
+    .card {
+    margin-bottom: 15px;
+}
+.card_top{
+  margin-top: 10px;
+}
+.dt-buttons {
+    
+    margin-bottom: 0px;
+}
+    </style>
+<div class="row p-t-20">
+    <div class="card col-xl-12 col-lg-12 c0l-md-12">
+       {% if message %}
+       <div class="alert alert-warning" role="alert" >
+          {{message}}
+       </div>
+       {% endif %} 
+       <div class="row">
+          <!-- <div class="card_top col-sm-12 col-md-12 col-lg-12">
+             <div class="card">
+                <div class="card-body">
+                   <h4 class="card-title">Upload Facility Tags List</h4>
+                   <h6 class="card-subtitle">Please check the format of csv from sample file</h6>
+                   <form action="" method="POST" enctype="multipart/form-data">
+                      {% csrf_token %}
+                      <label for="input-file-now-custom-1">CSV File to Upload</label>
+                      <input type="file" id="input-file-now" class="dropify"  name="files"/>
+                      <div class="form-group">
+                         <div class=" m-t-10 text-right">
+                            <button class="btn btn-success" type="button" onclick="window.open('/static/sample_pdf/tags.csv')"><i class="fas fa-download" aria-hidden="true"></i> Sample File</button>
+                            <button type="submit"  class="btn btn-success" ><i class="fas fa-upload" aria-hidden="true"></i> Upload File</button>
+                         </div>
+                      </div>
+                   </form>
+                </div>
+             </div>
+          </div> -->
+
+          <div class="card-body wizard-content">
+            <div class="tab-wizard wizard-circle">
+               <h2 style="text-align: center; font-weight: 500;">Tag List Table</h2>
+               <table id="tags_table" class="display responsive nowwrap text-center" cellspacing="0" width="100%">
+                  <div class="dt-buttons">
+                     <button class="btn btn-info btn-rounded " data-toggle="modal" data-target="#exampleModal" tabindex="0" aria-controls="" type="button"><span>Add New Tag  <i class="mdi mdi-file-excel" aria-hidden="true"></i></span>
+                     </button>
+                     <button type="button" class="btn btn-info btn-rounded" data-toggle="modal" data-target="#add-model">Upload Csv <i class="fas fa-upload" aria-hidden="true"></i></button>
+                     </div>
+                     <thead style="background: #1d88e5; color:#fff; position:relative!important;">
+                        <tr>
+                            <th scope="col">PROJECT NAME</th>
+                            <th scope="col">FACILITY NAME</th>
+                            <th scope="col">EQUIP ID</th>
+                            <th scope="col">TAG DESCRIPTION</th>
+                            <th scope="col">TAG ADDRESS</th>
+                            <!-- <th scope="col">TAG SLUG</th> -->
+                            <th scope="col">DATA TYPE</th>
+                            <th scope="col">STATUS TYPE</th>
+                            <th scope="col">STATUS</th>
+                            <th scope="col">START_STOP</th>
+                            <th scope="col">CONTROL TYPE</th>
+                            <th scope="col">ACTION</th>
+                            <th scope="col" style="display:none;"></th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for tag in tag_names %}
+                        <tr>
+                            <td><h1 style="display: none;">{{tag.project_name_id}}.</h1>{{tag.project_name}}</td>
+                            <td><h1 style="display: none;">{{tag.facility_name_id}}.</h1>{{tag.facility_name}}</td>
+                            <td><h1 style="display: none;">{{tag.equip_id_id}}.</h1>{{tag.equip_id}}</td>
+                            <td>{{tag.tag_description}}</td>
+                            <td>{{tag.tag_address}}</td>
+                            <!-- <td>{{tag.tag_slug}}</td> -->
+                            <td>{{tag.data_type}}</td>
+                            <td>{{tag.status_type}}</td>
+                            <td>{{tag.status}}</td>
+                            <td>{{tag.start_stop}}</td>
+                            <td>{{tag.control_type}}</td>
+                           
+                            <td scope="col" tabindex="0"  rowspan="1" colspan="1" aria-label="Ideal Cycle: activate to sort column ascending" style="width: 178px;">
+                                <form><button type="button"  class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn"  data-toggle="modal" onclick="get_data()" style="font-size: 15px;"><i class="fas fa-pencil-alt" style="background: #27c6da;color: #fff;padding: 13px;border-radius: 30px;"></i></button>
+                                  <button type="submit" class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn"  onclick="Delete()"  style="font-size: 15px;"><i class="fas fa-trash-alt" style="background: red;color: #fff;padding: 13px 15px;border-radius: 30px;"></i></button>
+                                </form>
+                              </td>
+                            <td style="display:none;">{{tag.id}}</td>
+                        </tr>
+                        {% endfor %}
+                     </tbody>
+               </table>
+               </div>
+            </div>
+
+         
+       </div>
+    </div>
+ </div>
+
+<!--add tags Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Enter Facility Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal form-material" id="add_tag" method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-group ">
+                        <div class="row">
+                        <div class="col">
+                                <label for="project_name">Project Name</label>
+                                <Select name="project_name" id="project_name" class="form-control">
+                                <option value="">-----------</option>
+                                {% for project in project_names %}
+                    
+                                <option value="{{project.project_name}}">{{project.project_name}}</option>
+                                {% endfor %}
+                            </Select>
+                        </div>
+                        <div class="col">
+                            <label for="facility_name">Facility Name</label>
+                            <Select name="facility_name" id="facility_name" class="form-control">
+                            <option value="">-----------</option>
+                            
+                            <!-- {% for facility in facility_names %}
+                            <option value="{{facility.facility_name}}">{{facility.facility_name}}</option>
+                            {% endfor %} -->
+                        </Select>
+                    </div>
+                    </div>
+                    </div>
+                
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col">
+                            <input class="form-control" type="text" required="" placeholder="Enter Tag Address"
+                                name="tag_address">
+                                <input class="form-control" type="text" id="ids" style="display: none;">    
+                        </div>
+                    
+                    
+                        <div class="col">
+                            <input class="form-control" type="text" required="" placeholder="Enter Tag Description"
+                                name="tag_description">
+                        </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col">
+                        <label for="start_stop">Start_Stop</label>
+                        <Select name="start_stop" id="start_stop" class="form-control">
+                                <option value="">-----------</option>
+                                <option value="True">True</option>
+                                <option value="False">False</option>
+                            </Select>
+                            </div>
+                            <div class="col">
+                                <label for="equid_id">Equip ID</label>
+                                <Select name="equid_id" id="equid_id" class="form-control">
+                                <option value="">-----------</option>
+                                {% for equip_id in equip_id %}
+                                <option value="{{equip_id.equip_id}}">{{equip_id.equip_id}}</option>
+                                {% endfor %}
+                            </Select>
+                            </div>
+                            </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col">
+                        <label for="control_type">Control Type</label>
+                        <Select name="control_type" id="control_type" class="form-control">
+                                <option value="">-----------</option>
+                                <option value="READ">READ</option>
+                                <option value="WRITE">WRITE</option>
+                            </Select>
+                            </div>
+                            <div class="col">
+                                <label for="data_type">Data Type</label>
+                                <Select name="data_type" id="data_type" class="form-control">
+                                <option value="">-----------</option>
+                                <option value="bool">Bool</option>
+                                <option value="word">Word</option>
+                              </Select>
+                            </div>
+                            </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col">
+                        <label for="status_type">Status Type</label>
+                        <Select name="status_type" id="status_type" class="form-control">
+                                <option value="">-----------</option>
+                                <option value="READY">READY</option>
+                                <option value="RUNNING">RUNNING</option>
+                                <option value="FAULT">FAULT</option>
+                                <option value="START">START</option>
+                                <option value="STOP">STOP</option>
+                            </Select>
+                            </div>
+                            <div class="col">
+                                <label for="status">Status</label>
+                                <Select name="status" id="status" class="form-control">
+                                <option value="">-----------</option>
+                                <option value="OK">OK</option>
+                                <option value="SPARE">SPARE</option>
+                              </Select>
+                            </div>
+                            </div>
+                    </div>
+
+
+
+            </div>
+            <div class=" modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Save changes</button>
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- upload csv modal -->
+<div id="add-model" class="modal fade in" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="myModalLabel" style="text-align:center;">Add Tags list</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        </div>
+        <div class="modal-body">
+          <form class="form p-t-20" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <!-- <div class="form-group">
+              <label for="exampleInputuname">sample csv</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1">
+                    <i class="mdi mdi-car-service"></i>
+                  </span>
+                </div>
+                <input type="text" class="form-control" id="exampleInputuname4" name ="add" hidden>
+                <input type="text" class="form-control" id="exampleInputuname4" name ="name">
+              </div>
+            </div> -->
+            <div class="form-group">
+              <label for="input-file-max-fs">Upload Tags list</label>
+              <!-- <input type="file" id="input-file-max-fs4" class="dropify" name ="image" data-max-file-size="0.5M" /> -->
+              <input type="file" id="input-file-now" class="dropify"  name="files"/>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-success waves-effect waves-light m-r-10">Submit</a>
+              <button type="button" class="btn btn-inverse waves-effect waves-light" data-dismiss="modal">Cancel</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- edit modal -->
+
+  <div class="modal fade all-form" id="edit_modal">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+       <div class="modal-content">
+          <div class="modal-header">
+             <h4 class="modal-title" id="Title" style="color: #fff;">Edit Facilities Tag</h4>
+             <button type="button" class="close"  style="color: #fff;" data-dismiss="modal" aria-label="Close">
+             <span aria-hidden="true">&times;</span>
+             </button>
+          </div>
+          <div class="modal-body">
+            <form class="form-horizontal form-material" id="add_tags" >
+              
+
+                <div class="form-group ">
+                    <div class="row">
+                    <div class="col">
+                            <label for="project_name">Project Name</label>
+                            <Select name="project_name" id="project_names" class="form-control">
+                            <option value="">-----------</option>
+                            {% for project in project_names %}
+                
+                            <option value="{{project.id}}.{{project.project_name}}">{{project.project_name}}</option>
+                            {% endfor %}
+                        </Select>
+                    </div>
+                    <div class="col">
+                        <label for="facility_name">Facility Name</label>
+                        <Select name="facility_name" id="facility_names" class="form-control">
+                        <option value="">-----------</option>
+                        
+                        {% for facility in facility_names %}
+                        <option value="{{facility.id}}.{{facility.facility_name}}">{{facility.facility_name}}</option>
+                        {% endfor %}
+                    </Select>
+                </div>
+                </div>
+                </div>
+            
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col">
+                            <label for="tag_address">Tag Address</label>
+                        <input class="form-control" type="text" id="tag_addres" required="" placeholder="Enter Tag Address"
+                            name="tag_address">
+                    </div>
+                
+                
+                    <div class="col">
+                        <label for="tag_description">Tag Description</label>
+                        <input class="form-control" type="text" id="tag_descriptions" required="" placeholder="Enter Tag Description"
+                            name="tag_description">
+                    </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col">
+                    <label for="start_stop">Start_Stop</label>
+                        <Select name="start_stops" id="start&stops" class="form-control">
+                            <option value="">------------</option>
+                            <option value="TRUE">TRUE</option>
+                            <option value="FALSE">FALSE</option>
+                        </Select>
+                        </div>
+                        <div class="col">
+                            <label for="equid_id">Equip ID</label>
+                            <Select name="equip_id" id="equip_ids" class="form-control">
+                            <option value="">-----------</option>
+                            {% for equip_id in equip_id %}
+                            <option value="{{equip_id.id}}.{{equip_id.equip_id}}">{{equip_id.equip_id}}</option>
+                            {% endfor %}
+                        </Select>
+                        </div>
+                        </div>
+                </div>
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col">
+                    <label for="control_type">Control Type</label>
+                    <Select name="control_type" id="control_types" class="form-control">
+                            <option value="">-----------</option>
+                            <option value="READ">READ</option>
+                            <option value="WRITE">WRITE</option>
+                        </Select>
+                        </div>
+                        <div class="col">
+                            <label for="data_type">Data Type</label>
+                            <Select name="data_type" id="data_types" class="form-control">
+                            <option value="">-----------</option>
+                            <option value="bool">Bool</option>
+                            <option value="word">Word</option>
+                          </Select>
+                        </div>
+                        </div>
+                </div>
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col">
+                    <label for="status_type">Status Type</label>
+                    <Select name="status_type" id="status_types" class="form-control">
+                            <option value="">-----------</option>
+                            <option value="READY">READY</option>
+                            <option value="RUNNING">RUNNING</option>
+                            <option value="FAULT">FAULT</option>
+                            <option value="START">START</option>
+                            <option value="STOP">STOP</option>
+                        </Select>
+                        </div>
+                        <div class="col">
+                            <label for="status">Status</label>
+                            <Select name="status" id="statuss" class="form-control">
+                            <option value="">-----------</option>
+                            <option value="OK">OK</option>
+                            <option value="SPARE">SPARE</option>
+                          </Select>
+                        </div>
+                        </div>
+                </div>
+
+
+
+        </div>
+          <div class="modal-footer b-0">
+          <button  type="submit"  id="save2" onclick="update()"  class="btn btn-success">Save</button>
+          <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cancel</button>
+          </div>
+       </div>
+    </div>
+  </div>
+  
+
+
+{% endblock%}
+
+{% block script_block %}
+<script src="/static/oscda/assets/plugins/moment/min/moment.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.validate.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"></script>
+
+<!-- <script src="/static/oscda/assets/plugins/jquery/jquery.min.js"></script> -->
+<script>
+
+$("#tags_table").DataTable();    
+window.setTimeout(function() {
+    $(".alert").fadeTo(500, 0).slideUp(500, function(){
+        $(this).remove(); 
+    });
+}, 4000);
+
+
+    $('#project_name').change(function() {
+                     
+                      $("#facility_name").empty()
+                      var proj_name = $("#project_name").val();
+                      $.ajax({
+                        url:"/get_fac/" +proj_name+"/",
+                        type: 'GET',
+                        success:function (result) {
+                            
+                         if (result != "")  {
+                             console.log("if")
+                            var html='<option value="">Choose Facility</option>';
+                            for(var i=0;i<result.length;i++){
+                              html+='<option value="'+result[i].facility_name+'">'+result[i].facility_name+'</option>'
+                                
+        }
+        $('#facility_name').append(html)   
+                         }
+                         else{
+                             console.log("else")
+                             var html='<option value="">Nothing Found</option>';
+                             $('#facility_name').append(html)
+                         }
+                         
+            
+                },
+            });
+          });
+
+
+function get_data() {
+    
+    $('tr').each(function() {
+        $(this).click(function() {
+            var project_name = $(this).children('td:first-child').text();
+            var facility_name = $(this).children('td:first-child +td').text();
+            var equip_id = $(this).children('td:first-child +td +td').text();
+            var tag_description = $(this).children('td:first-child +td +td +td').text();
+            var tag_address = $(this).children('td:first-child +td +td +td +td').text();
+            var data_type = $(this).children('td:first-child +td +td +td +td +td').text();
+            var status_type = $(this).children('td:first-child +td +td +td +td +td +td').text();
+            var status = $(this).children('td:first-child +td +td +td +td +td +td +td').text();
+            var start_stop = $(this).children('td:first-child +td +td +td +td +td +td +td +td').text()
+            var control_type = $(this).children('td:first-child +td +td +td +td +td +td +td +td +td').text()
+            var ids = $(this).children('td:first-child +td +td +td +td +td +td +td +td +td +td +td').text()
+            console.log(project_name);
+            console.log(facility_name);
+            console.log(equip_id);
+            console.log(tag_description);
+            console.log(tag_address);
+            console.log(data_type);
+            console.log(status_type);
+            console.log(status);
+            console.log(start_stop);
+            console.log(control_type);
+            console.log(ids);
+            document.getElementById("project_names").value = project_name
+            document.getElementById("facility_names").value = facility_name
+            document.getElementById('equip_ids').value = equip_id
+            document.getElementById('tag_descriptions').value = tag_description
+            document.getElementById('tag_addres').value = tag_address
+            document.getElementById('data_types').value = data_type
+            document.getElementById('status_types').value = status_type
+            document.getElementById('statuss').value = status
+            document.getElementById('start&stops').value = start_stop
+            document.getElementById('control_types').value = control_type
+
+            document.getElementById('ids').value = ids
+            $('#edit_modal').modal('show');
+
+
+
+        });
+
+    });
+
+
+
+}
+
+
+function update() {
+
+    var project_nam = document.getElementById("project_names").value
+    var facility_name = document.getElementById("facility_names").value
+    var equip_id = document.getElementById('equip_ids').value
+    var tag_description = document.getElementById('tag_descriptions').value
+    var tag_address = document.getElementById('tag_addres').value
+    var data_type = document.getElementById('data_types').value
+    var status_type = document.getElementById('status_types').value
+    var status = document.getElementById('statuss').value
+    var start_stop = document.getElementById('start&stops').value
+    var control_type = document.getElementById('control_types').value
+    var ids = document.getElementById('ids').value
+    var pro=project_nam.split(".").join("")
+    for (var i=0; i<=pro.length;i++){
+       var project_name=pro[0]
+       
+    }
+    var fac=facility_name.split(".").join("")
+    for (var i=0; i<=fac.length;i++){
+       var facility_names=fac[0]
+     
+    }
+    var equip=equip_id.split(".").join("")
+    for (var i=0; i<=equip.length;i++){
+       var equip_ids=equip[0]
+       
+    }
+    console.log(equip_ids)
+    console.log(facility_names)
+    console.log(project_name)
+   
+
+    var csrftoken = $("[name*='csrfmiddlewaretoken']").val();
+
+    function csrfSafeMethod(method) {
+        return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+    }
+    $.ajaxSetup({
+        beforeSend: function(xhr, settings) {
+            if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+                xhr.setRequestHeader("X-CSRFToken", csrftoken);
+            }
+        }
+    });
+
+
+    $.ajax({
+        type: "PUT",
+        url: "/api/configuration/equipmenttag/" + ids + "/",
+        data: {
+            'project_name_id': project_name,
+            'facility_name_id': facility_names,
+            'equip_id_id': equip_ids,
+            'tag_description': tag_description,
+            'tag_address': tag_address,
+            'data_type': data_type,
+            'status_type':status_type,
+            'status':status,
+            'start_stop':start_stop,
+            'control_type':control_type,
+            
+        },
+        headers: {
+            'X-CSRF-Token': csrftoken
+        },
+        success: function(data) {
+
+            console.log("data", data)
+
+
+            $('#edit_modal').modal('hide');
+            location.reload()
+
+
+
+
+        }
+
+
+
+    });
+
+
+
+}
+
+
+
+
+function Delete() {
+    $('tr').each(function() {
+        $(this).click(function() {
+            var ids = $(this).children('td:first-child +td +td +td +td +td +td +td +td +td +td +td').text()
+
+            console.log(ids);
+
+            var csrftoken = $("[name*='csrfmiddlewaretoken']").val();
+
+            function csrfSafeMethod(method) {
+                return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+            }
+            $.ajaxSetup({
+                beforeSend: function(xhr, settings) {
+                    if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+                        xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                    }
+                }
+            });
+
+            $.ajax({
+                type: "DELETE",
+                url: "/api/configuration/equipmenttag/" + ids + "/",
+                headers: {
+                    'X-CSRF-Token': csrftoken
+                },
+                success: function(data) {
+                    location.reload()
+                }
+
+
+            });
+
+        });
+
+    });
+
+}
+
+
+          
+</script>
+
+{% endblock%}

@@ -1,0 +1,56 @@
+
+  body{
+     overflow: hidden;
+  }
+  .modal-dialog {
+       
+               width: 350px;
+               height: 1010px;
+               overflow: hidden !important;
+               
+               
+               float: right;
+               position: static !important;
+               
+       
+              }
+
+              .table td{
+   border:1px solid;
+}
+              .modal-content{
+                 background: #081e26;
+                 color: white;
+      
+              }
+              .modal-header{
+                 color: white;
+              }
+              .modal-title{
+                 color: white;
+              }
+              
+              #equip_name{
+                 color: white;
+              }
+              .table{
+        border-spacing: 0px 0;
+      }
+
+
+   /* .modal.right.fade .modal-dialog {
+		right: -320px;
+		-webkit-transition: opacity 0.3s linear, right 0.3s ease-out;
+		   -moz-transition: opacity 0.3s linear, right 0.3s ease-out;
+		     -o-transition: opacity 0.3s linear, right 0.3s ease-out;
+		        transition: opacity 0.3s linear, right 0.3s ease-out;
+	}
+	
+	.modal.right.fade.in .modal-dialog {
+		right: 0;
+	} */
+ 
+.selected{
+   background: #1e88e5!important;
+   color:#fff;
+}

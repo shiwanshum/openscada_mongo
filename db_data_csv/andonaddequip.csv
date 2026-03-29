@@ -1,0 +1,13 @@
+equip_id,equip_name,slug,zone_of_facility,equip_type,active,qr_image,qr_image_cdn,image,image_cdn,des,spec,acc,model,manf,agent,made_in,width,height,length,volume,created,facility_name,analysis
+PLB_LOD_111,PLB LOADING STATION,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLB,FALSE
+PLB_UNL_111,PLB UNLOADING STATION,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLB,FALSE
+PLB_INS_111,PLB INSPECTION ZONE ,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLB,FALSE
+PLB_INS_112,PLB INSPECTION ZONE ,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLB,FALSE
+PLB_SAN_111,PLB SANDING ZONE,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLB,FALSE
+PLB_TAG_111,PLB TAG RAG ZONE,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLB,FALSE
+PLB_TCB_111,PLB T_COAT BOOTH,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLB,FALSE
+PLB_TCB_112,PLB T_COAT BOOTH,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLB,FALSE
+PLC_LOD_111,PLC LOADING STATION,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLC,FALSE
+PLC_UNL_111,PLC UNLOADING STATION,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLC,FALSE
+PLC_AIR_111,PLC AIR BLOW AFTER PT,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLC,FALSE
+PLC_AIR_112,PLC AIR BLOW AFTER PT,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_PLC,FALSE

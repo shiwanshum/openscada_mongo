@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block body_block %}
+<form action="/configuration/step-1/" method = "POST">
+    {% csrf_token %}
+    <input type="text" name="project_name">
+    <input type="text"name="tm_code">
+    <button type="submit">Submit</button>
+</form>
+{% endblock %}

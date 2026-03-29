@@ -1,0 +1,140 @@
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% block body_block %}
+
+<link rel="stylesheet" href="{% static "scada_css/pump_css/vib.css" %}"/>
+<script src="{% static "js/paper.js"%}"></script>
+<script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+<script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+<!-- <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css"> -->
+<link rel="stylesheet" href="{% static "vendor/DataTables/datatables.css" %}"/>
+<link rel="stylesheet" href="{% static "tables/tables.css" %}"/>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
+
+
+<form method="post"> {% csrf_token %}
+   <div class="well" style="margin-top: 0">
+     <h4 style="margin-top: 0">Add Server Name Group Name & Tag Name for creation of Tags</h4>
+     <div class="row">
+       <div class="form-group col-sm-4 col-md-3">
+         {{ Taghtml.as_p }}
+       </div>
+
+
+
+
+     </div>
+     <button type="submit" class="btn btn-primary btn-md">
+       <i class="fa fa-plus"></i> ADD TAGS
+     </button>
+
+
+   </div>
+ </form>
+
+<br>
+ {%  if fields  %}
+
+ <table class="table" id="myTable">
+   <thead class="thead-dark">
+     <tr>
+
+       <th class="text-center" scope="col"> SERVER NAME</th>
+       <th class="text-center" scope="col">GROUP NAME</th>
+       <th class="text-center" scope="col">TAG NAME</th>
+
+
+     </tr>
+   </thead>
+
+   <tbody>
+ {% for d in fields %}
+     <tr>
+
+
+       <td class="text-center" >{{d.ServerName}}</td>
+       <td class="text-center" >{{d.GroupName}}</td>
+       <td class="text-center" >{{d.TagName}}</td>
+
+     </tr>
+ {% endfor %}
+   </tbody>
+
+ </table>
+
+
+
+
+
+
+ {% else %}
+ <h3> Duplicate Entry Is Provided , Please refresh the Page & insert Again</h3><a class="btn btn-warning btn-md" href="{% url 'TagDatabase:taginsert' %}"> <i class="fa fa-refresh"></i>Refresh From Here</a>
+
+
+ {%  endif %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <footer class="main-footer">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-sm-6">
+                  <p>OpenSCADA &copy; 2018-2019</p>
+                </div>
+                <div class="col-sm-6 text-right">
+                  <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a></p>
+                  <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+                </div>
+              </div>
+            </div>
+          </footer>
+
+
+
+
+          <!-- JavaScript files-->
+
+          <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+          <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+          <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+          <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+          <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+          <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+          <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+          <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+
+
+
+
+          <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+          <!-- <script src="{% static "js/charts-home.js"%}"></script> -->
+          <!-- <script src="{% static "js/paper.js"%}"></script>
+          <script src="{% static "js/equipchart.js"%}"></script>
+          <script src="{% static "js/slider.js"%}"></script> -->
+
+          <script src="{% static "vendor/DataTables/datatables.js"%}"></script>
+          <!-- <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script> -->
+          <script src="{% static "js/taginsert.js"%}"></script>
+          <!-- Main File-->
+          <script src="{% static "js/front.js"%}"></script>
+
+
+
+
+
+
+
+        {% endblock %}

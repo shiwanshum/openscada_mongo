@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% load compress %}
+{% block body_block %}
+{{url}}
+<style>
+    
+</style>
+<body  style="margin:0px;padding:0px;overflow:hidden">
+    <iframe  src="{{url}}" frameborder="0" width="96%" height="85%" style="position: absolute;left: 70px;right:0;top: 90px"></iframe>
+</body>
+
+{% endblock %}
+
+{% block script_block %}
+<script type="text/javascript">
+setTimeout(function(){
+    window.location.reload(); // you can pass true to reload function to ignore the client cache and reload from the server
+},5000); 
+</script>
+{% endblock %}

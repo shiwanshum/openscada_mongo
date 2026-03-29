@@ -1,0 +1,1215 @@
+
+
+{% extends "base.html"%}
+{% load static %}
+{% block style_block %}
+<meta name="referrer" content="origin">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"/>
+<link href="/static/oscda/assets/plugins/sweetalert/sweetalert.css" rel="stylesheet" type="text/css">
+
+<link href="/static/oscda/assets/plugins/toast-master/css/jquery.toast.css" rel="stylesheet">
+
+
+{% endblock %}
+{% block body_block %}
+
+<style media="screen">
+  /* svg */
+  .btn-secondary{
+    background:  #d3d3d3!important;
+    border: 1px solid #d3d3d3;
+    color: #ffffff;
+}
+  #svg8{
+    position: relative;
+    /* top: 50px; */
+    /* left: -230px; */
+    width: 100%;
+    height: 91%;
+    overflow: hidden;
+    transition: all 0.5s ease-in-out;
+    padding: 5px;
+
+  }
+
+
+  #line11 {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: dash 10s linear forwards ;
+}
+
+@keyframes dash {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+#line2 {
+stroke-dasharray: 1000;
+stroke-dashoffset: 1000;
+animation: dash 10s linear forwards ;
+}
+
+@keyframes dash {
+from {
+  stroke-dashoffset: 1000;
+}
+to {
+  stroke-dashoffset: 0;
+}
+}
+
+#line3 {
+stroke-dasharray: 1000;
+stroke-dashoffset: 1000;
+animation: dash 10s linear forwards ;
+}
+
+@keyframes dash {
+from {
+  stroke-dashoffset: 1000;
+}
+to {
+  stroke-dashoffset: 0;
+}
+}
+
+#line4 {
+stroke-dasharray: 1000;
+stroke-dashoffset: 1000;
+animation: dash 10s linear forwards  ;
+}
+
+@keyframes dash {
+from {
+  stroke-dashoffset: 1000;
+}
+to {
+  stroke-dashoffset: 0;
+}
+}
+
+#line5 {
+stroke-dasharray: 1000;
+stroke-dashoffset: 1000;
+animation: dash 10s linear forwards  ;
+
+
+}
+
+@keyframes dash {
+from {
+  stroke-dashoffset: 1000;
+}
+to {
+  stroke-dashoffset: 0;
+}
+}
+
+#line6 {
+stroke-dasharray: 1000;
+stroke-dashoffset: 1000;
+animation: dash 10s linear  ;
+
+}
+
+@keyframes dash {
+from {
+  stroke-dashoffset: 1000;
+}
+to {
+  stroke-dashoffset: 0;
+}
+}
+
+#path981{
+stroke-dasharray: 1000;
+stroke-dashoffset: 1000;
+animation: dash 10s linear  ;
+
+}
+
+@keyframes dash {
+from {
+  stroke-dashoffset: 1000;
+}
+to {
+  stroke-dashoffset: 0;
+}
+}
+
+.missed1{
+  stroke: red!important;
+}
+</style>
+<div class="row page-titles" style="height:50px !important;">
+
+  <div class="col-md-2" style="align:center;" >Inspection Stage 1 </div>
+
+
+  </div>
+
+
+
+
+<div class="row">
+  <div class="col-xl-12 col-lg-12 col-md-12">
+    <div class="card">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>X-Cordinates</label>
+              <input id="xcord" type="text" class="form-control" value=""  disabled>
+            </div>
+            <div class="form-group">
+              <label>Y-Cordinates</label>
+              <input id="ycord" type="text" class="form-control"  disabled>
+            </div>
+          </div>
+          <div class="col-md-6 m-t-20">
+            <div class="row  m-b-10">
+            <div class="col-md-4">
+              <div class="btn btn-block btn-lg btn-secondary" id="p1">Point 1</div>
+            </div>
+            <div class="col-md-4">
+              <div class="btn btn-block btn-lg btn-secondary" id="p2">Point 2</div>
+            </div>
+            <div class="col-md-4">
+              <div class="btn btn-block btn-lg btn-secondary" id="p3">Point 3</div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:36px">
+            <div class="col-md-4">
+              <div class="btn btn-block btn-lg btn-secondary" id="p4">Point 4</div>
+            </div>
+            <div class="col-md-4">
+              <div class="btn btn-block btn-lg btn-secondary" id="p5">Point 5</div>
+            </div>
+            <div class="col-md-4">
+              <div class="btn btn-block btn-lg btn-secondary" id="p6">Point 6</div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-12 col-lg-12 col-md-12">
+    <div class="card">
+    <div class="card-body">
+
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="276.082mm"
+   height="125.876mm"
+   viewBox="0 0 276.082 125.876"
+   version="1.1"
+   id="svg8"
+   inkscape:version="0.92.3 (2405546, 2018-03-11)"
+   sodipodi:docname="carbody_pozyx.svg">
+  <defs
+     id="defs2" />
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.4"
+     inkscape:cx="545.25917"
+     inkscape:cy="167.47128"
+     inkscape:document-units="mm"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1920"
+     inkscape:window-height="1137"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-171.124)">
+    <g
+       id="g892"
+       transform="translate(-0.53453906,17.10525)"
+       style="fill:#d3d3d3;fill-opacity:1">
+      <path
+         inkscape:connector-curvature="0"
+         id="path826"
+         d="m 257.11328,212.8101 -14.96709,-9.88897 -11.49259,-8.28536 -12.96257,-8.41898 -13.63075,-7.34992 -10.69078,-3.87541 -17.77342,-3.20723 -14.83346,-0.80181 H 146.0628 l -18.57524,1.46998 -19.51067,2.6727 -13.898016,3.20723 -11.225321,2.93997 -14.298919,4.54358 -19.243408,7.08264 -4.677214,1.87089 -2.806332,-0.4009 -8.15172,7.08264 -2.020454,0.77132 -2.834822,-0.75595 -2.551339,-0.0945 -3.96875,1.03943 -3.307292,1.6064 -3.590773,3.30729 0.566964,0.37798 2.078869,-0.56697 0.94494,1.13393 -0.188988,2.74033 -1.133928,3.59077 -2.173363,6.04762 -2.362352,4.53572 -0.377976,1.13393 0.09449,1.5119 1.228423,0.66146 1.700893,-0.18899 0.755952,0.28348 -0.755952,21.82813 0.322483,0.41475 0.467722,0.0668 0.868626,-0.26727 0.133634,-1.00226 2.176285,-0.53496 8.031994,-0.66146 16.536458,-0.85044 9.071427,-0.56697 9.638395,-0.18899 6.992559,0.0945 0.566963,1.5119 1.322916,1.79539 1.984375,-0.28348 1.417413,-0.75596 v -1.5119 l 3.496278,-0.47247 h 6.331101 5.291666 l 1.748142,0.89769 4.488466,6.09487 h 2.740329 7.181546 l 1.88989,0.18899 0.8032,2.03162 0.33073,5.05543 0.42522,2.17336 8.7407,0.75596 5.19717,-0.0945 5.48066,-0.85044 1.41741,0.94494 5.66964,0.37797 4.06324,-1.5119 38.06254,0.19205 61.87289,-0.93545 -0.0316,1.4521 -0.85045,0.14174 -0.11811,0.4016 h 6.04762 l -0.21261,-0.49609 -1.06306,-0.21261 v -1.15755 l 6.94531,0.18898 0.37798,0.94494 0.94494,0.0945 1.27567,-0.18899 0.56696,-0.75595 0.0472,-1.13393 -1.18118,-1.18117 -0.51972,-4.53572 0.0945,-5.66964 1.41741,-8.22098 3.40178,-8.22099 4.63021,-5.66964 2.36234,-2.45685 -0.56695,-3.59077 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path828"
+         d="m 108.11052,183.81136 5.47903,-2.53906 13.63074,-1.87089 20.04522,-2.13815 6.41447,0.4009 1.60361,1.73725 4.00905,36.34866 1.73725,23.25244 -0.80181,6.68174 -1.46998,1.60362 -10.55715,0.53454 -10.42351,0.13363 -7.61718,-1.20271 -5.87993,-3.0736 -5.47903,-4.27631 -8.41899,-13.63075 -8.41899,-16.30344 -2.539056,-7.34991 -0.133636,-1.87089 0.53454,-3.4745 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path830"
+         d="m 169.04798,176.72872 -2.64396,0.54732 -1.03944,1.13393 v 1.88989 l 2.83482,12.85119 3.68527,17.29241 3.30729,12.94568 2.36235,8.69345 2.92932,6.70908 2.17336,4.25223 2.17337,2.07887 2.36235,1.88988 46.58556,1.22842 2.74033,-0.75595 3.30729,-1.6064 1.98437,-2.83482 0.28349,-5.10268 -0.94494,-6.61458 -1.6064,-7.84301 -2.74033,-13.70163 -0.94494,-4.44122 -1.79539,-2.26786 -20.31622,-13.04018 -7.843,-4.34672 -7.55953,-3.49629 -7.18154,-2.92931 -8.22099,-1.88988 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path832"
+         d="m 74.434561,193.9676 15.368,-6.81537 8.285353,-2.27179 2.138156,0.4009 1.20271,1.73725 -1.20271,3.0736 -5.612659,7.08264 -3.073598,3.60814 -2.80633,0.66818 -2.672696,-0.66818 -8.018087,-2.67269 -3.608139,-3.60814"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path834"
+         d="m 57.863853,211.47375 3.608139,-6.28083 1.650031,-2.68696 1.795386,-1.13393 h 1.228423 l 0.47247,1.79538 -0.566963,1.6064 -0.283482,0.85045 1.322916,1.41741 0.661459,1.41741 -1.511906,2.74033 -13.985118,27.68675 -1.322917,0.37798 -0.755952,0.18899 -0.94494,-1.7009 2.645833,-8.59895 3.401785,-10.86682 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path836"
+         d="m 79.847468,219.13691 -9.165921,17.29241 h 4.913691 l 8.126487,-0.47247 -0.09449,-7.46503 -2.456846,-6.89807 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path838"
+         d="m 20.977678,230.66518 0.755953,-1.6064 3.307291,1.22843 1.984376,1.22842 h 9.35491 l 0.472469,8.69345 -11.433778,0.28348 -4.535715,-0.28348 0.283482,-9.16592"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path840"
+         d="m 18.237351,243.79985 21.261159,-0.47247 0.661459,1.6064 -0.377976,0.47247 -20.127231,1.32292 -1.417411,1.03943 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path842"
+         d="m 51.593749,204.86831 -1.700892,1.22842 -1.13393,2.26786 0.944941,2.92931 0.944941,1.79539 0.283482,1.6064 -0.188989,4.53571 -0.188987,1.51191 1.039434,0.66146 1.6064,-2.92932 1.228423,-3.77976 2.078868,-6.04762 -1.039434,-3.02381 -2.267857,-0.75595 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path844"
+         d="m 28.159225,214.31771 4.15774,-1.6064 2.36235,-1.13393 3.685268,-1.32291 4.441219,-1.88988 0.661458,1.41741 -1.795386,0.47247 -1.511905,2.92931 -5.008184,1.51191 -5.858629,1.70089 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path846"
+         d="m 46.396576,227.1689 -0.09449,4.15774 -2.456844,5.19717 0.188986,3.2128 1.606399,0.28348 0.850448,-3.49628 2.267855,-5.57515 v -4.81919 l -0.28348,-3.02381 -1.795388,0.28348 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path848"
+         d="m 75.028273,207.04167 3.874257,-0.66146 2.267855,-1.70089 0.566965,1.88988 -0.188987,1.6064 0.661459,2.74033 h -1.700896 l -1.511903,-1.13393 -0.188989,1.6064 H 75.21726 Z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path850"
+         d="m 41.293899,242.00447 12.378719,-1.7009 8.88244,-0.66145 h 7.465031 l 8.031993,-0.28349 0.944941,1.41742 -1.889881,0.94493 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path852"
+         d="m 65.011905,244.08334 6.898063,-0.66146 1.700895,-0.75596 h 1.41741 l 0.283483,3.02381 -10.394347,0.37798 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path854"
+         d="m 95.911457,230.3817 2.740327,7.74851 3.401786,0.85045 0.28348,-2.07887 -1.6064,-3.59078 -3.212794,-2.83482 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path856"
+         d="m 120.00744,252.30432 6.3311,-1.32292 5.38616,1.32292 3.11831,-0.47247 -0.75596,8.50446 -3.30729,-0.0945 -4.44122,-2.36235 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path858"
+         d="m 141.74107,254.00521 v 4.8192 l -1.88988,1.5119 4.44122,0.75595 3.87425,-0.0945 100.16369,0.0945 -0.18898,-6.80357 -85.51712,0.28348 -15.02455,1.03944 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path860"
+         d="m 256.64583,219.79837 -1.13393,2.26785 0.94494,2.17337 -0.37797,3.96875 1.5119,1.22842 0.94494,-0.28348 1.32292,-2.17337 -1.22842,-2.92931 v -1.70089 l -0.66146,-2.55134 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path862"
+         d="m 247.95238,226.12947 -0.0945,4.53571 1.03943,1.13393 1.13393,-0.47247 0.47247,-3.2128 -0.75596,-2.45684 -0.94494,-0.85045 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path864"
+         d="m 246.15699,213.84524 2.26786,-0.37797 1.32291,-1.03944 1.79539,0.28348 1.32292,2.17337 v 3.30729 l -0.28348,1.22842 h -1.32292 l -3.96875,-0.0945 -1.51191,-1.22843 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path866"
+         d="m 164.98661,196.83631 0.37797,8.40997 3.11831,12.18974 4.91368,16.72544 1.7009,3.59077 1.03943,-0.85044 -0.94494,-4.53572 -3.49628,-10.58333 -3.49628,-13.51265 -0.56696,-4.7247 -1.51191,-8.12649 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <path
+         inkscape:connector-curvature="0"
+         id="path868"
+         d="m 161.01786,197.68676 2.26785,37.32515 0.0945,5.29166 0.18899,3.3073 -1.6064,-0.28349 -2.07887,-45.82961 z"
+         style="fill:#d3d3d3;fill-opacity:1;stroke:#666666;stroke-width:0.96499997;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    </g>
+    <ellipse
+       style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;display:none;"
+       id="path894"
+       cx="241.94247"
+       cy="226.36417"
+       rx="5.435884"
+       ry="4.8722768" >
+       <animate
+      attributeType="XML"
+      attributeName="stroke"
+      values="#fff;#0f0;#00ff00;#fff"
+      dur="0.8s"
+      repeatCount="indefinite"/></ellipse>
+      <ellipse
+         style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;"
+         id="dummy1"
+         cx="241.94247"
+         cy="226.36417"
+         rx="5.435884"
+         ry="4.8722768" >
+         </ellipse>
+    <ellipse
+       style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path894-3"
+       cx="246.47289"
+       cy="264.77936"
+       rx="5.4358845"
+       ry="4.8722768" >
+       <animate
+      attributeType="XML"
+      attributeName="stroke"
+      values="#fff;#0f0;#00ff00;#fff"
+      dur="0.8s"
+      repeatCount="indefinite"/></ellipse>
+      <ellipse
+         style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="dummy2"
+         cx="246.47289"
+         cy="264.77936"
+         rx="5.4358845"
+         ry="4.8722768" >
+      </ellipse>
+    <ellipse
+       style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path894-8"
+       cx="179.19315"
+       cy="265.7243"
+       rx="5.4358845"
+       ry="4.8722768" >
+       <animate
+      attributeType="XML"
+      attributeName="stroke"
+      values="#fff;#0f0;#00ff00;#fff"
+      dur="0.8s"
+      repeatCount="indefinite"/></ellipse>
+      <ellipse
+         style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="dummy3"
+         cx="179.19315"
+         cy="265.7243"
+         rx="5.4358845"
+         ry="4.8722768" >
+        </ellipse>
+    <ellipse
+       style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path894-9"
+       cx="155.38063"
+       cy="267.61417"
+       rx="5.4358845"
+       ry="4.8722768" >
+       <animate
+      attributeType="XML"
+      attributeName="stroke"
+      values="#fff;#0f0;#00ff00;#fff"
+      dur="0.8s"
+      repeatCount="indefinite"/></ellipse>
+      <ellipse
+         style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="dummy4"
+         cx="155.38063"
+         cy="267.61417"
+         rx="5.4358845"
+         ry="4.8722768" >
+      </ellipse>
+    <ellipse
+       style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path894-92"
+       cx="108.70058"
+       cy="257.03085"
+       rx="5.4358845"
+       ry="4.8722768" >
+       <animate
+      attributeType="XML"
+      attributeName="stroke"
+      values="#fff;#0f0;#00ff00;#fff"
+      dur="0.8s"
+      repeatCount="indefinite"/></ellipse>
+      <ellipse
+         style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="dummy5"
+         cx="108.70058"
+         cy="257.03085"
+         rx="5.4358845"
+         ry="4.8722768" >
+        </ellipse>
+    <ellipse
+       style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path894-1"
+       cx="66.556236"
+       cy="209.78383"
+       rx="5.4358845"
+       ry="4.8722768" >
+       <animate
+      attributeType="XML"
+      attributeName="stroke"
+      values="#fff;#0f0;#00ff00;#fff"
+      dur="0.8s"
+      repeatCount="indefinite"/></ellipse>
+      <ellipse
+         style="opacity:1;vector-effect:none;fill:#e5ff80;fill-opacity:1;stroke:#666666;stroke-width:1.06125462;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+         id="dummy6"
+         cx="66.556236"
+         cy="209.78383"
+         rx="5.4358845"
+         ry="4.8722768" >
+         </ellipse>
+
+
+         <path
+         style="fill:none;stroke:#ff0000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+         d="m 240.67621,227.64356 c 0,0 14.31181,17.0338 6.5481,36.34865 l -2.93997,3.87542"
+         id="line1error"
+         inkscape:connector-curvature="0"
+         sodipodi:nodetypes="ccc"
+         inkscape:label="#path969" >
+         <animate
+         attributeType="XML"
+         attributeName="stroke"
+         values="#fff;#f00;#ff0000;#fff"
+         dur="0.8s"
+         repeatCount="indefinite"/></path>
+    <path
+       style="fill:none;stroke:#00ff00;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+       d="m 240.67621,227.64356 c 0,0 14.31181,17.0338 6.5481,36.34865 l -2.93997,3.87542"
+       id="line11"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="ccc"
+       inkscape:label="#path969" >
+       <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#0f0;#00ff00;#fff"
+dur="0.8s"
+repeatCount="indefinite"/></path>
+<path
+   style="fill:none;stroke:#ff0000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+   d="m 244.28434,267.86763 c 0,0 -60.83898,1.4002 -64.05177,-1.24564 l -0.66146,-0.0472"
+   id="line2error"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="ccc"
+   inkscape:label="#path971" >
+   <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#f00;#ff0000;#fff"
+dur="0.8s"
+repeatCount="indefinite"/>
+  </path>
+
+    <path
+       style="fill:none;stroke:#00ff00;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+       d="m 244.28434,267.86763 c 0,0 -60.83898,1.4002 -64.05177,-1.24564 l -0.66146,-0.0472"
+       id="line2"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="ccc"
+       inkscape:label="#path971" >
+       <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#0f0;#00ff00;#fff"
+dur="0.8s"
+repeatCount="indefinite"/></path>
+<path
+   style="fill:none;stroke:#ff0000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+   d="m 180.23257,266.62199 -24.85193,1.03944"
+   id="line3error"
+   inkscape:connector-curvature="0"
+   inkscape:label="#path973"
+   sodipodi:nodetypes="cc" >
+   <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#f00;#ff0000;#fff"
+dur="0.8s"
+repeatCount="indefinite"/></path>
+
+    <path
+       style="fill:none;stroke:#00ff00;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+       d="m 180.23257,266.62199 -24.85193,1.03944"
+       id="line3"
+       inkscape:connector-curvature="0"
+       inkscape:label="#path973"
+       sodipodi:nodetypes="cc" >
+       <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#0f0;#00ff00;#fff"
+dur="0.8s"
+repeatCount="indefinite"/></path>
+
+<path
+   style="fill:none;stroke:#ff0000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+   d="m 155.38064,267.66143 c 0,0 -40.8783,1.5e-4 -48.56994,-10.63058 l -1.45285,-2.008"
+   id="line4error"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="csc"
+   inkscape:label="#path975" >
+   <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#f00;#ff0000;#fff"
+dur="0.8s"
+repeatCount="indefinite"/></path>
+
+    <path
+       style="fill:none;stroke:#00ff00;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+       d="m 155.38064,267.66143 c 0,0 -40.8783,1.5e-4 -48.56994,-10.63058 l -1.45285,-2.008"
+       id="line4"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="csc"
+       inkscape:label="#path975" >
+       <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#0f0;#00ff00;#fff"
+dur="0.8s"
+repeatCount="indefinite"/></path>
+
+<path
+   style="fill:none;stroke:#ff0000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+   d="m 105.81851,255.3772 c 0,0 -23.129807,-8.753 -28.206472,-21.21391 L 66.178257,206.09856"
+   id="line5error"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="csc"
+   inkscape:label="#path977" >
+   <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#f00;#ff0000;#fff"
+dur="0.8s"
+repeatCount="indefinite"/></path>
+
+    <path
+       style="fill:none;stroke:#00ff00;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+       d="m 105.81851,255.3772 c 0,0 -23.129807,-8.753 -28.206472,-21.21391 L 66.178257,206.09856"
+       id="line5"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="csc"
+       inkscape:label="#path977" >
+       <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#0f0;#00ff00;#fff"
+dur="0.8s"
+repeatCount="indefinite"/></path>
+<path
+   style="fill:none;stroke:#ff0000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;display:none;"
+   d="m 105.81851,255.3772 c 0,0 -23.129807,-8.753 -28.206472,-21.21391 L 66.178257,206.09856"
+   id="line5error"
+   inkscape:connector-curvature="0"
+   sodipodi:nodetypes="csc"
+   inkscape:label="#path977" >
+   <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#f00;#ff0000;#fff"
+dur="0.8s"
+repeatCount="indefinite"/></path>
+    <path
+       style="fill:none;stroke:#ff0000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-variant-east_asian:normal;opacity:1;vector-effect:none;fill-opacity:1;stroke-miterlimit:4;stroke-dashoffset:0;display:none;"
+       d="m 240.67621,227.64356 -61.1051,38.93123"
+       id="path981"
+       inkscape:connector-curvature="0" >
+       <animate
+attributeType="XML"
+attributeName="stroke"
+values="#fff;#f00;#ff0000;#fff"
+dur="0.8s"
+repeatCount="indefinite"/></path>
+  </g>
+</svg>
+
+
+
+
+</div>
+    </div>
+  </div>
+
+
+</div>
+
+
+
+  {% endblock %}
+  {% block script_block %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+      <script src="/static/oscda/assets/plugins/sweetalert/sweetalert.min.js"></script>
+  <script src="/static/oscda/assets/plugins/toast-master/js/jquery.toast.js"></script>
+
+    <script type="text/javascript">
+
+
+
+    $('#p1').click(function () {
+        console.log("clicked");
+                $("#line11").show();
+                $("#path894").show();
+                $("#dummy1").hide();
+                var postData =  [
+                          {"id": "TSS.TSS.Pozyx.M705", "v": true}
+                          ]
+                $.ajax({
+                    url: "https://192.160.1.245:39320/iotgateway/write",
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(postData),
+                    success: function (data) {
+                      console.log(data);
+                      setTimeout( function(){
+                        alert("hitted");
+                      }, 3000)
+                    }
+                    });
+
+
+
+    });
+    $('#p2').click(function () {
+        // if($("#line11").show()){
+        //   $("#line2error").show();
+        // }
+        // else{
+          $("#line2").show();
+        // }
+    });
+    $('#p3').click(function () {
+        $("#line3").show();
+        $("#path894-8").show();
+        $("#dummy3").hide();
+
+    });
+    $('#p4').click(function () {
+        console.log("clicked");
+        $("#line4").show();
+        $("#path894-9").show();
+        $("#dummy4").hide();
+    });
+    $('#p5').click(function () {
+        console.log("clicked");
+
+        $("#line5").show();
+        $("#path894-92").show();
+        $("#dummy5").hide();
+
+          });
+          $('#p6').click(function () {
+              console.log("clicked");
+              $("#line2").hide();
+              $("#line3").hide();
+              $("#line4").hide();
+              $("#line5").hide();
+              $("#line6").hide();
+              $("#line11").hide();
+              $("#path981").hide();
+              $("#path894").hide();
+              $("#dummy1").show();
+              $("#path894-3").hide();
+              $("#dummy2").show();
+              $("#path894-8").hide();
+              $("#dummy3").show();
+              $("#path894-92").hide();
+              $("#dummy4").show();
+              $("#path894-91").hide();
+              $("#dummy5").show();
+              $("#path894-9").hide();
+              $("#dummy6").show();
+
+
+          });
+
+          $('#Error').click(function () {
+            $("#path981").show();
+            $.toast({
+             heading: '<h3>Overload Alarm!</h3>',
+             text: 'Fan encountered Overload Abnormal.<div class ="row"><button class="btn btn-success" data-toggle="modal" data-target=".bs-example-modal-lg" style="padding:7px;">Troubleshoot</button> <a class="btn btn-warning" href="{%url "Dashboard:overflow" %}" style="padding:7px;border-bottom:none;margin:0 3px;">Click Here For Troubleshoot by Flow Chart</a></div>',
+             position: 'top-right',
+             loaderBg:'#00ff00',
+             icon: 'error',
+             hideAfter: 3000,
+             // stack: 6
+           });
+
+          });
+
+
+
+
+
+
+
+
+   </script>
+    <script type="text/javascript">
+    var check1 =  false;
+    var check2 =  false;
+    var check3 =  false;
+    var check4 =  false;
+    var check5 =  false;
+      function auto_load(){
+           $.ajax({
+               url: "/pozyx_dat/",
+               // passive: true,
+               success: function(data){
+                x_cord = data.data.coordinates.x
+                y_cord = data.data.coordinates.y
+
+                document.getElementById("xcord").value = x_cord;
+                document.getElementById("ycord").value = y_cord;
+                if ((x_cord >= 24000) &&  (x_cord <= 24100 ) && (y_cord >= 51600 ) && (y_cord <= 51850)){
+                    check1 =  true;
+                    var postData =  [
+                              {"id": "TSS.TSS.Pozyx.M700", "v": true}
+                              ]
+                    $.ajax({
+                        url: "https://192.160.1.245:39320/iotgateway/write",
+                        type: 'POST',
+                        contentType: 'application/json',
+                        data: JSON.stringify(postData),
+                        success: function (data) {
+                          console.log(data);
+
+                        }
+                      });
+                    document.getElementById('p1').style.background = "#fff000!important";
+                    $("#line1error").hide();
+                    $("#line11").show();
+                    $("#path894").show();
+                    $("#dummy1").hide();
+                    $.toast({
+                     heading: '<h3 class="text-white">Point 1 hitted!</h3>',
+                     text: 'Signal sent to Graco System.',
+                     position: 'mid-center',
+                    loaderBg:'#1e88e5',
+                     cssClass: "text-white",
+                     icon: 'success',
+                     hideAfter: 3000,
+                     stack: 1
+                   });
+
+
+                    }
+                    else {
+                      $("#path894").hide();
+                      $("#dummy1").show();
+                    }
+                    if ((x_cord >= 23000) &&  (x_cord <= 23200 ) && (y_cord >= 52000 ) && (y_cord <= 52200)){
+                          if(check1 == true){
+                            check2 = true;
+                            var postData =  [
+                                      {"id": "TSS.TSS.Pozyx.M701", "v": true}
+                                      ]
+                            $.ajax({
+                                url: "https://192.160.1.245:39320/iotgateway/write",
+                                type: 'POST',
+                                contentType: 'application/json',
+                                data: JSON.stringify(postData),
+                                success: function (data) {
+                                  console.log(data);
+
+                                }
+                              });
+                            $("#line2error").hide();
+                            $("#line2").show();
+                            $("#path894-3").show();
+                            $("#dummy2").hide();
+                            $.toast({
+                              heading: '<h3 class="text-white">Point 2 hitted!</h3>',
+                              text: 'Signal sent to Graco System.',
+                              position: 'mid-center',
+                              loaderBg:'#1e88e5',
+                              cssClass: "text-white",
+                              icon: 'success',
+                              hideAfter: 3000,
+                              stack: 1
+                            });
+
+                          }else{
+
+                            $("#line1error").show();
+                          !function($) {
+                              "use strict";
+                              var SweetAlert = function() {};
+                              SweetAlert.prototype.init = function() {
+                                swal({
+                                      title: "Missed Step 1",
+                                      text: "I will close in 2 seconds.",
+                                      type: "error",
+                                      timer: 2000,
+                                      showConfirmButton: false,
+                                  });
+
+                              },
+                              //init
+                              $.SweetAlert = new SweetAlert, $.SweetAlert.Constructor = SweetAlert
+                          }(window.jQuery),
+                          //initializing
+                          function($) {
+                              "use strict";
+                              $.SweetAlert.init()
+                          }(window.jQuery);
+                          }
+
+                    }
+                    else{
+                      $("#path894-3").hide();
+                      $("#dummy2").show();
+                    }
+
+                  if ((x_cord >= 23400) &&  (x_cord < 24100) && (y_cord >= 52940 ) && (y_cord <= 53650 )  ){
+                    if(check2 == true && check1 == true){
+                      check3 = true;
+                      var postData =  [
+                                {"id": "TSS.TSS.Pozyx.M702", "v": true}
+                                ]
+                      $.ajax({
+                          url: "https://192.160.1.245:39320/iotgateway/write",
+                          type: 'POST',
+                          contentType: 'application/json',
+                          data: JSON.stringify(postData),
+                          success: function (data) {
+                            console.log(data);
+
+                          }
+                          });
+                      $("#line3error").hide();
+                        $("#line3").show();
+                        $("#path894-8").show();
+                        $("#dummy3").hide();
+                        $.toast({
+                         heading: '<h3 class="text-white">Point 3 hitted!</h3>',
+                         text: 'Signal sent to Graco System.',
+                         position: 'mid-center',
+                        loaderBg:'#1e88e5',
+                         cssClass: "text-white",
+                         icon: 'success',
+                         hideAfter: 3000,
+                         stack: 1
+                       });
+
+                     }else{
+                       // $("#line2").style("stroke", "#ff00000");
+                         // $("#line3").show();
+                         // document.getElementById('line2').style.fill='#ff0000';
+                         $("#line2error").show();
+                         $("#line1error").show();
+                       !function($) {
+                           "use strict";
+                           var SweetAlert = function() {};
+                           SweetAlert.prototype.init = function() {
+                             swal({
+                                   title: "Missed Step 2",
+                                   text: "I will close in 2 seconds.",
+                                   type: "error",
+                                   timer: 2000,
+                                   showConfirmButton: false,
+                               });
+
+                           },
+                           //init
+                           $.SweetAlert = new SweetAlert, $.SweetAlert.Constructor = SweetAlert
+                       }(window.jQuery),
+                       //initializing
+                       function($) {
+                           "use strict";
+                           $.SweetAlert.init()
+                       }(window.jQuery);
+                     }
+
+                        }
+                        else{
+                          $("#path894-8").hide();
+                          $("#dummy3").show();
+                        }
+                        // else{
+                        //     $("#line3").hide();
+                        // }
+                        if ((x_cord >= 22000) &&  (x_cord <= 22290 ) && (y_cord >= 52700 ) && (y_cord <= 53180 )  ){
+                          if(check2 == true && check1 == true && check3 == true){
+                              check4 = true;
+                              var postData =  [
+                                        {"id": "TSS.TSS.Pozyx.M703", "v": true}
+                                        ]
+                              $.ajax({
+                                  url: "https://192.160.1.245:39320/iotgateway/write",
+                                  type: 'POST',
+                                  contentType: 'application/json',
+                                  data: JSON.stringify(postData),
+                                  success: function (data) {
+                                    console.log(data);
+
+                                  }
+                                  });
+                              $("#line4error").hide();
+                              $("#line4").show();
+                              $("#path894-9").show();
+                              $("#dummy4").hide();
+                              $.toast({
+                               heading: '<h3 class="text-white">Point 4 hitted!</h3>',
+                               text: 'Signal sent to Graco System.',
+                               position: 'mid-center',
+                              loaderBg:'#1e88e5',
+                               cssClass: "text-white",
+                               icon: 'success',
+                               hideAfter: 3000,
+                               stack: 1
+                             });
+
+                           }
+                             else{
+                               $("#line4error").show();
+                               $("#line3error").show();
+                               $("#line2error").show();
+                               $("#line1error").show();
+
+
+
+                               !function($) {
+                                   "use strict";
+                                   var SweetAlert = function() {};
+                                   SweetAlert.prototype.init = function() {
+                                     swal({
+                                           title: "Missed Step 3",
+                                           text: "I will close in 2 seconds.",
+                                           type: "error",
+                                           timer: 2000,
+                                           showConfirmButton: false,
+                                       });
+
+                                   },
+                                   //init
+                                   $.SweetAlert = new SweetAlert, $.SweetAlert.Constructor = SweetAlert
+                               }(window.jQuery),
+                               //initializing
+                               function($) {
+                                   "use strict";
+                                   $.SweetAlert.init()
+                               }(window.jQuery);
+                             }
+                              }
+                              else{
+                                $("#path894-9").hide();
+                                $("#dummy4").show();
+                              }
+                              if ((x_cord >= 22390) &&  (x_cord <= 23080) && (y_cord >= 53360 ) && (y_cord <= 53850 )  ){
+                                if(check2 == true && check1 == true && check3 == true && check4 == true){
+                                    check5 = true;
+                                    var postData =  [
+                                    {"id": "TSS.TSS.Pozyx.M704", "v": true}
+                                    ]
+                                    $.ajax({
+                                      url: "https://192.160.1.245:39320/iotgateway/write",
+                                      type: 'POST',
+                                      contentType: 'application/json',
+                                      data: JSON.stringify(postData),
+                                      success: function (data) {
+                                        console.log(data);
+
+                                      }
+                                      });
+                                    $("#line5error").hide();
+                                    $("#line5").show();
+                                    $("#path894-92").show();
+                                    $("#dummy5").hide();
+                                    $.toast({
+                                     heading: '<h3 class="text-white">Point 5 hitted!</h3>',
+                                     text: 'Signal sent to Graco System.',
+                                     position: 'mid-center',
+                                    loaderBg:'#1e88e5',
+                                     cssClass: "text-white",
+                                     icon: 'success',
+                                     hideAfter: 3000,
+                                     stack: 1
+                                   });
+                                 }
+                                   else{
+                                     $("#line5error").show();
+
+                                     $("#line4error").show();
+                                     $("#line3error").show();
+                                     $("#line2error").show();
+                                     $("#line1error").show();
+                                     !function($) {
+                                         "use strict";
+                                         var SweetAlert = function() {};
+                                         SweetAlert.prototype.init = function() {
+                                           swal({
+                                                 title: "Missed Step 4",
+                                                 text: "I will close in 2 seconds.",
+                                                 type: "error",
+                                                 timer: 2000,
+                                                 showConfirmButton: false,
+                                             });
+
+                                         },
+                                         //init
+                                         $.SweetAlert = new SweetAlert, $.SweetAlert.Constructor = SweetAlert
+                                     }(window.jQuery),
+                                     //initializing
+                                     function($) {
+                                         "use strict";
+                                         $.SweetAlert.init()
+                                     }(window.jQuery);
+                                   }
+
+                                    }
+                                    else{
+                                      $("#path894-92").hide();
+                                      $("#dummy5").show();
+                                    }
+                                    if ((x_cord >= 22000) &&  (x_cord <= 22500 ) && (y_cord >=  54100 ) && (y_cord <=  54870 )  )
+                                      {
+                                        if(check2 == true && check1 == true && check3 == true && check4 == true && check5 == true)
+                                          {
+                                            var postData =  [
+                                                      {"id": "TSS.TSS.Pozyx.M705", "v": true}
+                                                      ]
+                                            $.ajax({
+                                                url: "https://192.160.1.245:39320/iotgateway/write",
+                                                type: 'POST',
+                                                contentType: 'application/json',
+                                                data: JSON.stringify(postData),
+                                                success: function (data) {
+                                                  console.log(data);
+                                                  setTimeout( function(){
+                                                    alert("hitted");
+                                                  }, 3000)
+                                                }
+                                                });
+                                            $("#path894-1").show();
+                                            $("#dummy6").hide();
+                                            $.toast({
+                                                heading: '<h3 class="text-white">Success</h3>',
+                                                text: 'Signal sent to Graco System.',
+                                                position: 'mid-center',
+                                                loaderBg:'#1e88e5',
+                                                cssClass: "info text-white",
+                                                icon: 'success',
+                                                hideAfter: 3000,
+                                                stack: 1
+                                              });
+                                              $("#line5").hide();
+                                              $("#line4").hide();
+                                              $("#line3").hide();
+                                              $("#line2").hide();
+                                              $("#line11").hide();
+
+                                              setTimeout(function () {
+                                                var postData =  [
+                                                          {"id": "TSS.TSS.Pozyx.M706", "v": true}
+                                                          ]
+                                                $.ajax({
+                                                    url: "https://192.160.1.245:39320/iotgateway/write",
+                                                    type: 'POST',
+                                                    contentType: 'application/json',
+                                                    data: JSON.stringify(postData),
+                                                    success: function (data) {
+
+                                                      location.reload()
+                                                    }
+                                                    });
+
+                                              }, 60000);
+                                            }
+                                        else{
+                                          $("#line5error").show();
+
+                                          $("#line4error").show();
+                                          $("#line3error").show();
+                                          $("#line2error").show();
+                                          $("#line1error").show();
+                                          !function($) {
+                                              "use strict";
+                                              var SweetAlert = function() {};
+                                              SweetAlert.prototype.init = function() {
+                                                swal({
+                                                      title: "Missed Step 5",
+                                                      text: "I will close in 2 seconds.",
+                                                      type: "error",
+                                                      timer: 2000,
+                                                      showConfirmButton: false,
+                                                  });
+
+                                              },
+                                              //init
+                                              $.SweetAlert = new SweetAlert, $.SweetAlert.Constructor = SweetAlert
+                                          }(window.jQuery),
+                                          //initializing
+                                          function($) {
+                                              "use strict";
+                                              $.SweetAlert.init()
+                                          }(window.jQuery);
+                                            }
+                                      }
+                                    else
+                                     {
+                                        $("#path894-1").hide();
+                                        $("#dummy6").show();
+                                      }
+
+
+
+
+               }
+           });
+      }
+
+      $(document).ready(function(){
+         auto_load();
+      });
+
+      setInterval(auto_load,100);
+
+
+
+
+
+    </script>
+
+
+
+  {% endblock %}

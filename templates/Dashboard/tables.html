@@ -1,0 +1,122 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block style_block%}
+<!-- <link href="/static/oscda/assets/plugins/footable/css/footable.core.css" rel="stylesheet"> -->
+{% compress css %}
+<link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+{% endcompress %}
+{% compress css %}
+<!-- <link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css"%}"> -->
+{% endcompress %}
+<link rel="stylesheet" href="https://cdn.datatables.net/scroller/1.5.1/css/scroller.dataTables.min.css">
+{% endblock %}
+{% block body_block %}
+<style media="screen">
+  .dataTables_sizing{
+    height: auto!important;
+  }
+  /* .dataTables_scrollBody table thead{
+    display: none!important;
+  } */
+</style>
+<div class="row p-t-20">
+  <div class="col-xl-6 col-lg-6 c0l-md-6">
+        <div class="card">
+            <div class="card-body">
+                <!-- <h4 class="card-title">Relational Graph</h4> -->
+                <div id="main2" style="width:100%; height:400px;"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-6 col-lg-6 c0l-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Average graph</h4>
+                <div id="myChart2" style="width:100%; height:400px;"></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Histocial Data</h4>
+                <!-- <h6 class="card-subtitle">Export data to Copy, CSV, Excel, PDF & Print</h6> -->
+                <div class="table-responsive">
+                    <table id="example23" class="display nowrap " cellspacing="0" width="100%">
+                        <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                            <tr>
+                              <th class="text-center" scope="col">EQUIPMENT ID</th>
+                              <th class="text-center" scope="col">TEMPERATURE</th>
+                              <th class="text-center" scope="col">VIBRATION</th>
+                              <th class="text-center" scope="col">FREQUENCY</th>
+                              <th class="text-center" scope="col">CURRENT</th>
+                              <th class="text-center" scope="col">DATE</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block script_block %}
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/echarts/echarts-all.js"></script>
+{% endcompress %}
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/JSZip-2.5.0/jszip.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/pdfmake.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/vfs_fonts.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.print.min.js"%}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.html5.min.js"%}"></script>
+{% endcompress %}
+
+
+{% compress js %}
+    <script src="{%static "js/echarts.min.js"%}"></script>
+{% endcompress %}
+<script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/95368/infographic.js"></script>
+
+
+
+<script type="text/javascript">
+  var slug = "{{slug}}";
+</script>
+<script src="{% static "js/tables.js"%}"></script>
+{% endblock %}

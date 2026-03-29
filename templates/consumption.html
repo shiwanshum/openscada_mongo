@@ -1,0 +1,973 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+
+{% block body_block %}
+<style>
+    .consum .nav-pills li {
+        margin-right: 10px;
+        width: 15%;
+    }
+
+    .consum .active>.card {
+        background-color: #26c6da;
+    }
+
+    .consum .active .font-lgiht {
+        color: #fff
+    }
+
+    .consum .active .round-lg {
+        background-color: transparent;
+    }
+
+    .consum .active>.card:after {
+        content: "";
+        position: absolute;
+        width: 50px;
+        height: 50px;
+        bottom: -50px;
+        border-left: 20px solid #26c6da;
+        border-right: 20px solid #26c6da00;
+        border-top: 20px solid #26c6da;
+        border-bottom: 20px solid #26c6da00;
+    }
+
+    .consum .card-title {
+        text-align: center;
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .st-report b {
+        width: 50%;
+        display: inline-grid;
+    }
+
+    .st-report {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    }
+
+    .st-report span {
+        background: #eee;
+        color: #000;
+        font-weight: 600;
+        padding: 3px 7px 3px 7px;
+        border-radius: 5px;
+    }
+
+    .col-lg-6.col-md-6 {
+        border-right: 1px solid #eee;
+    }
+
+    .col-lg-6.col-md-6:nth-child(2) {
+        border-right: none;
+    }
+</style>
+
+<div class="page-titles" style="text-align:center; font-size:20px; margin-bottom: 20px;">
+
+    <!-- <div class="col-md-6 col-6 align-self-center" style="margin-bottom:2%; margin-left:36%; ">TAIKISHA PUNE WET-PAINT BOTH SHOP</div> -->
+
+</div>
+<div class="col-md-12 consum">
+    <ul class="nav nav-pills m-t-30 m-b-30">
+        <li class=" nav-item"> <a href="#navpills-1" class="nav-link p-0 active" data-toggle="tab"
+                aria-expanded="false">
+                <div class="card ">
+                    <div class="card-body">
+                        <div class="d-flex flex-row">
+                            <div class="round round-lg align-self-center round-info"><i class="ti-wallet"></i></div>
+                            <div class="m-l-10 align-self-center">
+                                <h3 class="m-b-0 font-lgiht">PLA</h3>
+                                <!-- <h5 class="text-muted m-b-0">Total Revenue</h5> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a> </li>
+        <li class="nav-item"> <a href="#navpills-2" class="nav-link p-0" data-toggle="tab" aria-expanded="false">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex flex-row">
+                            <div class="round round-lg align-self-center round-warning"><i
+                                    class="mdi mdi-cellphone-link"></i></div>
+                            <div class="m-l-10 align-self-center">
+                                <h3 class="m-b-0 font-lgiht">PLB</h3>
+                                <!-- <h5 class="text-muted m-b-0">Online Revenue</h5> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a> </li>
+
+        <li class="nav-item"> <a href="#navpills-3" class="nav-link p-0" data-toggle="tab" aria-expanded="true">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex flex-row">
+                            <div class="round round-lg align-self-center round-danger"><i class="mdi mdi-bullseye"></i>
+                            </div>
+                            <div class="m-l-10 align-self-center">
+                                <h3 class="m-b-0 font-lgiht">PLC</h3>
+                                <!-- <h5 class="text-muted m-b-0">Ad. Expense</h5> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a> </li>
+    </ul>
+    <div class="tab-content br-n pn">
+        <div id="navpills-1" class="tab-pane active">
+            <div class="row">
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">Top Coat Oven</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="st-report"><b>Daily: </b> <span  id ="OTC_BFP_101_D8144_DAILY">00</span></div>
+                                            <div class="st-report"><b>Weekly: </b> <span  id="OTC_BFP_101_D8146_WEEKLY">00</span></div>
+                                            <div  class="st-report"><b>Monthly: </b> <span id="OTC_BFP_101_D8142_MONTHLY">00</span></div>
+                                            <div class="st-report"><b>Yearly: </b> <span  id="OTC_BFP_101_D8140_YEARLY">00</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div  class="st-report"><b>Daily: </b> <span id ="OTC_UTI_111_D8126_KWH">00</span></div>
+                                            <div  class="st-report"><b>Weekly: </b> <span id ="OTC_UTI_111_D8128_KWH">00</span></div>
+                                            <div  class="st-report"><b>Monthly: </b> <span id ="OTC_UTI_111_D8124_KWH">00</span></div>
+                                            <div  class="st-report"><b>Yearly: </b> <span id ="OTC_UTI_111_D8122_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">Dry Oven</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="st-report"><b>Daily: </b> <span id="OPC_BFP_101_D8144_DAILY" >00</span></div>
+                                            <div class="st-report"><b>Weekly: </b> <span id="OPC_BFP_101_D8146_WEEKLY">00</span></div>
+                                            <div class="st-report"><b>Monthly: </b> <span id="OPC_BFP_101_D8142_MONTHLY">00</span></div>
+                                            <div class="st-report"><b>Yearly: </b> <span id="OPC_BFP_101_D8140_YEARLY">00</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"> <i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div  class="st-report"><b>Daily: </b> <span id="OPC_UTI_111_D8126_KWH"></span></div>
+                                            <div  class="st-report"><b>Weekly: </b> <span id="OPC_UTI_111_D8128_KWH"></span></div>
+                                            <div  class="st-report"><b>Monthly: </b> <span id="OPC_UTI_111_D8124_KWH"></span></div>
+                                            <div  class="st-report"><b>Yearly: </b> <span id="OPC_UTI_111_D8122_KWH"></span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">PT</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b> <span>NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div  class="st-report"><b>Daily: </b> <span id="PXC_UTI_111_D8116_KWH">00</span></div>
+                                            <div  class="st-report"><b>Weekly: </b> <span id="PXC_UTI_111_D8118_KWH">00</span></div>
+                                            <div  class="st-report"><b>Monthly: </b> <span id="PXC_UTI_111_D8114_KWH">00</span></div>
+                                            <div  class="st-report"><b>Yearly: </b> <span id="PXC_UTI_111_D8112_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">WRS</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id="" class="st-report"><b>Daily: </b> <span>NA</span></div>
+                                            <div id="" class="st-report"><b>Weekly: </b> <span>NA</span></div>
+                                            <div id="" class="st-report"><b>Monthly: </b> <span>NA</span></div>
+                                            <div id="" class="st-report"><b>Yearly: </b> <span >NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b> <span id ="SSC_UTI_111_D8618_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b> <span id ="SSC_UTI_111_D8620_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span id ="SSC_UTI_111_D8616_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b> <span id ="SSC_UTI_111_D8614_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">ASU</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b> <span>NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div  class="st-report"><b>Daily: </b> <span id="AXC_UTI_111_D8418_KWH">00</span></div>
+                                            <div  class="st-report"><b>Weekly: </b> <span id="AXC_UTI_111_D8420_KWH">00</span></div>
+                                            <div  class="st-report"><b>Monthly: </b> <span id="AXC_UTI_111_D8416_KWH">00</span></div>
+                                            <div  class="st-report"><b>Yearly: </b> <span id="AXC_UTI_111_D8414_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">Booth</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b> <span>NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div  class="st-report"><b>Daily: </b> <span id="BTC_UTI_111_D8018_KWH">00</span></div>
+                                            <div  class="st-report"><b>Weekly: </b> <span id="BTC_UTI_111_D8020_KWH">00</span></div>
+                                            <div  class="st-report"><b>Monthly: </b> <span id="BTC_UTI_111_D8016_KWH">00</span></div>
+                                            <div  class="st-report"><b>Yearly: </b> <span id="BTC_UTI_111_D8014_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">Conveyor Main</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id="" class="st-report"><b>Daily: </b> <span>NA</span></div>
+                                            <div id="" class="st-report"><b>Weekly: </b> <span>NA</span></div>
+                                            <div id="" class="st-report"><b>Monthly: </b> <span>NA</span></div>
+                                            <div id="" class="st-report"><b>Yearly: </b> <span >NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b> <span id ="CNV_SYS_111_D8514_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b> <span id ="CNV_SYS_111_D8518_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span id ="CNV_SYS_111_D8522_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b> <span id ="CNV_SYS_111_D8526_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">Lifter-1</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b> <span>NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div  class="st-report"><b>Daily: </b> <span id="CNV_LFT_111_D8544_KWH">00</span></div>
+                                            <div  class="st-report"><b>Weekly: </b> <span id="CNV_LFT_111_D8548_KWH">00</span></div>
+                                            <div  class="st-report"><b>Monthly: </b> <span id="CNV_LFT_111_D8552_KWH">00</span></div>
+                                            <div  class="st-report"><b>Yearly: </b> <span id="CNV_LFT_111_D8556_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">Lifter-2</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span>NA</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b> <span>NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div  class="st-report"><b>Daily: </b> <span id="CNV_LFT_211_D8574_KWH">00</span></div>
+                                            <div  class="st-report"><b>Weekly: </b> <span id="CNV_LFT_211_D8578_KWH">00</span></div>
+                                            <div  class="st-report"><b>Monthly: </b> <span id="CNV_LFT_211_D8582_KWH">00</span></div>
+                                            <div  class="st-report"><b>Yearly: </b> <span id="CNV_LFT_211_D8586_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div id="navpills-2" class="tab-pane">
+            <div class="row">
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">Booth</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b>   <span >NA</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b>  <span >NA</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span >NA</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b>  <span >NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b>   <span id ="BTT_UTI_111_D8018_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b>  <span id ="BTT_UTI_111_D8020_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span id ="BTT_UTI_111_D8014_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b>  <span id ="BTT_UTI_111_D8016_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">ASU</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div  class="st-report"><b>Daily: </b> <span>NA</span></div>
+                                            <div  class="st-report"><b>Weekly: </b> <span>NA</span></div>
+                                            <div  class="st-report"><b>Monthly: </b> <span>NA</span></div>
+                                            <div  class="st-report"><b>Yearly: </b> <span>NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"> <i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="st-report"><b>Daily: </b> <span id="ATT_UTI_111_D8418_KWH">00</span></div>
+                                            <div class="st-report"><b>Weekly: </b> <span id="ATT_UTI_111_D8420_KWH">00</span></div>
+                                            <div class="st-report"><b>Monthly: </b> <span id="ATT_UTI_111_D8416_KWH">00</span></div>
+                                            <div class="st-report"><b>Yearly: </b> <span id="ATT_UTI_111_D8414_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">WRS</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div  class="st-report"><b>Daily: </b> <span id="">NA</span></div>
+                                            <div  class="st-report"><b>Weekly: </b> <span id="">NA</span></div>
+                                            <div  class="st-report"><b>Monthly: </b> <span id="">NA</span></div>
+                                            <div  class="st-report"><b>Yearly: </b> <span id="">NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b> <span id="STT_UTI_111_D8618_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b> <span id="STT_UTI_111_D8620_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span id="STT_UTI_111_D8616_KWH">00</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b> <span id="STT_UTI_111_D8614_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">Oven</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div id=" " class="st-report"><b>Daily: </b> <span id="OTT_BFP_101_D8144_DAILY">00</span></div>
+                                            <div id=" " class="st-report"><b>Weekly: </b> <span id="OTT_BFP_101_D8146_WEEKLY">00</span></div>
+                                            <div id=" " class="st-report"><b>Monthly: </b> <span id="OTT_BFP_101_D8142_MONTHLY">00</span></div>
+                                            <div id=" " class="st-report"><b>Yearly: </b> <span id="OTT_BFP_101_D8140_YEARLY">00</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="st-report"><b>Daily: </b> <span id="OTT_UTI_111_D8126_KWH">00</span></div>
+                                            <div class="st-report"><b>Weekly: </b> <span id="OTT_UTI_111_D8128_KWH">00</span></div>
+                                            <div class="st-report"><b>Monthly: </b> <span id="OTT_UTI_111_D8124_KWH">00</span></div>
+                                            <div class="st-report"><b>Yearly: </b> <span id="OTT_UTI_111_D8122_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+               
+              
+            </div>
+        </div>
+        <div id="navpills-3" class="tab-pane">
+            <div class="row">
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">Oven</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="st-report"><b>Daily: </b> <span id="OEE_BFL_111_D8144_DAILY">00</span></div>
+                                            <div class="st-report"><b>Weekly: </b> <span id="OEE_BFL_111_D8146_WEEKLY">00</span></div>
+                                            <div class="st-report"><b>Monthly: </b> <span id="OEE_BFL_111_D8142_MONTHLY">00</span></div>
+                                            <div class="st-report"><b>Yearly: </b> <span id="OEE_BFL_111_D8140_YEARLY">00</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="st-report"><b>Daily: </b> <span id="OEE_UTI_111_D8126_KWH">00</span></div>
+                                            <div class="st-report"><b>Weekly: </b> <span id="OEE_UTI_111_D8128_KWH">00</span></div>
+                                            <div class="st-report"><b>Monthly: </b> <span id="OEE_UTI_111_D8124_KWH">00</span></div>
+                                            <div class="st-report"><b>Yearly: </b> <span id="OEE_UTI_111_D8122_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">ED</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="st-report"><b>Daily: </b> <span>NA</span></div>
+                                            <div class="st-report"><b>Weekly: </b> <span>NA</span></div>
+                                            <div class="st-report"><b>Monthly: </b> <span>NA</span></div>
+                                            <div class="st-report"><b>Yearly: </b> <span>NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"> <i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="st-report"><b>Daily: </b> <span id="EEE_UTI_111_D8136_KWH">00</span></div>
+                                            <div class="st-report"><b>Weekly: </b> <span id="EEE_UTI_111_D8138_KWH">00</span></div>
+                                            <div class="st-report"><b>Monthly: </b> <span id="EEE_UTI_111_D8134_KWH">00</span></div>
+                                            <div class="st-report"><b>Yearly: </b> <span id="EEE_UTI_111_D8132_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">PT</h3>
+                            <div id="visitor" style="height:260px; width:100%;">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-danger">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-fire"></i> Gas (m<sup>3</sup>)</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="st-report"><b>Daily: </b> <span>NA</span></div>
+                                            <div class="st-report"><b>Weekly: </b> <span>NA</span></div>
+                                            <div class="st-report"><b>Monthly: </b> <span>NA</span></div>
+                                            <div class="st-report"><b>Yearly: </b> <span>NA</span></div>
+                                        </div>
+                                    </div>
+                                    <!-- Column -->
+                                    <!-- Column -->
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="card label-warning">
+                                            <div class="card-body">
+                                                <div class="d-flex flex-row">
+                                                    <div class="m-l-10 align-self-center">
+                                                        <h5 class="m-b-0 font-lgiht text-white"><i
+                                                                class="fa fa-plug"></i> Electricity (kWh)</h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="st-report"><b>Daily: </b> <span id ="PXE_UTI_111_D8116_KWH">00</span></div>
+                                            <div class="st-report"><b>Weekly: </b> <span id ="PXE_UTI_111_D8118_KWH">00</span></div>
+                                            <div class="st-report"><b>Monthly: </b> <span id ="PXE_UTI_111_D8114_KWH">00</span></div>
+                                            <div class="st-report"><b>Yearly: </b> <span id ="PXE_UTI_111_D8112_KWH">00</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+<script src="/static/oscda/assets/plugins/jquery/jquery.min.js"></script>
+<script>
+  
+const data_lists = 'ids=TIPS.SML_OVEN.TAG_DATA.OEE_UTI_111_D8122_KWH&ids=TIPS.SML_OVEN.TAG_DATA.OEE_UTI_111_D8124_KWH&ids=TIPS.SML_OVEN.TAG_DATA.OEE_UTI_111_D8126_KWH&ids=TIPS.SML_OVEN.TAG_DATA.OEE_UTI_111_D8128_KWH&ids=TIPS.SML_OVEN.TAG_DATA.OEE_BFL_111_D8140_YEARLY&ids=TIPS.SML_OVEN.TAG_DATA.OEE_BFL_111_D8142_MONTHLY&ids=TIPS.SML_OVEN.TAG_DATA.OEE_BFL_111_D8144_DAILY&ids=TIPS.SML_OVEN.TAG_DATA.OEE_BFL_111_D8146_WEEKLY&ids=TIPS.SML_ED.TAG_DATA.EEE_UTI_111_D8132_KWH&ids=TIPS.SML_ED.TAG_DATA.EEE_UTI_111_D8134_KWH&ids=TIPS.SML_ED.TAG_DATA.EEE_UTI_111_D8136_KWH&ids=TIPS.SML_ED.TAG_DATA.EEE_UTI_111_D8138_KWH&ids=TIPS.SML_PRETREATMENT.TAG_DATA.PXE_UTI_111_D8112_KWH&ids=TIPS.SML_PRETREATMENT.TAG_DATA.PXE_UTI_111_D8114_KWH&ids=TIPS.SML_PRETREATMENT.TAG_DATA.PXE_UTI_111_D8116_KWH&ids=TIPS.SML_PRETREATMENT.TAG_DATA.PXE_UTI_111_D8118_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.BTT_UTI_111_D8014_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.BTT_UTI_111_D8016_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.BTT_UTI_111_D8018_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.BTT_UTI_111_D8020_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.ATT_UTI_111_D8414_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.ATT_UTI_111_D8416_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.ATT_UTI_111_D8418_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.ATT_UTI_111_D8420_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.STT_UTI_111_D8614_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.STT_UTI_111_D8616_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.STT_UTI_111_D8618_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.STT_UTI_111_D8620_KWH&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_UTI_111_D8122_KWH&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_UTI_111_D8124_KWH&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_UTI_111_D8126_KWH&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_UTI_111_D8128_KWH&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_BFP_101_D8140_YEARLY&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_BFP_101_D8142_MONTHLY&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_BFP_101_D8144_DAILY&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_BFP_101_D8146_WEEKLY&ids=TIPS.CL_BOOTH.TAG_DATA.BTC_UTI_111_D8014_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.BTC_UTI_111_D8016_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.BTC_UTI_111_D8018_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.BTC_UTI_111_D8020_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.AXC_UTI_111_D8414_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.AXC_UTI_111_D8416_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.AXC_UTI_111_D8418_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.AXC_UTI_111_D8420_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.SSC_UTI_111_D8614_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.SSC_UTI_111_D8616_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.SSC_UTI_111_D8618_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.SSC_UTI_111_D8620_KWH&ids=TIPS.CL_PRETREATMENT.TAG_DATA.PXC_UTI_111_D8112_KWH&ids=TIPS.CL_PRETREATMENT.TAG_DATA.PXC_UTI_111_D8114_KWH&ids=TIPS.CL_PRETREATMENT.TAG_DATA.PXC_UTI_111_D8116_KWH&ids=TIPS.CL_PRETREATMENT.TAG_DATA.PXC_UTI_111_D8118_KWH&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_UTI_111_D8122_KWH&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_UTI_111_D8124_KWH&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_UTI_111_D8126_KWH&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_UTI_111_D8128_KWH&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_BFP_101_D8140_YEARLY&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_BFP_101_D8142_MONTHLY&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_BFP_101_D8144_DAILY&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_BFP_101_D8146_WEEKLY&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_UTI_111_D8122_KWH&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_UTI_111_D8124_KWH&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_UTI_111_D8126_KWH&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_UTI_111_D8128_KWH&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_BFP_101_D8140_YEARLY&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_BFP_101_D8142_MONTHLY&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_BFP_101_D8146_WEEKLY&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_BFP_101_D8144_DAILY&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_SYS_111_D8514_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_SYS_111_D8518_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_SYS_111_D8522_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_SYS_111_D8526_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_LFT_111_D8544_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_LFT_111_D8548_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_LFT_111_D8552_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_LFT_111_D8556_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_LFT_211_D8574_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_LFT_211_D8578_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_LFT_211_D8582_KWH&ids=TIPS.CL_CONVEYOR.TAG_DATA.CNV_LFT_211_D8586_KWH' 
+function auto_load(){
+    $.ajax({
+            url:"https://192.168.1.253:39320/iotgateway/read/?"+data_lists+"",
+            method: 'GET',
+            success:function (result) {
+            //   console.log('resultsssssssss', result);
+          for(let i=0; i<result.readResults.length ; i++){
+            //   console.log(result.readResults[i]);
+              let remove_dot = result.readResults[i].id
+                let  r_dot = remove_dot.split('.').pop()
+                // console.log(r_dot);
+                const real_value = result.readResults[i].v
+                $('#'+r_dot).html(parseFloat(real_value).toFixed(3))
+          }
+            }
+        })
+    }           
+
+    setInterval(auto_load, 3000);
+</script>
+<!-- <script src="/static/js/scada/dynamic_color_change.js"></script> -->
+
+{% endblock %}
+
+
+<!-- likh ke de diya ab lgale -->

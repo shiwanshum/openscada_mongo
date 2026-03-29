@@ -1,0 +1,199 @@
+{% extends "base.html"%}
+
+{% load static %}
+{% block style_block %}
+    <link rel="stylesheet" href="{% static "oscda/assets/plugins/dropify/dist/css/dropify.min.css" %}">
+{% endblock %}
+{% block body_block %}
+<style media="screen">
+  .dropify-message p {text-align:center;}
+</style>
+<div class="row page-titles">
+  <div class="col-md-5 col-8 align-self-center">
+    <h3 class="text-themecolor m-b-0 m-t-0">Forms</h3>
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="javascript:void(0)">Home</a></li>
+      <li class="breadcrumb-item active">Form</li>
+    </ol>
+  </div>
+</div>
+<div class="row">
+
+  <div class="col-lg-12">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Information Documents</h4>
+            <h6 class="card-subtitle"></h6>
+            <div class="table-responsive">
+                <table id="demo-foo-addrow" class="table m-t-30 table-hover contact-list" data-page-size="10">
+                    <thead style="text-align:center;background:#2f3d4a;color:#fff;">
+                        <tr>
+                            <th>Part Model</th>
+                            <th>Part Model Image</th>
+                            <th>Part Name</th>
+                            <th>Part Image</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                      {% for part in parts %}
+                        <tr>
+                            <td data-id="x1" class="orderid">{{part.model.model_name}}</td>
+                            <td>{{part.model.model_photo}}</td>
+                            <td>{{part.parts_name}}</td>
+                            <td>{{part.parts_photo}}</td>
+                            <!-- <td><a href="{{doc.document.url}}" target="_blank"> <i class="mdi mdi-file-import" style="font-size:35px;"></i></a>  </td> -->
+                            <td style="display: inline-flex;    padding-top: 38px;">
+                                <button type="button" id="edit_doc" class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn" data-toggle="modal" data-target="#edit-doc" style="color:#009efb;font-size: 22px;"><i class="fas fa-pencil-alt" aria-hidden="true"></i></button>
+                                <button type="button" id="delete_doc-{{doc.id}}" class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn" onclick="chal({{doc.id}})" data-toggle="tooltip" data-original-title="Delete" style="color:red;font-size: 22px;"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>
+                            </td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">
+                                <button type="button" class="btn btn-info btn-rounded" data-toggle="modal" data-target="#add-doc">Add New Model</button>
+                            </td>
+                            <div id="add-doc" class="modal fade in" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                          <h4 class="modal-title" id="myModalLabel" style="text-align:center;">Add Model Parts</h4>
+                                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                           </div>
+                                        <div class="modal-body">
+
+                                            <form class="form p-t-20" method="post" action="{% url "quality:modelPartUpdate" %}">
+                                              {% csrf_token %}
+                                              <div class="form-group">
+                                                <label for="exampleInputuname">Part Name</label>
+                                                <div class="input-group">
+                                                  <div class="input-group-prepend">
+                                                    <span class="input-group-text" id="basic-addon1">
+                                                      <i class="mdi mdi-car-service"></i>
+                                                    </span>
+                                                  </div>
+                                                  <input type="text" class="form-control" id="exampleInputuname" name ="name">
+                                                </div>
+                                              </div>
+                                                                        <div class="form-group">
+                                                                          <label>Models</label>
+                                                                          <div class="input-group">
+                                                                              <div class="input-group-prepend">
+                                                                                  <span class="input-group-text" id="basic-addon1">
+                                                                                      <i class="ti-angle-double-down"></i>
+                                                                                  </span>
+                                                                              </div>
+                                                                            <select class="form-control ">
+                                                                                <option>Select your Model</option>
+                                                                                {% for model in models %}
+                                                                                <option>{{model.model_name}}</option>
+                                                                                {% endfor %}
+                                                                                </select>
+                                                                          </div>
+                                                                        </div>
+                                                                        <div class="form-group">
+                                                                            <label for="input-file-max-fs">Upload Image Of Part</label>
+                                                                            <input type="file" id="input-file-max-fs" class="dropify" name ="image" data-max-file-size="0.5M" />
+                                                                        </div>
+                                                                        <div class="modal-footer">
+                                                                        <button type="submit" class="btn btn-success waves-effect waves-light m-r-10">Submit</button>
+                                                                        <button type="button" class="btn btn-inverse waves-effect waves-light" data-dismiss="modal">Cancel</button>
+
+                                        </div>
+                                    </div>
+                                  </form>
+                                    <!-- /.modal-content -->
+                                </div>
+                                <!-- /.modal-dialog -->
+                            </div>
+                            <div id="edit-doc" class="modal fade in" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                          <h4 class="modal-title" id="myModalLabel" style="text-align:center;">Add New Document</h4>
+                                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                           </div>
+                                        <div class="modal-body">
+                                            <form class="form-horizontal form-material"  action="/documents/insert/" method="POST" enctype="multipart/form-data">
+                                              {% csrf_token %}
+                                                <div class="form-group">
+                                                  <div class="col-md-12 m-b-20">
+                                                      <input type="text" class="form-control" placeholder="Zone" name="id"  id ="doc_id"> </div>
+                                                    <div class="col-md-12 m-b-20">
+                                                        <input type="text" class="form-control" placeholder="Zone" name="zone" id ="doc_zone"> </div>
+                                                    <div class="col-md-12 m-b-20">
+                                                        <input type="text" class="form-control" placeholder="Problem" name="problem" id ="doc_problem"> </div>
+                                                    <div class="col-md-12 m-b-20">
+                                                         <textarea type="text" class="md-textarea form-control" rows="8" name="description" placeholder="Description" id ="doc_desc"></textarea></div>
+                                                    <div class="col-md-12 m-b-20">
+                                                        <div class="fileupload btn btn-danger btn-rounded waves-effect waves-light" ><span><i class="ion-upload m-r-5" ></i>Upload Document</span>
+                                                            <input type="file" class="upload" name="file"  id="file-upload"> </div><span><i class="ion-upload m-r-5" id="doc_doc"></i></span>
+                                                    </div>
+                                                </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="submit" class="btn btn-info waves-effect" >Save</button>
+                                            <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cancel</button>
+                                        </div>
+                                    </div>
+                                  </form>
+                                    <!-- /.modal-content -->
+                                </div>
+                                <!-- /.modal-dialog -->
+                            </div>
+                            <td colspan="7">
+                                <div class="text-right">
+                                    <ul class="pagination"> </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+  </div>
+</div>
+
+
+{% endblock %}
+{% block script_block %}
+ <script src="{% static "oscda/assets/plugins/dropify/dist/js/dropify.min.js"%}"></script>
+ <script>
+  $(document).ready(function() {
+      // Basic
+      $('.dropify').dropify();
+
+
+
+      // Used events
+      var drEvent = $('#input-file-events').dropify();
+
+      drEvent.on('dropify.beforeClear', function(event, element) {
+          return confirm("Do you really want to delete \"" + element.file.name + "\" ?");
+      });
+
+      drEvent.on('dropify.afterClear', function(event, element) {
+          alert('File deleted');
+      });
+
+      drEvent.on('dropify.errors', function(event, element) {
+          console.log('Has Errors');
+      });
+
+      var drDestroy = $('#input-file-to-destroy').dropify();
+      drDestroy = drDestroy.data('dropify')
+      $('#toggleDropify').on('click', function(e) {
+          e.preventDefault();
+          if (drDestroy.isDropified()) {
+              drDestroy.destroy();
+          } else {
+              drDestroy.init();
+          }
+      })
+  });
+  </script>
+{% endblock %}

@@ -1,0 +1,452 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load compress %}
+
+{% block style_block %}
+<link href="/static/oscda/assets/plugins/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css" />
+<link href="/static/oscda/assets/plugins/bootstrap-select/bootstrap-select.min.css" rel="stylesheet" />
+<link href="/static/oscda/assets/plugins/bootstrap-touchspin/dist/jquery.bootstrap-touchspin.min.css" rel="stylesheet" />
+<link href="/static/oscda/assets/plugins/multiselect/css/multi-select.css" rel="stylesheet" type="text/css" />
+{% compress css %}
+<link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+{% endcompress %}
+{% compress css %}
+<link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css"%}">
+{% endcompress %}
+
+{% endblock %}
+
+{% block body_block %}
+<ul style="display: none" class="fac_id"></ul>
+
+<div class="row page-titles">
+       
+</div>
+
+<div class="row m-0">
+  <div class="card w-100 align-self-center" style="box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.06); border:none">
+      <h2 class="text-center" style="background: #1d88e5;font-size: 22px;color: #fff;font-weight: 500;padding: 5px 0;margin-bottom:20px"> Select Tags To Export Data</h2>
+          <!-- <form action="" class="top_form m-auto" style="width:95%"> -->
+              <!-- {% csrf_token  %} -->
+              <div class="row m-0">
+          <div class="chart-text col-md-3">
+              <h5 >Select Project</h5>
+              <select id="pro_right_name" class="form-control" data-style="form-control btn-secondary" name ="project">
+                  <option value=""></option>
+                  {% for pro in project  %}
+                  <option value="{{pro.project_name}}" >{{ pro.project_name }}</option>
+                  {% endfor %}
+      
+                </select>
+          
+      </div>
+     <div class="col-md-3">
+      <h5 >Select Facility</h5>
+      <select id="fac_right_name" class="form-control" data-style="form-control btn-secondary" name="facility">
+
+      </select>
+     </div>
+
+     <div class="col-md-6">
+      <h5 style="font-size:16px;color:#000">Select Facility Tag</h5>
+      <select   class="form-control select2 m-b-10 select2-multiple" style="width: 100%;" multiple="multiple" data-placeholder="Choose" id = "eqtab">
+    
+      </select>
+   </div>
+
+
+     <div class="p-10 col-md-3">
+      <h5 >Select Date Range</h5>
+      <div class='input-group mb-3'>
+          <input type='text' name="data_range" class="form-control timeseconds" />
+          <div class="input-group-append">
+              <span class="input-group-text">
+                      <span class="ti-calendar"></span>
+              </span>
+          </div>
+      </div>
+     </div>
+
+    </div>
+
+     <div class="p-20" style="padding-top: 7px; text-align: right;">
+      <!-- <h5  style="visibility:hidden">hidden_div</h5> -->
+      <button id="export" style="width: 10%;font-weight: 500;padding: 9px 0;" onclick="export_data()">Export Data</button>
+      <a href="{% url 'data_logs:export_report' 'exportreport' %}"   style="width: 10%;font-weight: 500;padding: 9px 0;" >Export Utility Data</a>
+     </div>
+  </form>
+  <!-- </div> -->
+</div>
+</div>
+
+
+  <div class="modal" id="utility_modal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                  <h4 class="modal-title">Export Utility Data</h4>
+                  <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                
+                <!-- Modal body -->
+                <div class="modal-body">
+
+                  <!-- <form  class="top_form m-auto" method="GET" >
+                {% csrf_token  %} -->
+                <div class="row ">
+
+            <div class="col-md-6">
+                <h5 >Select Month</h5>
+                <input type="month" id="month" name="month" min="2020-12" class="form-control">    
+            </div>
+       <div class="col-md-6">
+        <h5 >Select Utility Type</h5>
+        <select id="type" class="form-control" data-style="form-control btn-secondary" name="type">
+          <option value="">-----------</option>
+          <option value="gas">Gas</option>
+            <!-- <option value="water">Water</option> -->
+            <option value="electricity_pla">Electricity_PLA</option>
+            <option value="electricity_plb">Electricity_PLB</option>
+            <option value="electricity_plc">Electricity_PLC</option>
+            <option value="anode">Anode</option>
+  
+        </select>
+       </div>
+  
+  
+  
+      </div>
+  
+       <div class="p-20" style="padding-top: 7px; text-align: right;">
+        <!-- <h5  style="visibility:hidden">hidden_div</h5> -->
+        <button id="export_utility" style="width: 30%;font-weight: 500;padding: 10px 0;" onclick="export_utility()">Download</button>
+       </div>
+    <!-- </form> -->
+    <!-- </div> -->
+  </div>
+  </div>
+</div>
+</div>
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Data Logs </h4>
+                <div class="table-responsive">
+                    <table id="p_alarm_table" class="display responsive nowrap dataTable no-footer dtr-inline collapsed" cellspacing="0" width="100%">
+                        <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                            <tr>
+                              <!-- <th></th> -->
+                              <th class="text-center" scope="col">Tag Address</th>
+                              <th class="text-center" scope="col">Value</th>
+                              <th class="text-center" scope="col">Equip Tag Name</th>
+                              <th class="text-center" scope="col">Facility</th>
+                              <th class="text-center" scope="col">Project Name</th>
+                              <th class="text-center" scope="col">Active Status</th>
+                              <th class="text-center" scope="col">Logged At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+{% block script_block %}
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/JSZip-2.5.0/jszip.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/pdfmake.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/vfs_fonts.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.print.min.js"%}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.html5.min.js"%}"></script>
+{% endcompress %}
+
+<script src="/static/oscda/assets/plugins/select2/dist/js/select2.full.min.js" type="text/javascript"></script>
+
+<script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+<script>
+  $(".js-example-basic-multiple").select2({
+    tags: true,
+    maximumSelectionLength: 5
+    
+  })
+</script>
+
+<script src="/static/oscda/assets/plugins/timepicker/bootstrap-timepicker.min.js"></script>
+<script src="/static/oscda/assets/plugins/daterangepicker/daterangepicker.js"></script>
+<script type="text/javascript">
+
+
+$('.timeseconds').daterangepicker({
+          timePicker: true,
+          timePickerIncrement: 30,
+          timePicker24Hour: true,
+          timePickerSeconds: true,
+          locale: {
+              format:'YYYY/MM/DD H:mm:ss'
+          }
+      });
+
+
+$('#pro_right_name').change(function() {
+     $("#fac_right_name").empty()
+        var proj_name = $("#pro_right_name").val();
+     $.ajax({
+     url:"/get_fac/" +proj_name+"/",
+     type: 'GET',
+     success:function (result) {
+       for(var i=0;i<result.length;i++){
+         $('#fac_right_name').append('<option value="'+result[i].facility_name+'">'+result[i].facility_name+'</option>')
+    $('#proj_store').addClass(proj_name)
+    var stored_class = $('#proj_store').attr('class');
+     
+        }
+    
+     },
+
+             });
+  });
+
+
+      $('#fac_right_name').change(function(){
+          var proj_names = $('#pro_right_name').val();
+                    $("#eqtab").empty()
+                    $('#eqtab').select2({});
+                   var data_type = "float"
+                    
+             var fac_name = $("#fac_right_name").val();
+                  $.ajax({
+                  url:"/qr/maint/get_eq_tags/"+fac_name+"/?data_type=float",
+                  type: 'GET',
+                  success:function (result) {
+                    for(var i=0;i<result.length;i++){
+                      $('#eqtab').append('<option value = '+result[i].tag_address+'>'+result[i].tag_address+' - '+result[i].tag_description+'</option>')
+          }
+                  },
+              });
+             
+});
+        
+    $('#eqtab').on("select2:select", function(e) {
+     
+      var proj_names = $('#pro_right_name').val();
+      var fac_name = $("#fac_right_name").val();
+      var tag_list = $(this).val()
+    
+                $("#seleted_tag_ids").append(
+                  
+                  '<li class="select2-selection__choice" title="'+e.params.data.text+'"><span class="select2-selection__choice__remove" role="presentation">×</span>'+e.params.data.text+'</li>'
+                                 )
+                $('.fac_id').append('<li id="' + tag_list + '">'+tag_list+'</li>')
+
+        });
+
+function export_utility(){
+  alert("Utility Report! "+"\n"+"Takes some time please wait!")
+  var month = $('#month').val()
+
+  var year_month = month.split('-')
+  var type = $('#type :selected').val()
+  var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+                function csrfSafeMethod(method) {
+                return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+            }
+                $.ajaxSetup({
+                    beforeSend: function(xhr, settings) {
+                    if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+                            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                    }
+                    }
+                });
+                
+          
+            $.ajax({
+                    type: "GET",
+                    url: "/api/reports/export/1/?year="+year_month[0]+"&month="+year_month[1]+"&type="+type,
+  
+         
+                    headers: {'X-CSRF-Token': csrftoken},
+                    success: function (data) {
+                      window.location = "/api/reports/export/1/?year="+year_month[0]+"&month="+year_month[1]+"&type="+type;
+                      // var a = document.createElement('a');
+                      // var url = window.URL.createObjectURL(data);
+                      // a.href = url;
+                      // a.download = 'myfile.pdf';
+                      // document.body.append(a);
+                      // a.click();
+                      // a.remove();
+                      // window.URL.revokeObjectURL(url);
+                    },
+                  });
+
+
+
+}
+
+function export_data() {
+  $('#p_alarm_table > tbody').html(
+          '<tr class="odd">' +
+            '<td valign="top" colspan="6" class="dataTables_empty">Loading&hellip;</td>' +
+          '</tr>'
+        );
+
+var some = [];
+  
+$('#eqtab :selected').each(function () {
+  some.push($(this).val());
+});
+
+
+var proj_name_val = $('#pro_right_name :selected').text()
+var fac_name = $('#fac_right_name :selected').text()
+
+var time_sec = $('.timeseconds').val()
+
+time_sec  = time_sec.split('-')
+
+time_sec[0] = time_sec[0].replace(/^\s+|\s+$/g, "");
+time_sec[1] = time_sec[1].replace(/^\s+|\s+$/g, "");
+
+
+ var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+                function csrfSafeMethod(method) {
+                return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+            }
+                $.ajaxSetup({
+                    beforeSend: function(xhr, settings) {
+                    if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+                            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                    }
+                    }
+                });
+                
+          
+            $.ajax({
+                    type: "POST",
+                    url: "/api/reports/export_data/export_data_script/",
+   
+                    data:{
+                      'project':proj_name_val,
+                      'facility':fac_name,
+                      'equipment_tags[]':some,
+                      'from_date':time_sec[0],
+                      'to_date':time_sec[1],
+                    },
+         
+                    headers: {'X-CSRF-Token': csrftoken},
+            success: function (data) {
+                    
+                    var table = $('#p_alarm_table').DataTable({
+                          "paging":   true,
+                          "ordering": false,
+                          "info":     true,
+                          "searching": false,
+                          "scrollY":  '65vh',
+                          "scrollCollapse": true,
+                          // "bDestroy": true,
+                          "destroy": true,
+                          "data":data.equipment_data,
+                    
+                      
+                           "columns": [
+
+                           { "data": "tag_address" },
+                           { "data": "value" },
+                           { "data": "tag_name" },
+                           { "data": "facility" },
+                           { "data": "project_name" },
+                           { "data": "active" },
+                           {"data": "logged_at_date"},
+
+                             ],
+
+               "processing": true,
+               "dom": 'Bfrtip',
+               "buttons": [
+             { text: '<i class="fa fa-play fa-1x"></i>',
+               attr:  {
+                 title: 'Play',
+                 id: 'play'
+               },
+               action: function ( e, dt, node, config ) {
+                    if ( this.active(true)){
+                      table.button( 1 ).active(false);
+                      refresh = setInterval(function(){table.ajax.reload();},5000)
+                    }
+                  },
+              "className":'btn btn-warning dt_pdf_button active',
+            },
+            { text: '<i class="fa fa-pause fa-1x"></i>',
+              action: function ( e, dt, node, config ) {
+                this.active(true);
+                      if ( this.active(true)){
+                        table.button( 0 ).active(false);
+                        clearInterval('refresh');
+
+                      }
+                      },
+              "className":'btn btn-default dt_print_btn'
+            },
+            { text: '   <i class="mdi mdi-chart-bar"></i>',
+            action: function ( e, dt, node, config ) {
+                    window.location = '/'
+
+                  },
+
+
+              "className":'btn btn-default dt_print_btn'
+            },
+            {"extend": 'pdf',  "title":some.toString(), "text":'PDF     <i class="fa fa-download" aria-hidden="true"></i>',"className": 'btn btn-default dt_pdf_button'},
+            {"extend": 'excel',  "title":some.toString(), "text":'EXCEL   <i class="mdi mdi-file-excel" aria-hidden="true"></i>',"className": 'btn btn-default dt_print_btn'},
+            {"extend": 'print', "text":'PRINT   <i class="fa fa-print" aria-hidden="true"></i>',"className": 'btn btn-default dt_print_btn'},
+            
+          ],
+
+ });
+
+                    }
+                    
+                  });
+          }
+
+
+</script>
+
+
+{% endblock %}

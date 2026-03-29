@@ -1,0 +1,7 @@
+equip_id,equip_name,slug,zone_of_facility,equip_type,active,qr_image,qr_image_cdn,image,image_cdn,des,spec,acc,model,manf,agent,made_in,width,height,length,volume,created,facility_name,analysis
+PLA_WIP_112,PLA WIPING ZONE,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_AIR_112,PLA AIR BLOW ,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_MAS_112,PLA MASKING,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_PRM_112,PLA PRIMER ,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_TCB_112,PLA TOP COAT BOOTH,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_INS_112,PLA INSPECTION ZONE ,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE

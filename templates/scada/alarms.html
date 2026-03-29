@@ -1,0 +1,194 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block style_block%}
+<!-- <link href="/static/oscda/assets/plugins/footable/css/footable.core.css" rel="stylesheet"> -->
+{% compress css %}
+<link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+{% endcompress %}
+{% compress css %}
+<link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css"%}">
+{% endcompress %}
+{% endblock %}
+{% block body_block %}
+<style media="screen">
+#hiss_alarm_table{
+  margin:0;
+}
+.dataTables_scrollHeadInner table{
+  margin: 0;
+}
+tbody tr {
+  text-align: center;
+}
+.dataTables_scrollHeadInner {
+    width: 100% !important;
+}
+.dataTables_scrollHeadInner table {
+    width: 100% !important;
+}
+.custom_input {
+    position: absolute;
+    right: 25px;
+    top: 55px;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    background-color: aquamarine;
+    z-index: 999;
+}
+</style>
+<div class="row page-titles">
+
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <button style="float: right;margin: 0 5px;" class="btn btn-success btn-rounded" type="submit" id="myInput" data-toggle="modal" data-target="#search_filter">Filter</button>
+                <button style="float: right;margin: 0 5px;" class="btn btn-success btn-warning" onclick="location.reload()">Reset Filter</button>
+
+                <h4 class="card-title">Historical Alarms</h4>
+                <!-- <h6 class="card-subtitle">Export data to Copy, CSV, Excel, PDF & Print</h6> -->
+                <div class="table-responsive">
+                    <table id="hiss_alarm_table" class="display responsive nowrap dataTable no-footer dtr-inline collapsed" cellspacing="0" width="100%">
+                        <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                            <tr>
+                              <!-- <th></th> -->
+                              <th class="text-center" scope="col"> TYPE</th>
+                              <th class="text-center" scope="col">PRIORITY</th>
+                              <th class="text-center" scope="col">FACILITY</th>
+                              <th class="text-center" scope="col">I/O ADD</th>
+                              <th class="text-center" scope="col">ALARM TEXT</th>
+                              <th class="text-center" scope="col">Start</th>
+                              <th class="text-center" scope="col">End</th>
+                              <th class="text-center" scope="col">DURATION</th>
+                              <th class="text-center" scope="col">IS ACTIVE</th>
+                              <th class="text-center" scope="col">ACKNOWLEDGED</th>
+                              <th class="text-center" scope="col">ID</th>
+                              <th class="text-center" scope="col">LAST 5 ACKNOWLEDGEMENT HISTORY</th>
+                              
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="search_filter" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+    
+        <!-- Modal content-->
+        
+            {% csrf_token %}
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title">Custom Historical Alarms Filter</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+                <div class="row">
+                        <!-- <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wfirstName2"> Type <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="type" name="type" id="type"> </div>
+                        </div>
+                        <div class="col-xs-5 col-sm-5 col-md-5">
+                            <div class="form-group">
+                                <label for="wlastName2"> Priority <span class="danger"> *</span> </label>
+                                <input type="text" class="form-control" value="priority" id="priority" name="priority"> </div>
+                        </div> -->
+                        <div class="col-xs-4 col-sm-10 col-md-10">
+                            <div class="form-group">
+                                <label for="wlastName2"> Facility Name <span class="danger">*</span> </label>
+                                <Select name="facility" class="form-control" id="facility">
+                                        <option value="">Facility Name</option>
+                                            {% for tag_fac in facilities %}
+                                        <option value="{{tag_fac.facility_name}}">{{tag_fac.facility_name}}</option>
+                                            {% endfor %}
+                                </Select>  
+                            </div>
+                        </div>
+                    
+                        <div class="col-xs-4 col-sm-10 col-md-10">
+                            <div class="form-group">
+                                <label for="wlastName2"> I/O Address<span class="danger">*</span> </label>
+                                <Select name="eqtab" class="form-control" id="eqtab">
+                                       
+                                </Select>  
+                            </div>
+                        </div>
+                        
+                        <div class="col-xs-4 col-sm-10 col-md-10">
+                            <div class="form-group">
+                                <label for="wlastName2">Alarm Start Date<span class="danger">*</span> </label>
+                                <input type="date" class="form-control" id="start_date" name="start_date">
+                                       
+                                </Select>  
+                            </div>
+                        </div>
+                       
+                        <!-- <div class="col-xs-4 col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label for="wlastName2"> Tag_address <span class="danger">*</span> </label>
+                                <input type="text" class="form-control" value="tag_address" name="tag_address" id="tag_address"> </div> 
+                            </div>
+                        </div> -->
+                       
+                    </div>
+        </div>
+        <div class="modal-footer">
+                <button type="button" onclick="search_filter()" class="btn btn-success waves-effect waves-light m-r-10">Submit</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+{% endblock %}
+
+{% block script_block %}
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/JSZip-2.5.0/jszip.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/pdfmake.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/vfs_fonts.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.print.min.js"%}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.html5.min.js"%}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="/static/js/alarm-custom.js"></script>
+{% endcompress %}
+{% endblock %}

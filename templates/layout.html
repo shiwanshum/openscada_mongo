@@ -1,0 +1,78 @@
+
+
+{% extends "base.html"%}
+
+{% load static %}
+{% block body_block %}
+<link rel="stylesheet" href="/static/css/layout_customize.css"   />
+<!--<div class="page-titles" style="text-align:center; font-size:20px;">
+   <h2>Sheet Metal Line Oven OverView</h2>
+      </div>-->
+
+      <div class="row light-blue">
+         <div class="col-md-4">
+            <a href="/dashboard/template1">
+            <div class="theme">
+               <div class="overlay"><button class="btn btn-success temp_btn">Select Template</button></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-6"></div>
+               <div class="col-md-6"></div>
+               <div class="col-md-12"></div>
+               <div class="col-md-4"></div>
+               <div class="col-md-4"></div>
+               <div class="col-md-4"></div>
+            </div>
+            </a>
+         </div>
+         <div class="col-md-4">
+            <a href="/dashboard/template2">
+            <div class="theme theme2">
+               <div class="overlay"><button class="btn btn-success temp_btn">Select Template</button></div>
+               <div class="col-md-4"></div>
+               <div class="col-md-4"></div>
+               <div class="col-md-4"></div>
+               <div class="col-md-12"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-6"></div>
+               <div class="col-md-6"></div>
+            </div> 
+            </a>        
+         </div>
+         
+         <div class="col-md-4">
+             <a href="/dashboard/template3">
+            <div class="theme theme3">
+               <div class="overlay"><button class="btn btn-success temp_btn">Select Template</button></div>
+               <div class="col-md-6"></div>
+               <div class="col-md-6"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-2"></div>
+               <div class="col-md-4"></div>
+               <div class="col-md-4"></div>
+               <div class="col-md-4"></div>
+               <div class="col-md-12"></div>
+            </div>      </a>      </div>
+          
+   
+         
+     </div>
+
+
+{% endblock %}
+
+{% block script_block %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<!-- <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script> -->
+
+{% endblock %}

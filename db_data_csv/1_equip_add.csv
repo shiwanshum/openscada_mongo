@@ -1,0 +1,7 @@
+equip_id,equip_name,facility,zone_of_facility,equip_type,active,qr_image,qr_image_cdn,image,image_cdn,des,spec,acc,model,manf,agent,made_in,width,height,length,volume,created,manual,contact,contact_maker,contact_address,contact_person,contact_number,mail_at,upload_file,analysis
+PXC_EHP_101,Electric heater-1 for Phosphate Oil Seperator Tank,CL_PRETREATMENT,,HEATER,True,,,,,Electric heater Immersion Type for Phosphate Oil Seperator Tank,"Capacity : 15 Kw, 415 V / 3PH, AC Connected 50 HZ
+Rod length:-800 mm",Flange size : ??,,,,,,,,,,,,,,,,,,False
+PXC_EHP_102,Electric heater-2 for Phosphate Oil Seperator Tank,CL_PRETREATMENT,,HEATER,True,,,,,Electric heater Immersion Type for Phosphate Oil Seperator Tank,"Capacity : 15 Kw, 415 V / 3PH, AC Connected 50 HZ
+Rod length:-800 mm",Flange size : ??,,,,,,,,,,,,,,,,,,False
+PXC_EHP_103,Electric heater-3 for Phosphate Oil Seperator Tank,CL_PRETREATMENT,,HEATER,True,,,,,Electric heater Immersion Type for Phosphate Oil Seperator Tank,"Capacity : 15 Kw, 415 V / 3PH, AC Connected 50 HZ
+Rod length:-800 mm",Flange size : ??,,,,,,,,,,,,,,,,,,False

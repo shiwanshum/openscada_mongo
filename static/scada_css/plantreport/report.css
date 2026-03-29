@@ -1,0 +1,63 @@
+.zone-header{
+  border: 1px solid black;
+   background-color: rgba(17,17,17,0.9);
+   align-self: center;
+
+
+
+
+}
+
+
+.btn-primary{
+
+  background-color: #59575a !important;
+}
+
+
+
+
+
+
+
+/* Progress Bar Circle */
+
+
+
+
+.progress-chart{
+  position: relative ;
+  margin-top: 80px;
+  margin-left: -20px;
+  float:left;
+  text-align: center;
+}
+.barOverflow{ /* Wraps the rotating .bar */
+  position: relative;
+  overflow: hidden; /* Comment this line to understand the trick */
+  width: 500px; height: 250px; /* Half circle (overflow) */
+  margin-bottom: -150px; /* bring the numbers up */
+  font-size: 5rem;
+}
+.bar{
+  position: absolute;
+  top: 0; left: 0;
+  width: 500px; height: 500px; /* full circle! */
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 10px solid #eee;     /* half gray, */
+  border-bottom-color: #0bf;  /* half azure */
+  border-right-color: #0bf;
+}
+
+.bar-text{
+
+  font-size: 5rem;
+  margin-left: -70px !important;
+}
+
+.bar-unit{
+  font-size: 2rem;
+  margin-left: -70px !important;
+
+}

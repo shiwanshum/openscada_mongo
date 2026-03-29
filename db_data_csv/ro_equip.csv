@@ -1,0 +1,68 @@
+equip_id,equip_name,slug,zone_of_facility,equip_type,active,qr_image,qr_image_cdn,image,image_cdn,des,spec,acc,model,manf,agent,made_in,width,height,length,volume,created,facility_name,analysis
+UF_UPP_001,UF-1 Feed pump,,,PUMP,t,,,,,UF-1 Feed pump,system,system,,,,,,,,,,UF,FALSE
+UF_UPP_002,UF-2 Feed pump,,,PUMP,t,,,,,UF-2 Feed pump,system,system,,,,,,,,,,UF,FALSE
+UF_UPP_003,UF-1 backwash pump,,,PUMP,t,,,,,UF-1 backwash pump,system,system,,,,,,,,,,UF,FALSE
+UF_UPP_004,UF-2 backwash pump,,,PUMP,t,,,,,UF-2 backwash pump,system,system,,,,,,,,,,UF,FALSE
+UF_SYS_111,system,,,system,t,,,,,system,system,system,,,,,,,,,,UF,FALSE
+UF_PRS_111,UF Presseure switch,,,SWITCH,t,,,,,UF Presseure switch,system,system,,,,,,,,,,UF,FALSE
+UF_UAV_001,Auto Valve -01,,,VALVE,t,,,,,Auto Valve -01,system,system,,,,,,,,,,UF,FALSE
+UF_UAV_002,Auto Valve -02,,,VALVE,t,,,,,Auto Valve -02,system,system,,,,,,,,,,UF,FALSE
+UF_UAV_003,Auto Valve -03,,,VALVE,t,,,,,Auto Valve -03,system,system,,,,,,,,,,UF,FALSE
+UF_UAV_004,Auto Valve -04,,,VALVE,t,,,,,Auto Valve -04,system,system,,,,,,,,,,UF,FALSE
+UF_UAV_005,Auto Valve -05,,,VALVE,t,,,,,Auto Valve -05,system,system,,,,,,,,,,UF,FALSE
+UF_UAV_006,Auto Valve -06,,,VALVE,t,,,,,Auto Valve -06,system,system,,,,,,,,,,UF,FALSE
+UF_UAV_007,Auto Valve -07,,,VALVE,t,,,,,Auto Valve -07,system,system,,,,,,,,,,UF,FALSE
+UF_UAV_008,Auto Valve -08,,,VALVE,t,,,,,Auto Valve -08,system,system,,,,,,,,,,UF,FALSE
+UF_UAV_009,Auto Valve -09,,,VALVE,t,,,,,Auto Valve -09,system,system,,,,,,,,,,UF,FALSE
+RO_RPP_001,RO-1 Feed pump,,,PUMP,t,,,,,RO-1 Feed pump,system,system,,,,,,,,,,RO,FALSE
+RO_RPP_002,RO-2 Feed Pump,,,PUMP,t,,,,,RO-2 Feed Pump,system,system,,,,,,,,,,RO,FALSE
+RO_RDT_001,RO SMBS dosing,,,Dosing,t,,,,,RO SMBS dosing,system,system,,,,,,,,,,RO,FALSE
+RO_RDT_002, RO antiscalant dosing system,,,Dosing,t,,,,, RO antiscalant dosing system,system,system,,,,,,,,,,RO,FALSE
+RO_DGG_111,RO-1 Deggasser blower,,,BLOWER,t,,,,,RO-1 Deggasser blower,system,system,,,,,,,,,,RO,FALSE
+RO_DGG_112,RO-2 Deggasser blower,,,BLOWER,t,,,,,RO-2 Deggasser blower,system,system,,,,,,,,,,RO,FALSE
+RO_DGT_001,RO deggasser tower,,,TOWER,t,,,,,RO deggasser tower,system,system,,,,,,,,,,RO,FALSE
+RO_PRS_111,RO pressure switch,,,SWITCH,t,,,,,RO pressure switch,system,system,,,,,,,,,,RO,FALSE
+RO_IPP_011,RO-1 water feed pump,,,PUMP,t,,,,,RO-1 water feed pump,system,system,,,,,,,,,,RO,FALSE
+RO_IPP_012,RO-2 water feed pump,,,PUMP,t,,,,,RO-2 water feed pump,system,system,,,,,,,,,,RO,FALSE
+RO_IPP_013,RO-1 water transfer pump,,,PUMP,t,,,,,RO-1 water transfer pump,system,system,,,,,,,,,,RO,FALSE
+RO_IPP_014,RO-2 water transfer pump,,,PUMP,t,,,,,RO-2 water transfer pump,system,system,,,,,,,,,,RO,FALSE
+RO_SYS_111,system,,,system,t,,,,,system,system,system,,,,,,,,,,RO,FALSE
+RO_VAM_111,permeat,,,permeat,t,,,,,permeat,system,system,,,,,,,,,,RO,FALSE
+RO_RDT_111,LS-01 Level Switch SMBS Tank,,,SWITCH,t,,,,,LS-01 Level Switch SMBS Tank,system,system,,,,,,,,,,RO,FALSE
+RO_RDT_112,High pressure switch - HPS-2 RO Discharge,,,SWITCH,t,,,,,High pressure switch - HPS-2 RO Discharge,system,system,,,,,,,,,,RO,FALSE
+RO_RHP_001,RO High Pressure Feed Pump - RHPP-1,,,PUMP,t,,,,,RO High Pressure Feed Pump - RHPP-1,system,system,,,,,,,,,,RO,FALSE
+RO_RHP_002,RO High Pressure Feed Pump - RHPP-2,,,PUMP,t,,,,,RO High Pressure Feed Pump - RHPP-2,system,system,,,,,,,,,,RO,FALSE
+DM_DMP_001,DM-1 Feed Pump,,,PUMP,t,,,,,DM-1 Feed Pump,system,system,,,,,,,,,,DM,FALSE
+DM_DMP_002,DM-2 Feed Pump,,,PUMP,t,,,,,DM-2 Feed Pump,system,system,,,,,,,,,,DM,FALSE
+DM_SYS_111,system,,,system,t,,,,,system,system,system,,,,,,,,,,DM,FALSE
+DM_DMP_003,DM-1 transfer pump,,,PUMP,t,,,,,DM-1 transfer pump,system,system,,,,,,,,,,DM,FALSE
+DM_DMP_004,DM-2 transfer pump,,,PUMP,t,,,,,DM-2 transfer pump,system,system,,,,,,,,,,DM,FALSE
+DM_IPP_011,DM-1 water feed pump,,,PUMP,t,,,,,DM-1 water feed pump,system,system,,,,,,,,,,DM,FALSE
+DM_IPP_012,DM-2 water feed pump,,,PUMP,t,,,,,DM-2 water feed pump,system,system,,,,,,,,,,DM,FALSE
+DM_IPP_013,DM-1 water transfer pump,,,PUMP,t,,,,,DM-1 water transfer pump,system,system,,,,,,,,,,DM,FALSE
+DM_IPP_014,DM-2 water transfer pump,,,PUMP,t,,,,,DM-2 water transfer pump,system,system,,,,,,,,,,DM,FALSE
+DM_PRS_111,DM pressure switch,,,SWITCH,t,,,,,DM pressure switch,system,system,,,,,,,,,,DM,FALSE
+DM_DGW_111,DM deggraser tank,,,TANk,t,,,,,DM deggraser tank,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_001,Auto Valve DAV-01,,,VALVE,t,,,,,Auto Valve DAV-01,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_002,Auto Valve DAV-02,,,VALVE,t,,,,,Auto Valve DAV-02,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_003,Auto Valve DAV-03,,,VALVE,t,,,,,Auto Valve DAV-03,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_004,Auto Valve DAV-04,,,VALVE,t,,,,,Auto Valve DAV-04,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_005,Auto Valve DAV-05,,,VALVE,t,,,,,Auto Valve DAV-05,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_006,Auto Valve DAV-06,,,VALVE,t,,,,,Auto Valve DAV-06,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_007,Auto Valve DAV-07,,,VALVE,t,,,,,Auto Valve DAV-07,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_008,Auto Valve DAV-08,,,VALVE,t,,,,,Auto Valve DAV-08,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_009,Auto Valve DAV-09,,,VALVE,t,,,,,Auto Valve DAV-09,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_010,Auto Valve DAV-10,,,VALVE,t,,,,,Auto Valve DAV-10,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_011,Auto Valve DAV-11,,,VALVE,t,,,,,Auto Valve DAV-11,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_012,Auto Valve DAV-12,,,VALVE,t,,,,,Auto Valve DAV-12,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_013,Auto Valve DAV-13,,,VALVE,t,,,,,Auto Valve DAV-13,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_016,Auto Valve DAV-16,,,VALVE,t,,,,,Auto Valve DAV-16,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_017,Auto Valve DAV-17,,,VALVE,t,,,,,Auto Valve DAV-17,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_026,Auto Valve DAV-26,,,VALVE,t,,,,,Auto Valve DAV-26,system,system,,,,,,,,,,DM,FALSE
+DM_DAV_028,Auto Valve DAV-28,,,VALVE,t,,,,,Auto Valve DAV-28,system,system,,,,,,,,,,DM,FALSE
+UF_LC1_111,UF LC-1  Level_Input Bit,,,LEVEL SENSOR,t,,,,,UF LC-1  Level_Input Bit,system,system,,,,,,,,,,UF,FALSE
+UF_LC2_112,UF LC-2 Level_Input Bit,,,LEVEL SENSOR,t,,,,,UF LC-2 Level_Input Bit,system,system,,,,,,,,,,UF,FALSE
+UF_LC3_113,UF LC-3 CIP Tank  Level_Input Bit,,,LEVEL SENSOR,t,,,,,UF LC-3 CIP Tank  Level_Input Bit,system,system,,,,,,,,,,UF,FALSE
+RO_LC4_112,RO LC-4 CIP Tank level_Input Bit,,,LEVEL SENSOR,t,,,,,RO LC-4 CIP Tank level_Input Bit,system,system,,,,,,,,,,RO,FALSE
+RO_LC5_115,RO LC-05 Deggasser  level_Input Bit,,,LEVEL SENSOR,t,,,,,RO LC-05 Deggasser  level_Input Bit,system,system,,,,,,,,,,RO,FALSE
+DM_LC6_116,DM LC-06 DM Water Tank Level Input Bit,,,LEVEL SENSOR,t,,,,,DM LC-06 DM Water Tank Level Input Bit,system,system,,,,,,,,,,DM,FALSE

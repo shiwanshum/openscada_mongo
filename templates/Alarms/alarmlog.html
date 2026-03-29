@@ -1,0 +1,197 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block style_block%}
+<!-- <link href="/static/oscda/assets/plugins/footable/css/footable.core.css" rel="stylesheet"> -->
+{% compress css %}
+<link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+{% endcompress %}
+{% compress css %}
+<link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css"%}">
+{% endcompress %}
+{% endblock %}
+{% block body_block %}
+<style media="screen">
+#p_alarm_table{
+  margin:0;
+}
+.dataTables_scrollHeadInner table{
+  margin: 0;
+}
+tbody tr {
+  text-align: center;
+}
+</style>
+<div class="row page-titles">
+
+</div>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Current Alarms</h4>
+                <!-- <h6 class="card-subtitle">Export data to Copy, CSV, Excel, PDF & Print</h6> -->
+                <div class="table-responsive">
+                    <table id="p_alarm_table" class="display responsive nowrap dataTable no-footer dtr-inline collapsed" cellspacing="0" width="100%">
+                        <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                            <tr>
+                              <!-- <th></th> -->
+                              <!-- <th class="text-center" scope="col"> TYPE</th> -->
+                              <!-- <th class="text-center" scope="col">PRIORITY</th> -->
+                              <!-- <th class="text-center" scope="col">ZONE</th> -->
+                              <!-- <th class="text-center" scope="col">I/O ADD</th> -->
+                              <!-- <th class="text-center" scope="col">ALARM TEXT</th> -->
+                              <!-- <th class="text-center" scope="col">Start</th> -->
+                              <!-- <th class="text-center" scope="col">End</th> -->
+                              <!-- <th class="text-center" scope="col">DURATION</th> -->
+                              <!-- <th class="text-center" scope="col">IS ACTIVE</th> -->
+                              <!-- <th class="text-center" scope="col">ACKNOWLEDGED</th> -->
+                              <!-- <th class="text-center" scope="col">ID</th> -->
+                              <!-- <th class="text-center" scope="col">LAST 5 ACKNOWLEDGEMENT HISTORY</th> -->
+                              <!-- <th class="text-center" scope="col">history1</th>
+                              <th class="text-center" scope="col">history1</th> -->
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="responsive-modal1" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title text-center">Acknowledge All</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="modal-body">
+                <form method="post" action=".">
+                  {% csrf_token %}
+                    <div class="form-group">
+                        <label for="recipient-name" class="control-label">Recipient:</label>
+                        <input type="text" class="form-control" name="bulk" value="bulk" hidden>
+                    </div>
+                    <div class="form-group">
+                        <label for="message-text" class="control-label">Message:</label>
+                        <textarea class="form-control" id="message-text" name="bulk_msg"></textarea>
+                    </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-danger waves-effect waves-light">Save changes</button>
+              </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="alarm-log-modal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title" style="text-align:center;">ACKNOWLEDGE ALARM</h4>
+        <div id="txtblnk" style="left: 80%;position: absolute; transform: translate(-80%);"> <p><strong><input class="ribbon-danger text-center" id="text" disabled style="-webkit-animation: heartbit 2s ease-out;-webkit-animation-iteration-count: infinite;  animation-iteration-count: infinite;"></strong></p> </div>
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+      <form method="post" action=".">
+        {% csrf_token %}
+      <div class="modal-body">
+           <!-- <div class="well" style="margin-top: 0"> -->
+             <div class="row">
+               <div class="form-group col-sm-6 col-xs-6 col-md-6">
+                 <label class="">ID:</label>
+                     <input type="text" name="ids" class="form-control" required="" id="log_id" readonly>
+                  </div>
+                  <div class="form-group col-sm-6 col-xs-6 col-md-6">
+                    <label class="">I_O_ADDRESS :</label>
+                        <input type="text" name="i_o" class="form-control" required="" id="i_o" disabled>
+                     </div>
+                        <div class="form-group col-sm-6 col-xs-6 col-md-6">
+                             <label class="">PRIORITY</label>
+                             <select name="priority" class="form-control" id="priority" disabled>
+                               <option value="P1">P1</option>
+                               <option value="P2">P2</option>
+                               <option value="P3">P3</option>
+                               <option value="P4">P4</option>
+                             </select>
+                           </div>
+                   <div class="form-group col-sm-6 col-xs-6 col-md-6">
+                      <label class="" style="text-transform:uppercase;">Zone</label>
+                      <select name="zone" class="form-control" id="zone" disabled>
+                       <option value="PRETREATMENT">PRETREATMENT</option>
+                       <option value="DRY-OFF OVEN">DRY-OFF OVEN</option>
+                       <option value="BOOTH">BOOTH</option>
+                       <option value="ED-COAT">ED-COAT</option>
+                       <option value="ED-OVEN">ED-OVEN</option>
+                       <option value="CONVEYOR">CONVEYOR</option>
+                     </select>
+                  </div>
+                  <div class="form-group col-sm-12 col-xs-12 col-md-12">
+                    <label class="">ALARM TEXT :</label>
+                    <input type="text" name="a_t" class="form-control" required="" id="a_t" disabled>
+                  </div>
+                  <div class="form-group col-sm-12 col-xs-12 col-md-12">
+                    <label class="" >ACTION TAKEN :</label>
+                    <textarea type="text" name="reason" class="form-control" required="" id="reason" style="min-height:218px;"></textarea>
+                  </div>
+                         </div>
+                       <!-- </div> -->
+                     </div>
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary btn-md" id='created'>
+           ACKNOWLEDGE
+        </button>
+      </div>
+    </form>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+{% endblock %}
+
+{% block script_block %}
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/JSZip-2.5.0/jszip.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/pdfmake.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/vfs_fonts.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.print.min.js"%}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.html5.min.js"%}"></script>
+{% endcompress %}
+
+{% compress js %}
+<!-- <script src="/static/js/alarm-custom.js"></script> -->
+{% endcompress %}
+{% endblock %}

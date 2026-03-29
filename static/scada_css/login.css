@@ -1,0 +1,170 @@
+*{box-sizing: border-box;}
+.video-header{
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  color: aliceblue;
+
+
+}
+
+.wrap{
+  max-width: 960px;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  margin: auto;
+  text-align: center;
+}
+
+
+
+.header-overlay{
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(34,33,33,0.30);
+  opacity: 0.80;
+}
+
+
+
+.header-content{
+ z-index: 2;
+ margin-top: 34%;
+ padding: 0 5rem;
+
+}
+@font-face {
+    font-family: digital;
+    src: url('/static/vendor/digital-7/digital-7 (italic).ttf');
+}
+
+.header-content h1{
+  font-size: 50px;
+  margin-bottom: 0;
+}
+
+
+h2{
+  position: absolute;
+top: 10%;
+left: 10%;
+transform: translateX(-%10%) translateY(-%10%);
+  font-size: 50px;
+  font-family: digital;
+
+  text-align: center;
+}
+
+#time{
+  position: absolute;
+top: 20%;
+left: 20%;
+transform: translateX(-%10%) translateY(-%10%);
+  font-size: 50px;
+  font-family: digital;
+
+  text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+video{
+  position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100% !important;
+    max-height: 100% !important;
+    z-index: 0;
+    overflow: hidden;
+    object-fit: fill;
+    /* -webkit-filter: blur(2px);
+    -moz-filter: blur(2px);
+    -o-filter: blur(2px);
+    -ms-filter: blur(2px);
+    filter: blur(2px); */
+}
+.login-box{
+    width: 320px;
+    height: 420px;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    top: 50%;
+    left: 50%;
+    position: absolute;
+    transform: translate(-50%,-50%);
+    box-sizing: border-box;
+    padding: 70px 30px;
+}
+.avatar{
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    position: absolute;
+    top: -50px;
+    left: calc(50% - 50px);
+}
+h1{
+    margin: 0;
+    padding: 0 0 20px;
+    text-align: center;
+    font-size: 22px;
+}
+.login-box p{
+    margin: 0;
+    padding: 0;
+    font-weight: bold;
+}
+.login-box input{
+    width: 100%;
+    margin-bottom: 20px;
+}
+.login-box input[type="text"], input[type="password"]
+{
+    border: none;
+    border-bottom: 1px solid #fff;
+    background: transparent;
+    outline: none;
+    height: 40px;
+    color: #fff;
+    font-size: 16px;
+}
+.login-box input[type="submit"]
+{
+    border: none;
+    outline: none;
+    height: 40px;
+    background: #1c8adb;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 20px;
+}
+.login-box input[type="submit"]:hover
+{
+    cursor: pointer;
+    background: #39dc79;
+    color: #000;
+}
+
+.login-box a{
+    text-decoration: none;
+    font-size: 14px;
+    color: #fff;
+}
+.login-box a:hover
+{
+    color: #39dc79;
+}

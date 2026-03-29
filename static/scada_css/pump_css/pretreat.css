@@ -1,0 +1,494 @@
+
+
+
+
+
+
+
+
+
+.random{
+position: relative;
+}
+
+
+#wr1tank{
+  position: absolute;
+  bottom: 522px;
+  left: 116px;
+}
+
+
+#wr2tank{
+  position: absolute;
+  bottom: 522px;
+  left: 327px;
+}
+
+
+#wr3tank{
+  position: absolute;
+  bottom: 522px;
+  left: 541px;
+}
+
+
+#wr4tank{
+  position: absolute;
+  bottom: 522px;
+  left: 750px;
+}
+
+
+#wr5tank{
+
+  position: absolute;
+  bottom: 522px;
+  left: 961px
+}
+
+#wr6tank{
+  position: absolute;
+  bottom: 522px;
+  left: 1172px
+}
+
+#wr1pump{
+
+  position: absolute;
+  bottom: 390px;
+  left: 139px
+}
+
+#wr2pump{
+
+  position: absolute;
+  bottom: 390px;
+  left: 350px
+}
+
+#wr3pump{
+
+  position: absolute;
+  bottom: 390px;
+  left: 562px
+}
+
+#wr4pump{
+
+  position: absolute;
+  bottom: 390px;
+  left: 773px
+}
+
+#wr5pump{
+
+  position: absolute;
+  bottom: 390px;
+  left: 983px
+}
+
+#wr6pump{
+
+  position: absolute;
+  bottom: 390px;
+  left: 1194px
+}
+
+#spray1{
+
+  position: absolute;
+  bottom: 656px;
+  left: 137.5px;
+  width: 100px;
+  height: 60px;
+
+}
+
+#spray2{
+
+  position: absolute;
+  bottom: 656px;
+  left: 348.5px;
+  width: 100px;
+  height: 60px;
+
+}
+
+#spray3{
+
+  position: absolute;
+  bottom: 656px;
+  left: 561.5px;
+  width: 100px;
+  height: 60px;
+
+}
+
+#spray4{
+
+  position: absolute;
+  bottom: 656px;
+  left: 772.5px;
+  width: 100px;
+  height: 60px;
+
+}
+
+#spray5{
+
+  position: absolute;
+  bottom: 656px;
+  left: 981.5px;
+  width: 100px;
+  height: 60px;
+
+}
+
+#spray6{
+
+  position: absolute;
+  bottom: 656px;
+  left:1192.5px;
+  width: 100px;
+  height: 60px;
+
+}
+
+############## Tank 1 temperature Display #################
+
+
+#sp1suf{
+
+  position: absolute;
+  bottom: 480px;
+  left: 218px;
+  color: grey;
+
+}
+
+#sp1pre{
+
+  position: absolute;
+  bottom: 480px;
+  left: 175px;
+  color: grey;
+
+}
+
+#pv1{
+
+  position: absolute;
+  bottom: 460px;
+  left: 200px;
+  color: black;
+
+}
+#pv1suf{
+
+  position: absolute;
+  bottom: 460px;
+  left: 218px;
+  color: black;
+
+}
+
+#pv1pre{
+
+  position: absolute;
+  bottom: 460px;
+  left: 175px;
+  color: black;
+
+}
+
+
+############## Tank 1 temperature Display #################
+
+
+
+############## Tank 2 temperature Display #################
+
+#sp2{
+
+  position: absolute;
+  bottom: 480px;
+  left: 410px;
+  color: grey;
+
+}
+#sp2suf{
+
+  position: absolute;
+  bottom: 480px;
+  left: 428px;
+  color: grey;
+
+}
+
+#sp2pre{
+
+  position: absolute;
+  bottom: 480px;
+  left: 385px;
+  color: grey;
+
+}
+
+#pv2{
+
+  position: absolute;
+  bottom: 460px;
+  left: 410px;
+  color: black;
+
+}
+#pv2suf{
+
+  position: absolute;
+  bottom: 460px;
+  left: 428px;
+  color: black;
+
+}
+
+#pv2pre{
+
+  position: absolute;
+  bottom: 460px;
+  left: 385px;
+  color: black;
+
+}
+
+
+############## Tank 2 temperature Display #################
+
+############## Tank 3 temperature Display #################
+
+#sp2{
+
+  position: absolute;
+  bottom: 480px;
+  left: 410px;
+  color: grey;
+
+}
+#sp2suf{
+
+  position: absolute;
+  bottom: 480px;
+  left: 428px;
+  color: grey;
+
+}
+
+#sp3pre{
+
+  position: absolute;
+  bottom: 480px;
+  left: 597px;
+  color: grey;
+
+}
+
+#pv3{
+
+  position: absolute;
+  bottom: 460px;
+  left: 623px;
+  color: black;
+
+}
+#pv3suf{
+
+  position: absolute;
+  bottom: 460px;
+  left: 641px;
+  color: black;
+
+}
+
+#pv3pre{
+
+  position: absolute;
+  bottom: 460px;
+  left: 598px;
+  color: black;
+
+}
+
+
+############## Tank 3 temperature Display #################
+
+############## Tank 4 temperature Display #################
+
+#sp4{
+
+  position: absolute;
+  bottom: 480px;
+  left: 410px;
+  color: grey;
+
+}
+#sp4suf{
+
+  position: absolute;
+  bottom: 480px;
+  left: 428px;
+  color: grey;
+
+}
+
+#sp4pre{
+
+  position: absolute;
+  bottom: 480px;
+  left: 808px;
+  color: grey;
+
+}
+
+#pv4{
+
+  position: absolute;
+  bottom: 460px;
+  left: 834px;
+  color: black;
+
+}
+#pv4suf{
+
+  position: absolute;
+  bottom: 460px;
+  left: 852px;
+  color: black;
+
+}
+
+#pv4pre{
+
+  position: absolute;
+  bottom: 460px;
+  left: 809px;
+  color: black;
+
+}
+
+
+############## Tank 4 temperature Display #################
+
+
+############## Tank 5 temperature Display #################
+
+#sp5{
+
+  position: absolute;
+  bottom: 480px;
+  left: 410px;
+  color: grey;
+
+}
+#sp5suf{
+
+  position: absolute;
+  bottom: 480px;
+  left: 428px;
+  color: grey;
+
+}
+
+#sp5pre{
+
+  position: absolute;
+  bottom: 480px;
+  left: 1017px;
+  color: grey;
+
+}
+
+#pv5{
+
+  position: absolute;
+  bottom: 460px;
+  left: 1043px;
+  color: black;
+
+}
+#pv5suf{
+
+  position: absolute;
+  bottom: 460px;
+  left: 1061px;
+  color: black;
+
+}
+
+#pv5pre{
+
+  position: absolute;
+  bottom: 460px;
+  left: 1018px;
+  color: black;
+
+}
+
+
+############## Tank 5 temperature Display #################
+
+############## Tank 5 temperature Display #################
+
+#sp6{
+
+  position: absolute;
+  bottom: 480px;
+  left: 410px;
+  color: grey;
+
+}
+#sp6suf{
+
+  position: absolute;
+  bottom: 480px;
+  left: 428px;
+  color: grey;
+
+}
+
+#sp6pre{
+
+  position: absolute;
+  bottom: 480px;
+  left: 1228px;
+  color: grey;
+
+}
+
+#pv6{
+
+  position: absolute;
+  bottom: 460px;
+  left: 1254px;
+  color: black;
+
+}
+#pv6suf{
+
+  position: absolute;
+  bottom: 460px;
+  left: 1272px;
+  color: black;
+
+}
+
+#pv6pre{
+
+  position: absolute;
+  bottom: 460px;
+  left: 1229px;
+  color: black;
+
+}
+
+
+############## Tank 5 temperature Display #################

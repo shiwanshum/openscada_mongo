@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title></title>
+  </head>
+  <body>
+    <h1>Data Refresh</h1>
+    <h2 id="data">{{insert_opc}}</h2>
+
+    <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+    
+    <script src="{% static "js/datarefresh.js"%}"></script>
+  </body>
+</html>

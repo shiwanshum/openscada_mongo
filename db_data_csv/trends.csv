@@ -1,0 +1,8 @@
+﻿fac_name,fac_tag_name,fac_tag_add
+AsuTrend,TUD-101-Booth Inside Temp,D350
+AsuTrend,TUD-101-Booth Inside Humidity,D354
+AsuTrend,TUD-102-Ambient Temperature,D342
+AsuTrend,TUD-102-Ambient Humidity,D346
+PowderOven,TDR-101-Return Temperature,D222
+PowderOven,TDR-102-Inside Temperature,D216
+PowderOven,TDR-103-Supply Temperature,D218

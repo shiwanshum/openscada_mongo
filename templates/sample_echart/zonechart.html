@@ -1,0 +1,100 @@
+
+
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% block body_block %}
+
+
+<link rel="stylesheet" href="{% static "vendor/datepicker/datepicker.css" %}"/>
+<link rel="stylesheet" href="{% static "scada_css/zone.css" %}"/>
+
+<script src="{%static "js/echarts.min.js"%}"></script>
+
+
+
+
+
+{# Page Starts From Here---------------------------------------------------------------------------------------------------------- #}
+<div class="col" id="zones" >
+
+
+<h4 id="zone1click" onclick="check(1)" > Zone1 </h4>
+<br>
+<h4 id="zone2click" onclick="check(2)" > Zone 2</h4>
+
+</div>
+
+<h1 id="link"></h1>
+
+<br>
+<br>
+<br>
+<br>
+
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card bar-chart-example">
+      <div class="card-header d-flex align-items-center">
+        <h4>Average graph</h4>
+      </div>
+      <div class="card-body">
+        <canvas id="main2" width="800" height="600"></canvas>
+      </div>
+    </div>
+  </div>
+
+{# Page Ends Here---------------------------------------------------------------------------------------------------------- #}
+
+      <footer class="main-footer">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-6">
+            <p>OpenSCADA &copy; 2018-2019</p>
+          </div>
+          <div class="col-sm-6 text-right">
+            <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a></p>
+            <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+    <!-- JavaScript files-->
+    {# <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script> #}
+
+    <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    {# <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.11/jquery-ui.min.js"></script> #}
+    <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+    <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+    <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+    <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+    <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+    <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+    <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+
+
+
+
+    <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+
+    {# <script src="{% static "js/highchart.js"%}"></script> #}
+    
+    <script src="{%static "js/zone.js"%}"></script>
+
+        <script src="{% static "vendor/DataTables/datatables.js"%}"></script>
+
+    <!-- Main File-->
+    <script src="{% static "js/front.js"%}"></script>
+
+
+
+
+
+
+
+
+  {% endblock %}

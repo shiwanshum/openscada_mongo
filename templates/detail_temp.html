@@ -1,0 +1,453 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+
+{% block body_block %}
+<link rel="stylesheet" href="/static/js/jquery_ui.css">
+<style media="screen">
+  .slider{
+      width:100%;
+      overflow:hidden;
+      position:relative;
+      margin:0;
+  }
+  .edge{
+      left:0;
+      right:0;
+      top:0;
+      bottom:0;
+      position:absolute;
+      height:100%;
+      display:block;
+  }
+  .edge:before{
+      content:'';
+      position:absolute;
+      left:0;
+      background:-webkit-linear-gradient(left, white 10%, rgba(0,0,0,0) 100%);
+      width:25%;
+      height:100%;
+  }
+  .edge:after{
+      content:'';
+      position:absolute;
+      right:0;
+      background:-webkit-linear-gradient(right, white 10%, rgba(0,0,0,0) 100%);
+      width:25%;
+      height:100%;
+  }
+  .slideContainer{
+      background:#ddd;
+      overflow:hidden;
+      width:1000%;
+      margin:0;
+  }
+.slideItem{
+      list-style:none;
+      display:inline-block;
+      padding:0 50px;
+      border: 1px solid black;
+
+  }
+
+ 
+  .page-titles{
+    height:50px;
+  }
+
+  .inhumidcard{
+    background: #FF8635;
+  }
+  .humiddrop{
+    color: red;
+  }
+  .inboothdanger{
+    background: #AD1100
+  }
+  .inboothwarning{
+    background: #FF8635;
+  }
+  .supoven{
+    background: #FF8635;
+  }
+  .inoven{
+    background: #AD1100
+  }
+  form.left_top.form-inline .form-group {
+        width: 34%;
+    margin: 0 15px;
+}
+form.left_top.form-inline {
+    position: absolute;
+    left: 0;
+    z-index:9;
+    background: #3581ca;
+    width: 35%;
+    height: 55px;
+}
+
+form.left_top.form-inline input {
+    width: 100%;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    padding: 5px;
+    color: #fff;
+    cursor: pointer
+}
+
+.bn-sbt:hover {
+    background: #000 !important;
+    border: 1px solid #000!important;
+}
+::placeholder {
+  color: #000;
+  opacity: 1;
+}
+form.left_top {
+    background: #fff;
+    padding: 8px 0px 8px 8px;
+    width: 66%;
+    float: right;
+    margin-bottom: 15px;
+    border-radius: 3px;
+}
+form.left_top input {
+    border: none;
+    padding: 6px 10px;
+    width: 31%;
+    margin: 0 2px;
+    border-radius:3px;
+    cursor:pointer
+}
+input.bn-sbt {
+    background: #37c7da;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: bold;
+    border: 1px solid #37c7db !important;
+    box-shadow: 4px 4px 14px -4px rgba(26, 77, 181, 0.81)
+}
+</style>
+
+      <div class="page-titles" style="text-align:center; font-size:20px;">
+        
+        <!-- <div class="col-md-6 col-6 align-self-center" style="margin-bottom:2%; margin-left:36%; ">TAIKISHA PUNE WET-PAINT BOTH SHOP</div> -->
+
+        </div>
+
+
+
+<br>      
+<div class="row">
+    <div class="col-md-6">
+      <div class="card" style="display: inline-block;margin-bottom:10px">
+        <div class="card-body">
+            <h4 class="card-title" style="margin-bottom:0;font-weight:bold;color:#000">Temprature Vs Humidity Chart</h4>
+          </div>
+  
+           
+        </div>
+    </div>
+    <div class="col-md-6">
+        <form method="post" class="left_top" autocomplete="off">
+       
+            <input style="border-right:1px solid #eee" id="datepicker" type="text" name="from_date" value="" placeholder="From">
+           
+           
+            <input id="datepicker_to" type="text" name="to_date" value="" placeholder="To">
+          
+            <input class="bn-sbt" type="submit">
+            
+            </form>   
+
+    </div>
+</div>
+ 
+      <div class="row">
+            <!-- Column -->
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                       
+                       
+                        <div id="main" style="width:100%; height:600px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-4 col-xl-4" style="display:none">
+              <div class="card">
+                  <div class="card-body topbar" style="position:relative!important; z-index:0!important;">
+                      <h4 class="card-title" style="color:#fff;">Plant Gas Consumption</h4>
+                        <div id="pie-chart" style="width:100%; height:230px;"></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-4 col-xl-4" style="display:none">
+              <div class="card">
+                  <div class="card-body topbar" style="position:relative!important; z-index:0!important;">
+                      <h4 class="card-title" style="color:#fff;">Plant KWH Consumption</h4>
+                    <div id="pie-chart1" style="width:100%; height:230px;"></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-4 col-xl-4" style="display:none">
+              <div class="card">
+                  <div class="card-body topbar" style="position:relative!important; z-index:0!important;">
+                      <h4 class="card-title" style="color:#fff;">Plant Water Consumtion</h4>
+                    <div id="pie-chart2" style="width:100%; height:230px;"></div>
+                  </div>
+              </div>
+            </div>
+           </div>
+
+{% endblock %}
+
+{% block script_block %}
+    {% compress js %}
+  <script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/daterangepicker/daterangepicker.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/echarts/echarts-all.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/JSZip-2.5.0/jszip.min.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/pdfmake.min.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/vfs_fonts.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.print.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.html5.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/js/custom-index.js"%}"></script>
+  {% endcompress %}
+
+  {% compress js %}
+      <script src="{%static "js/echarts.min.js"%}"></script>
+  {% endcompress %}
+  <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/95368/infographic.js"></script>
+
+  <!-- <script src="{% static "js/datarefresh.js"%}"></script> -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery.Marquee/1.5.0/jquery.marquee.js" ></script>
+  <script src="/static/js/jquery_ui.js"></script>
+
+  <script>
+    jQuery("#datepicker").datepicker({
+        dateFormat: 'yy-mm-dd',
+        changeMonth: true,
+        changeYear: true,
+        maxDate: '0',
+        onClose: function( selectedDate ) {
+        jQuery( "#datepicker_to" ).datepicker( "option", "minDate", selectedDate );
+        }
+    });
+    jQuery("#datepicker_to").datepicker({
+        dateFormat: 'yy-mm-dd',
+        changeMonth: true,
+        changeYear: true,
+        maxDate: '0',
+        onClose: function( selectedDate ) {
+        jQuery( "#datepicker" ).datepicker( "option", "maxDate", selectedDate );
+        }
+    });
+
+</script>
+
+
+  <script type="text/javascript">
+  $(function () {
+  $('.marquee').marquee({
+      duration: 10000,
+      duplicate: true,
+      pauseOnHover: true,
+      startVisible: true,
+      direction: 'right',
+      easing: 'easeInBounce',
+
+  });
+});
+
+$(document).ready(function(){
+ambient_temp_array = []
+inside_temp_array = []
+inside_hum_array = []
+ambient_hum_array = []
+date = []
+date1 = []
+ret_temp = []
+ins_temp = []
+supp = []
+var myChart2 = echarts.init(document.getElementById('main'),'infographic');
+myChart2.showLoading();  
+$.ajax({
+      "url": "/api/trends/AsuTrend/",
+      "method": "POST",
+      "data":{
+          'inside_temp':"TUD-101-Booth Inside Temp",
+          'inside_hum':"TUD-101-Booth Inside Humidity",
+          'ambient_temp':"TUD-102-Ambient Temperature",
+          'ambient_hum':"TUD-102-Ambient Humidity"
+        },
+      success:function(data) {
+        console.log(data)
+        for(i=0;i<data['inside_temp'].length;i++){
+          inside_temp_array.push(data['inside_temp'][i]['data'])
+          date.push(data['inside_temp'][i]['created'])
+        }
+        for(i=0;i<data['ambient_temp'].length;i++){
+          ambient_temp_array.push(data['ambient_temp'][i]['data'])
+        }
+        for(i=0;i<data['inside_hum'].length;i++){
+          inside_hum_array.push(data['inside_hum'][i]['data'])
+        }
+        for(i=0;i<data['ambient_hum'].length;i++){
+          ambient_hum_array.push(data['ambient_hum'][i]['data'])
+        }
+        Versuschart(myChart2);
+        // $('.loader-new1').hide();
+        
+      }
+    });
+});
+function Versuschart(myChart2){
+
+var app = {};
+option = null;
+option = {
+
+  tooltip: {
+      trigger: 'axis'
+  },
+  legend: {
+      data: ['Temprature', 'Humidity']
+  },
+  toolbox: {
+      show: true,
+      feature: {
+          magicType: { show: true, type: ['line', 'bar'] },
+          restore: { show: true },
+          saveAsImage: { show: true }
+      }
+  },
+  color: ["#55ce63", "#009efb"],
+  calculable: true,
+  xAxis: [{
+      type: 'category',
+      boundaryGap: false,
+      data: date
+  }],
+  yAxis: [{
+      type: 'value',
+      axisLabel: {
+          formatter: '{value} °C'
+      }
+  }],
+
+  series: [{
+          name: 'Temprature',
+          type: 'line',
+          color: ['#000'],
+          data: inside_temp_array,
+          markPoint: {
+              data: [
+                  { type: 'max', name: 'Max' },
+                  { type: 'min', name: 'Min' }
+              ]
+          },
+          itemStyle: {
+              normal: {
+                  lineStyle: {
+                      shadowColor: 'rgba(0,0,0,0.3)',
+                      shadowBlur: 10,
+                      shadowOffsetX: 8,
+                      shadowOffsetY: 8
+                  }
+              }
+          },
+          markLine: {
+              data: [
+                  { type: 'average', name: 'Average' }
+              ]
+          }
+      },
+      {
+          name: 'Humidity',
+          type: 'line',
+          data: inside_hum_array,
+          markPoint: {
+              data: [
+                  { name: 'Week minimum', value: -2, xAxis: 1, yAxis: -1.5 }
+              ]
+          },
+          itemStyle: {
+              normal: {
+                  lineStyle: {
+                      shadowColor: 'rgba(0,0,0,0.3)',
+                      shadowBlur: 10,
+                      shadowOffsetX: 8,
+                      shadowOffsetY: 8
+                  }
+              }
+          },
+          markLine: {
+              data: [
+                  { type: 'average', name: 'Average' }
+              ]
+          }
+      }
+  ]
+};
+
+if (option && typeof option === "object") {
+  myChart2.hideLoading();
+  myChart2.setOption(option, true), $(function() {
+      function resize() {
+          setTimeout(function() {
+            myChart2.resize()
+          }, 1000)
+      }
+      $(window).on("resize", resize), $(".sidebartoggler").on("click", resize)
+  });
+}
+}
+
+  </script>
+
+
+{% endblock %}

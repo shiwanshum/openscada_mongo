@@ -1,0 +1,498 @@
+{% extends "GT_Division/gtbase.html"%}
+
+{% load static %}
+{% load widget_tweaks %}
+{% load compress %}
+{% block style_block %}
+      {% compress css %}
+      <link href="/static/oscda/assets/plugins/horizontal-timeline/css/horizontal-timeline.css" rel="stylesheet">
+      {% endcompress %}
+      <link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+
+      <link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css" %}">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"/>
+      {% compress css %}
+      <link href="/static/oscda/assets/plugins/toast-master/css/jquery.toast.css" rel="stylesheet">
+      {% endcompress %}
+
+{% endblock%}
+
+{% block body_block %}
+<style media="screen">
+  .btn-rounded{
+    min-width:216px;
+  }
+  .jq-toast-wrap {
+    width:425px;
+  }
+  .jq-icon-error {
+
+    background-color: #fc4b6c;
+  }
+  .stick-pos-ribbon {
+    /* position: relative!important; */
+    z-index: 0 !important;
+    /* top: -28px !important; */
+    /* left: -15px !important; */
+}
+</style>
+
+
+
+
+
+<div id="modalRegister" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h4 class="modal-title" style="text-align-center: center">Contact</h4>
+            </div>
+            <div class="modal-body">
+              <h3><i class="fa fa-cog"> </i> Bearing Number : Z8544A86A</h3>
+              <h3><i class="fa fa-user"> </i> Supplier Name : Nadi-Airtech</h3>
+              <h3><i class="fa fa-envelope"> </i> Supplier Email : <a href="mailto:sales@nadi-airtech.com">sales@nadi-airtech.com</a></h3>
+              <h3><i class="fa fa-phone"> </i> Supplier Mobile : <a href="9878548997">9878548997</a></h3>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger btn-block" data-dismiss="modalbearing">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+  <div id="id01" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+                                      <div class="modal-dialog modal-lg">
+                                          <div class="modal-content">
+                                              <div class="modal-header">
+                                                  <h4 class="modal-title" id="myLargeModalLabel">Large modal</h4>
+                                                  <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                              </div>
+                                              <div class="modal-body">
+                                                <table class="table">
+                                              <thead class="thead-dark">
+                                                <tr>
+                                                  <th class="text-center" scope="col">#</th>
+                                                  <th class="text-center" scope="col">Problem</th>
+                                                  <th class="text-center" scope="col">Description</th>
+                                                  <th class="text-center" scope="col">Documents</th>
+                                                </tr>
+                                              </thead>
+                                              <tbody>
+                                                <tr>
+                                                  <th scope="row">1</th>
+                                                  <td class="text-center" >How to Re-greasing & Cleaning</td>
+                                                  <td class="text-center" >For machines with regreasing system, relubrication intervals, grease quantity and grease grade are provided on the lubricant
+                                          plate. Additional data can be taken from the main machine rating plate.
+                                          Grade of grease for standard motors (IP55) UNIREX N3 - ESSO.</td>
+                                                  <td class="text-center"> <a href="/static/manuals/regreasing.pdf" target="_blank">Read More from Manual</a></td>
+
+                                                </tr>
+                                                <tr>
+                                                  <th scope="row">2</th>
+                                                  <td class="text-center">How to Drain Condensate</td>
+                                                  <td class="text-center">If there are condensation drain holes present, open these at regular intervals, depending on climatic conditions.</td>
+                                                  <td class="text-center" ><a href="/static/manuals/drain.pdf" target="_blank">Read More from Manual</a></td>
+                                                </tr>
+                                                <tr>
+                                                  <th scope="row">3</th>
+                                                  <td class="text-center" >How to Repair/Change Bearing</td>
+                                                  <td class="text-center" >Refer to the rating plate or the catalog for the designations of the bearings being used.</td>
+                                                  <td class="text-center" ><a href="/static/manuals/bearing.pdf" target="_blank">Read More from Manual</a></td>
+                                                </tr>
+                                                <tr>
+                                                  <th scope="row">4</th>
+                                                  <td class="text-center" >How to perform Removal</td>
+                                                  <td class="text-center" >Before commencing removal, you should mark how each of the fastening elements has been assigned, as well as how
+                                          internal connections are arranged. This simplifies subsequent reassembly.</td>
+                                                  <td class="text-center" ><a href="/static/manuals/removal.pdf" target="_blank">Read More from Manual</a></td>
+                                                </tr>
+                                                <tr>
+                                                  <th scope="row">5</th>
+                                                  <td class="text-center" >How to perform Installation</td>
+                                                  <td class="text-center" >Avoid damaging the windings protruding out of the stator enclosure when assembling the end shield.</td>
+                                                  <td class="text-center" ><a href="/static/manuals/install.pdf" target="_blank">Read More from Manual</a></td>
+                                                </tr>
+                                                <tr>
+                                                  <th scope="row">6</th>
+                                                  <td class="text-center" >Spare Part List</td>
+                                                  <td class="text-center" >Detailed Parts List</td>
+                                                  <td class="text-center" ><a href="/static/manuals/parts.pdf" target="_blank">Read More from Manual</a></td>
+                                                </tr>
+                                                <tr>
+                                                  <th scope="row">7</th>
+                                                  <td class="text-center" >Motor Exploded Drawings</td>
+                                                  <td class="text-center" >For Installation or Removal Please refer the drawings.</td>
+                                                  <td class="text-center" ><a href="/static/manuals/motordwg.pdf" target="_blank">Read More from Manual</a></td>
+                                                </tr>
+
+                                                <tr>
+                                                  <th scope="row">8</th>
+                                                  <td class="text-center" >Equipment Supplier Details</td>
+                                                  <td class="text-center" > For Motors:<a href="mailto:mark.fagan@greenmountfans.co.uk">mark.fagan@greenmountfans.co.uk</a> Conatct No: 44-(0)-1204364362
+                                                    <br>For Fans: <a href="mailto:mark.fagan@greenmountfans.co.uk">mark.fagan@greenmountfans.co.uk</a> Conatct No: 44-(0)-1204364362
+                                                  <br> For Auto Damper: <a href="mailto:teknopoint@rediffmail.com">teknopoint@rediffmail.com</a> Contact No:9870009963
+                                                <br> For Pumps : <a href="mailto:apvksb@gmail.com">apvksb@gmail.com</a> Conatct No:9971392602 </td>
+                                                  <td class="text-center" ><a href="/static/manuals/contact.pdf" target="_blank">Read More from Manual</a></td>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                              </div>
+                                              <div class="modal-footer">
+                                                  <button type="button" class="btn btn-danger waves-effect text-left" data-dismiss="modal">Close</button>
+                                              </div>
+                                          </div>
+
+                                      </div>
+
+                                  </div>
+
+
+
+
+
+
+<script>
+// Get the modal
+var modal = document.getElementById('id01');
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+<div id="id02" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h4 class="modal-title" id="myLargeModalLabel">Large modal</h4>
+                                                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                            </div>
+                                            <div class="modal-body">
+                                              <table class="table">
+                                            <thead class="thead-dark">
+                                              <tr>
+                                                <th class="text-center" scope="col">#</th>
+                                                <th class="text-center" scope="col">Problem</th>
+                                                <th class="text-center" scope="col">Description</th>
+                                                <th class="text-center" scope="col">Documents</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              <tr>
+                                                <th scope="row">1</th>
+                                                <td class="text-center" >Bearing Change</td>
+                                                <td class="text-center" >Root cause for bearings problem usually such as rusty due to condensation process,ball in housing broken,grease was burn out,a ball bearing nest broken and overload or motor shaft connected with load is not alignment properly.</td>
+                                                <td class="text-center"> <a href="/static/manuals/ED.pdf" target="_blank">Read More from Manual</a></td>
+
+                                              </tr>
+                                              <tr>
+                                                <th scope="row">2</th>
+                                                <td class="text-center">Cleaning Paint Dust</td>
+                                                <td class="text-center">Keeping the motor clean and free of dust or debris is a great way to ensure it’s using energy efficiently. Not only that, but it’s easy to do and will only take a few minutes to do. Just follow these easy steps to clean your furnace motor:</td>
+                                                <td class="text-center" ><a href="/static/manuals/fan.pdf" target="_blank">Read More from Manual</a></td>
+                                              </tr>
+                                              <tr>
+                                                <th scope="row">3</th>
+                                                <td class="text-center" >Check Load Balance</td>
+                                                <td class="text-center" >When an electric motor fails to start, runs intermittently, runs hot, or continually trips its overcurrent device, there my be a variety of causes. Sometimes the trouble lies within the power supply, including branch circuit conductors or motor controller. Another possibility is that the driven load is jammed, binding or mismatched. If the motor itself has developed a fault, the fault may be a burnt wire or connection, a winding failure including insulation deterioration, or a deteriorating bearing.</td>
+                                                <td class="text-center" ><a href="/static/manuals/ed.pdf" target="_blank">Read More from Manual</a></td>
+                                              </tr>
+                                              <tr>
+                                                <th scope="row">3</th>
+                                                <td class="text-center" >Check Belt Tightness</td>
+                                                <td class="text-center" >If you keep the innumerable V-belts in your plant working efficiently, it can pay big dividends—in the form of lower power usage, longer belt life and improved machine uptime.</td>
+                                                <td class="text-center" ><a href="/static/manuals/fan.pdf" target="_blank">Read More from Manual</a></td>
+                                              </tr>
+                                            </tbody>
+                                          </table>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-danger waves-effect text-left" data-dismiss="modal">Close</button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+<script>
+// Get the modal
+var modal = document.getElementById('id02');
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+
+      <div class="row page-titles">
+        <div class="col-lg-12 col-xlg-6 m-b-30">
+            <!-- <button class="tst1 btn btn-info">Info Message</button> -->
+        </div>
+      </div>
+
+
+
+      <div class="row">
+        <div class=" col-xl-6 col-lg-6 col-md-6">
+          <div class="ribbon-wrapper card" style="min-height: 588px;">
+                                    <div class="ribbon  ribbon-default topbar" style="z-index:0;">{{plant_equip_info.equip_name}}</div>
+                                    <!-- <p class="ribbon-content">Duis mollis, est non commodo luctus, nisi erat porttitor ligula</p> -->
+                                    <img id="put211" class="card-img-top img-responsive" src="{% static "mimics/pump/pumpt1grey.png" %}" alt="Card image cap" style="padding: 2px 20px;left: 50%;position: inherit; transform: translate(-50%);width:71.5%;">
+                                    <div class="card-body text-center">
+                                      <!-- <h4 class="card-title">DELUGE SPRAY PUMP PUS-111</h4> -->
+                                      <!-- <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p> -->
+                                      <div class="row ">
+                                          <div class="col-sm-12">
+                                        <button id="start_b" type="button" class="btn btn-success btn-rounded m-t-5">Start-Pump </button>
+                                        <button id="pmdays" type="button"  data-toggle="modal" data-target="#myModal" class="btn btn-warning btn-rounded m-t-5">Set Periodic Maintenance </button>
+                                        <button id="stop_b" type="button" class="btn btn-danger btn-rounded m-t-5">Stop-Pump </button>
+                                          </div>
+                                        <div class="col-sm-12 m-t-10">
+                                          <a  class="btn btn-primary btn-rounded m-t-5" href="{{plant_equip_info.qr_image.url}}" target="_blank"> Download QR Code</a>
+                                          <a  class="btn btn-primary btn-rounded m-t-5" href="{%url 'GT_Division:Equipanalysis' plant_equip_info.slug %}" target="_blank">Data Analytics</a>
+                                          <a  class="btn btn-primary btn-rounded m-t-5" href="{%url 'GT_Division:Equipmaintenance' plant_equip_info.slug %}" >Maintenance History</a>
+                                        </div>
+                                              </div>
+
+                                    </div>
+                                </div>
+              </div>
+        <div class=" col-xl-6 col-lg-6 col-md-6">
+          <div class="ribbon-wrapper card">
+            <div class="ribbon ribbon-default topbar" style="z-index:0;">{{plant_equip_info.equip_name}}</div>
+
+            <div class="card-body">
+              <!-- <h4 class="card-title">Priority Counts Chart</h4> -->
+              <div class="table-responsive">
+              <table id="motortable" class="table full-color-table full-dark-table hover-table" cellspacing="0" width="100%"  style="margin:0;">
+                <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                  <td>Parameters</td>
+                  <td>Values</td>
+                  <td>Range</td>
+
+                </thead>
+                <tbody>
+                  <tr >
+                    <td ><strong>Current I</strong></td>
+                    <td id="data_curr"></td>
+                    <td id="data_curr">12~13 Amp</td>
+
+                  </tr>
+                  <tr >
+                    <td><strong>Voltage V</strong></td>
+                    <td id="data_voltage" class=""><strong></strong></td>
+                    <td id="data_curr" class="">410~413 V<strong></strong></td>
+
+                   </tr>
+                   <tr >
+                     <td><strong>Temperature</strong></td>
+                     <td id="data_temp" class=""><strong></strong></td>
+                     <td id="data_curr" class="">65~70 °C<strong></strong></td>
+
+                   </tr>
+                   <tr >
+                     <td><strong>Frequency</strong></td>
+                     <td id="data_freq" class=""><strong></strong></td>
+                     <td id="data_curr" class="">26 Hz<strong></strong></td>
+
+                    </tr>
+                    <tr >
+                      <td><strong>Vibration</strong></td>
+                      <td id="data_vib" class=""><strong></strong></td>
+                      <td id="data_curr" class="">1.2~1.3 Hz.<strong></strong></td>
+
+                    </tr>
+                    <tr >
+                      <td><strong>Maintenance</strong></td>
+                      <td id="data_main" class="">22<strong></strong></td>
+                      <td id="data_curr" class="">25 Days<strong></strong></td>
+
+                     </tr>
+                     <tr >
+                       <td><strong>Running Hours</strong></td>
+                       <td id="data_main" class="">118 Hr/Day<strong></strong></td>
+                       <td id="data_curr" class="">24 Hr/Day<strong></strong></td>
+
+                      </tr>
+                      <tr >
+                        <td><strong>BreakDown Hours</strong></td>
+                        <td id="data_main" class="">450 Hr<strong></strong></td>
+                        <td id="data_curr" class="1">...<strong></strong></td>
+
+                       </tr>
+                       <tr >
+                         <td><strong>BreakDowns</strong></td>
+                         <td id="data_main" class="">15 Times<strong></strong></td>
+                         <td id="data_main" class="">...<strong></strong></td>
+                        </tr>
+
+                </tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <section class="cd-horizontal-timeline">
+                        <div class="timeline">
+                            <div class="events-wrapper">
+                                <div class="events" style="width:1800px;">
+                                  <ol>
+                                    {% for notify in notification %}
+                                      <li><a href="#0" data-date="{{notify.created|date:'d/m/Y HH:SS'}}" {% if forloop.counter == 1 %}class="selected"{% endif %}  style="left:{% widthratio forloop.counter 1 120 %}px;width:80px;padding-bottom:6px;">{{notify.created|date:'d M'}}</a></li>
+                                    {% endfor %}
+
+                                  </ol>
+                                    <span class="filling-line" aria-hidden="true"></span>
+                                </div>
+                                <!-- .events -->
+                            </div>
+                            <!-- .events-wrapper -->
+                            <ul class="cd-timeline-navigation">
+                                <li><a href="#0" class="prev inactive">Prev</a></li>
+                                <li><a href="#0" class="next">Next</a></li>
+                            </ul>
+                            <!-- .cd-timeline-navigation -->
+                        </div>
+                        <!-- .timeline -->
+                        <div class="events-content">
+                            <ol>
+                              {% for notify in notification %}
+                                <li {% if forloop.counter == 1 %} class="selected" {% endif %}  data-date="{{notify.created|date:'d/m/Y HH:SS'}}">
+                                    <h2>{{notify.details}}<br/><small>{{notify.created}}</small></h2>
+                                    <hr class="m-t-40">
+                                    <p class="m-t-40">
+                                      Maintained By:  {{notify.maintained_by}}</br>
+                                      Activity : {{notify.last_maintained_field.activity}}</br>
+                                      Created By: {{notify.last_maintained_field.user.first_name}}</br>
+                                    </p>
+                                </li>
+                                {% endfor %}
+
+                            </ol>
+                        </div>
+                        <!-- .events-content -->
+                    </section>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-12 col-lg-12 col-md-12">
+          <div class="ribbon-wrapper card">
+            <div class="ribbon ribbon-default topbar stick-pos-ribbon m-b-20">{{plant_equip_info.equip_name}}</div>
+            <!-- <div class="card-title"> -->
+
+            <!-- </div> -->
+            <div class="card-body  m-b-20">
+              <!-- <h4 class="card-title">Priority Counts Chart</h4> -->
+              <div class="table-responsive">
+              <table id="motortable1" class="display table responsive" cellspacing="0" width="100%" >
+                <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                  <tr>
+                  <th class="text-center">SystemID</th>
+                  <th class="text-center">EquipmentNo.</th>
+                  <th class="text-center">Description</th>
+                  <th class="text-center">Specification</th>
+                  <th class="text-center">Accesories</th>
+                  <th class="text-center">Manufacturer</th>
+                </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th class="text-center">{{plant_equip_info.facility}}</th>
+                    <td class="text-center">{{plant_equip_info.name}}</td>
+                    <td class="text-center">{{plant_equip_info.des}}</td>
+                    <td class="text-center" >{{plant_equip_info.spec}}</td>
+                    <td  class="text-center">{{plant_equip_info.acc}}</td>
+                    <td  class="text-center">{{plant_equip_info.manf}}</td>
+                  </tr>
+
+                </tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="myModal">
+          <div class="modal-dialog">
+            <div class="modal-content">
+
+              <!-- Modal Header -->
+              <div class="modal-header">
+                <h4 class="modal-title">Please Input the Next Periodic Maintenance Schedule in Days</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+              </div>
+
+              <!-- Modal body -->
+              <div class="modal-body">
+                <div class="input-group mb-3">
+                   <div class="input-group-append">
+                      <span class="input-group-text" id="basic-addon2">Days</span>
+                   </div>
+                   <input type="text" name="a" class="form-control" aria-label="Default" aria-describedby="inputGroup-sizing-default">
+                </div>
+             </div>
+
+              <!-- Modal footer -->
+              <div class="modal-footer">
+                <button type="button" class="btn btn-danger btn-block" data-dismiss="modal">Enter</button>
+              </div>
+              </div>
+              </div>
+              </div>
+
+
+
+{% endblock %}
+
+{% block script_block %}
+
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+  {% endcompress %}
+
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+  {% endcompress %}
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/toast-master/js/jquery.toast.js"></script>
+  {% endcompress %}
+  <script type="text/javascript">
+    $(document).ready(function(){
+      var slug = "{{plant_equip_info.slug}}"
+      refreshdata(slug);
+  });
+  
+  </script>
+  <script src="/static/oscda/assets/plugins/horizontal-timeline/js/horizontal-timeline.js"></script>
+  
+  <script src="{% static 'oscda/js/gt_datarefresh.js'%}"></script>
+
+
+
+
+
+
+  {% endblock %}

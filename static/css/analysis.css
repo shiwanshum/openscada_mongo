@@ -1,0 +1,206 @@
+i.fab.fa-wpforms {
+    position: absolute;
+    right: 12px;
+    font-size: 35px;
+    bottom: 80px;
+    background: #27c6da;
+    color: #fff;
+    padding: 10px 13px;
+    border-radius: 50%;
+    box-shadow: 0px 5px 20px rgba(152, 146, 146, 0.64);
+    border: 5px solid;
+    cursor: pointer;
+}
+.cross {
+    position: absolute;
+    right: 12px;
+    font-size: 35px;
+    top: 0;
+    background: #27c6da;
+    color: #fff;
+    padding: 10px 13px;
+    border-radius: 50%;
+    box-shadow: 0px 5px 20px rgba(152, 146, 146, 0.64);
+    border: 5px solid;
+    cursor: pointer;
+    z-index:999;
+}
+.analysia_form .col-sm-2 {
+    background:unset;
+}
+select#eqtab {
+    height: 38px;
+}
+.analysia_form .card {
+    padding: 0px 0px 40px 0px;
+    box-shadow: 0px 5px 20px rgba(136, 131, 131, 0.12);
+    border: none;
+}
+.analysia_form h4 {
+    font-size: 16px;
+    color: #000;
+    font-weight: 500;
+}
+span.select2-selection.select2-selection--multiple {
+    border: 1px solid #ced4da !important;
+    height: 38px;
+    border-top: none !important;
+    border-left: none !important;
+    border-right:none !important;
+    border-radius: unset;
+    overflow:scroll;
+}
+.analysia_form select {
+    border-radius: unset;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    -webkit-appearance: none;  
+}
+.analysia_form i.fa.fa-caret-down {
+    position: absolute;
+    right: 22px;
+    top: 45px;
+    color: #9e9e9e;
+    z-index: 9;
+}
+.analysia_form select:focus {
+   box-shadow: unset;
+}
+.analysis_buton button {
+    padding: 15px 20px;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.analysia_form {
+    position: fixed;
+    width: 95.2%;
+    left: 91px;
+    top: -300px;
+    transition: 500ms;
+    z-index:999
+
+}
+i.fab.fa-wpforms:after {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    content: '';
+    -webkit-box-sizing: content-box;
+    -moz-box-sizing: content-box;
+    box-sizing: content-box;
+    animation: sonarEffect 1.3s ease-out 75ms infinite;
+    left: 3px;
+    top: 3px;
+}
+@keyframes sonarEffect {
+    0% {
+        opacity: 0.7;
+    }
+    40% {
+        opacity: 0.9;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1), 0 0 10px 10px #fff, 0 0 0 10px #fff;
+    }
+    100% {
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1), 0 0 10px 10px #fff, 0 0 0 10px #fff;
+        transform: scale(1.3);
+        opacity: 0.3;
+    }
+}
+
+@media only screen and (max-width:1440px){
+    .chart_height {
+        height: 650px !important;
+    }
+    .analysia_form {
+        width: 93.8%;
+    }
+    .analysis_buton button {
+        padding: 15px 17px;
+        font-size: 17px;
+    }
+}
+@media only screen and (max-width:1366px) {
+    .chart_height {
+        height: 530px !important;
+    }
+    .analysia_form {
+        width: 93.3%;
+    }
+   .analysis_buton button {
+        padding: 15px;
+        font-size: 16px;
+    }
+}
+/* .select2-container--below span.select2-selection.select2-selection--multiple {
+    border-bottom: none !important;
+    height: 70px;
+    position: absolute;
+} */
+.analysia_form .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background-color: #1d88e5 !important;
+    border: 1px solid #1d88e5 !important;
+    color: #fff;
+    font-weight: 500;
+}
+.analysia_form .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+    color: #fff;
+  
+}
+@media only screen and (max-width:1024px){
+    .col-lg-4 .default_height{
+        height: 400px;
+    }
+    .oee{
+     display: flex;
+     flex-wrap: nowrap;
+     overflow-x: auto;
+    }
+    .oee .col-lg-4.col-md-6 {
+     flex: 0 0 49.333333%;
+     max-width: 49.333333%;
+ }
+ form.top_form {
+     width: 94% !important;
+ }
+ form.top_form button {
+     width: 100% !important;
+ }
+ table.dataTable.nowrap th, table.dataTable.nowrap td {
+     white-space: unset !important;
+ }
+ .analysia_form {
+     width: 91% !important;
+     left: 9% !important;
+     bottom:-500px;
+ }
+ .analysia_form .col-md-2 {
+     margin-bottom: 50px;
+     flex: 0 0 48%;
+     max-width: 47.9%;
+     height:unset ;
+ }
+ .analysia_form .col-md-4 {
+     flex: 0 0 48%;
+     max-width: 48%;
+ }
+ .analysia_form .col-md-1 {
+     flex: 0 0 100%;
+     max-width: 100%;
+     margin-top: 20px;
+ }
+ }
+ @media only screen 
+and (min-device-width : 768px) 
+and (max-device-width : 1023px)  { 
+    .analysia_form {
+        width: 92% !important;
+        left: 10% !important;
+        bottom: -500px;
+    }
+    .analysia_form .col-md-2 {
+        max-width: 47%;
+    }
+}

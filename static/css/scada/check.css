@@ -1,0 +1,58 @@
+
+@media (max-width: 767px){
+
+    .vtabs .tabs-vertical {
+        width: auto;
+        position: fixed;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 32px;
+        top: 136px;
+        z-index: 99;
+        width: 36%;
+    }
+    }
+    
+    body {
+        font-family: Helvetica, Arial;
+        margin: 0;
+    }
+    .active {
+        background-color: unset;
+    }   
+    
+    .bs-example{
+                margin: 20px;        
+            }
+            /* Style to change separator  */
+    .breadcrumb-item + .breadcrumb-item::before {
+                content: ">";
+            }
+    
+    
+    .li-bottom{
+        margin-bottom: 10px;
+        background-color: #a7abaf;
+        color: #263238;
+        border: 0px;
+        border-radius: 2px 0 0 4px;
+        height: 35px;
+        text-indent: 7px;
+        padding-left: 0px !important;
+        line-height: 35px;
+        margin-left: -19px;
+        user-select: none;
+        font-size: 18px;
+    } 
+    
+    #my-tree li div:hover {
+      background-color: #009efb !important;
+      color: antiquewhite
+    }
+    
+    .li-Dropdown{
+        margin-left: -20px;
+    }
+    
+    

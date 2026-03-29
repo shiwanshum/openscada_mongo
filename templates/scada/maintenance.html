@@ -1,0 +1,291 @@
+{% extends "base.html"%}
+{% load static %}
+{% block style_block%}
+<style>
+.all-form input {
+    position: unset !important;
+    left: unset !important;
+    opacity: 1 !important;
+}
+.add_activity {
+    margin-top: 20px;
+    margin-bottom: 15px;
+    font-weight:bold;
+    text-transform: uppercase;
+}
+.modal-header {
+  background: #27c6da;
+}
+.modal-title {
+   color:#fff;
+   font-weight:500
+}
+button.close {
+    opacity: 1;
+    color: #fff;
+}
+.all-form input {
+    border: none;
+    border-bottom: 1px solid #eee;
+    border-radius: unset;
+    margin-bottom: 15px;
+    padding:0
+}
+.all-form select {
+    border: none;
+    border-bottom: 1px solid #eee;
+    border-radius: unset;
+    margin-bottom: 15px;
+    padding:0
+}
+.all-form select:focus {
+    box-shadow: unset;
+}
+.all-form input:focus {
+    box-shadow: unset;
+}
+.all-form label {
+    margin-bottom: 0px;
+    color: #000;
+}
+@media (max-width:767px){
+  .dataTables_length {
+    display: none;
+}
+.tab-wizard.wizard-circle h2 {
+    background: #000;
+    position: absolute;
+    top: 0;
+    font-size: 16px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #fff;
+}
+table#activitylist th {
+    font-size: 14px;
+    font-weight: normal;
+}
+}
+</style>
+{% endblock %}
+{% block body_block%}
+  
+                <div class="row">
+                    <div class="col-md-6">
+                        <button id="pop-up" class="btn btn-success add_activity" data-toggle="modal" data-target="#myModal_exp">Add Activity</button>
+                   </div>
+                   <div class="card w-100">
+                    <div class="card-body wizard-content">
+                        <div class="tab-wizard wizard-circle">
+                             <h2>Activity List Table</h2>
+                                   <table id="activitylist" class="display nowrap responsive" cellspacing="0">
+                                       <thead class="topbar" style="color:#fff;position:relative!important;">
+                                           <tr>
+                                                   <th>Equip ID</th>
+                                                   <th>User</th>
+                                                   <th>Activity Name</th>
+                                                   <!-- <th>Created By</th> -->
+                                                   <th>Assigned To</th>
+                                                   <th>Created Date</th>
+                                                   <th>Deadline</th>
+                                                   <th>From Date</th>
+                                                   <th>To Date</th>
+                                           </tr>
+                                       </thead>
+                   <tbody>
+                       {% for maint in maintenance %}
+                    <tr>
+                        <td>{{maint.equip_id}}</td>
+                        <td>{{maint.user}}</td>
+                        <td>{{maint.activity_name}}</td>
+                        <!-- <td><input name="created_by" value=" {{request.user}}" class="form-control" disabled/></td> -->
+                        <td>{{maint.assigned_to}}</td>
+                        <td>{{maint.created}}</td>
+                        <td>{{maint.dead_line}}</td>
+                        {% if maint.dead_line == 'monthly' or maint.dead_line == 'quaterly' or maint.dead_line == 'yearly' %}
+                          <td>{{maint.from_date|date:'M-Y'}}</td>
+                          <td>{{maint.to_date|date:'M-Y'}}</td>
+                        {% else %}
+                          <td>{{maint.from_date|date:'d-M-Y'}}</td>
+                          <td>{{maint.to_date|date:'d-M-Y'}}</td>
+                        {% endif %}
+                    </tr>
+                        {% endfor %}
+                   </tbody>
+                </table>
+                    </div>
+                  </div>
+                    </div>
+                  </div>
+                   
+<div class="modal" id="myModal_exp">
+    <div class="modal-dialog">
+      <div class="modal-content">
+      
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <h4 class="modal-title">Add Activity</h4>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        
+        <!-- Modal body -->
+        <div class="modal-body">
+        <form method="POST" action="/qr/maint/">
+            {% csrf_token %}
+            <div class="all-form">
+                <div class="row" id="con">
+                  <div class="col-md-6">
+                    <label class="control-label">Activity Name</label>
+                    <input class="form-control form-white" type="text" name="activity_name" />
+                </div>
+                 <div class="col-md-6">
+                    <label class="control-label">Facility Name</label>
+                    <select class="form-control" name="facility_name" id="facility_name">
+                      <option value=""></option>
+                      {% for fac in facility %}
+                        <option value="{{fac.facility_name}}">{{fac.facility_name}}</option> 
+                      {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6" id="eqtab">
+                    <label class="control-label">Equipment List</label>
+                    <select class="form-control" name="equip_id" id="equip_id">
+                      <option value=""></option>
+                      
+                    </select>
+                </div>
+                
+                <div class="col-md-6">
+                  <label class="control-label">User</label>
+                    <select class="form-control" name="user">
+                      <option value="{{request.user}}"></option> 
+                      <option value="{{request.user}}">{{request.user}}</option> 
+                    </select>
+                </div>
+                
+                <div class="col-md-6">
+                    <label class="control-label">Assigned to</label>
+                    <select class="form-control" name="assigned_to">
+                      <option value=""></option>
+                        {% for user in users %}
+                        <option value="{{user.user.username}}">{{user.user.username}}</option> 
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                      <label class="control-label"> Activity Schedule</label>
+                      <select class="form-control activity_schedule" name="activity_schedule">
+                        <option></option>
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>  
+                        <option value="quaterly">Quaterly</option>
+                        <option value="yearly">Yearly</option>  
+                        <option value="none">None</option>
+                      </select>
+                  </div>
+                     <!-- <input type="radio" name="activiy_schedule" value="daily" id="activiy_schedule">Daily<br>
+                      <input type="radio" name="activiy_schedule" value="weekly" id="activiy_schedule">Weekly<br>
+                      <input type="radio" name="activiy_schedule" value="monthly" id="activiy_schedule">Montly<br>
+                      <input type="radio" name="activiy_schedule" value="quaterly" id="activiy_schedule">Quaterly<br>
+                      <input type="radio" name="activiy_schedule" value="yearly" id="activiy_schedule">Yearly<br>
+                      <input type="radio" name="activiy_schedule" value="none" id="activiy_schedule">None<br>-->
+                
+                <div class="appending col-md-12"></div>
+
+                <div class="form-group" style="float: right;">
+                    <div class="col-sm-12">
+                      <button type="submit" class="btn btn-success" style="font-weight: 500;float:right;padding: 8px 27px;font-size: 16px;" >Submit</button>
+                    </div>
+                </div>
+            </div>
+            </form>
+        </div>
+        
+        <!-- Modal footer -->
+        
+    </div>
+        </div>
+        </div>
+{% endblock%}
+
+{% block script_block %} 
+<script src="/static/oscda/assets/plugins/moment/min/moment.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.validate.min.js"></script>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css">
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.13/js/dataTables.bootstrap.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.1.0/js/dataTables.responsive.js"></script>
+
+<script>
+
+$('[name=facility_name]').change(function(){
+  var fac_name = $("#facility_name").val();
+  $('#equip_id').empty();
+  $.ajax({
+                url:"/qr/maint/get_eq/" +fac_name+"/",
+                type: 'GET',
+                success:function (result) {
+                  for(var i=0;i<result.length;i++){
+                    $('#eqtab select').append('<option value="'+result[i].equip_id+'">'+result[i].equip_id+' -- '+result[i].equip_name+'</option>')
+                    
+                  }
+
+                },
+            });
+  
+});
+
+
+
+$('.activity_schedule').change(function(){
+var value = $(this).val();
+console.log(value);
+
+if (value == 'daily'){
+    var html = '<div class="row con1"><div class="col-md-6"> <label class="control-label" style="margin-bottom:15px">From Date</label><input type="date" name="from_date"></div><div class="col-md-6"><label class="control-label" style="margin-bottom:15px">To Date</label><input type="date" name="to_date"></div></div></div>'
+    $(".appending").append(html);
+    
+
+}
+else if (value == 'weekly'){
+  $(".con1").remove();
+  var html = '<div class="row con1"><div class="col-md-6"> <label class="control-label" style="margin-bottom:15px">From Date</label><input type="week" name="from_date"></div><div class="col-md-6"><label class="control-label" style="margin-bottom:15px">To Date</label><input type="week" name="to_date"></div></div></div>'
+    $(".appending").append(html);
+  
+}
+else if (value == 'monthly'){
+  $(".con1").remove();
+  var html = '<div class="row con1"><div class="col-md-6"> <label class="control-label" style="margin-bottom:15px">From Date</label><input type="month" name="from_date"></div><div class="col-md-6"><label class="control-label"  style="margin-bottom:15px">To Date</label><input type="month" name="to_date"></div></div></div>'
+    $(".appending").append(html);
+}
+else if (value == 'quaterly'){
+  $(".con1").remove();
+  var html = '<div class="row con1"><div class="col-md-6"> <label class="control-label" style="margin-bottom:15px">From Date</label><input type="month" name="from_date"></div><div class="col-md-6"><label class="control-label" style="margin-bottom:15px">To Date</label><input type="month" name="to_date"></div></div></div>'
+    $(".appending").append(html);
+}
+else if (value == 'yearly'){
+ $(".con1").remove();
+  var html = '<div class="row con1"><div class="col-md-6"> <label class="control-label" style="margin-bottom:15px">From Date</label><input type="month" name="from_date"></div><div class="col-md-6"><label class="control-label" style="margin-bottom:15px">To Date</label><input type="month" name="to_date"></div></div></div>'
+    $(".appending").append(html);
+}
+else{
+  $("#con1").remove();
+  $("#con2").remove();
+  $("#con3").remove();
+  $("#con4").remove();
+  $("#con5").remove();
+}
+});
+$('#activitylist').DataTable( {
+        'responsive': true
+    } );
+
+</script>
+
+{% endblock%}
+              

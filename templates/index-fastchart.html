@@ -1,0 +1,1059 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+
+{% block body_block %}
+<style media="screen">
+  .slider{
+      width:100%;
+      overflow:hidden;
+      position:relative;
+      margin:0;
+  }
+  .edge{
+      left:0;
+      right:0;
+      top:0;
+      bottom:0;
+      position:absolute;
+      height:100%;
+      display:block;
+  }
+  .edge:before{
+      content:'';
+      position:absolute;
+      left:0;
+      background:-webkit-linear-gradient(left, white 10%, rgba(0,0,0,0) 100%);
+      width:25%;
+      height:100%;
+  }
+  .edge:after{
+      content:'';
+      position:absolute;
+      right:0;
+      background:-webkit-linear-gradient(right, white 10%, rgba(0,0,0,0) 100%);
+      width:25%;
+      height:100%;
+  }
+  .slideContainer{
+      background:#ddd;
+      overflow:hidden;
+      width:1000%;
+      margin:0;
+  }
+.slideItem{
+      list-style:none;
+      display:inline-block;
+      padding:0 50px;
+      border: 1px solid black;
+
+  }
+
+ 
+  .page-titles{
+    height:50px;
+  }
+
+  .inhumidcard{
+    background: #FF8635;
+  }
+  .humiddrop{
+    color: red;
+  }
+  .inboothdanger{
+    background: #AD1100
+  }
+  .inboothwarning{
+    background: #FF8635;
+  }
+  .supoven{
+    background: #FF8635;
+  }
+  .inoven{
+    background: #AD1100
+  }
+
+
+</style>
+
+      <div class="page-titles" style="text-align:center; font-size:20px;">
+        
+        <!-- <div class="col-md-6 col-6 align-self-center" style="margin-bottom:2%; margin-left:36%; ">TAIKISHA PUNE WET-PAINT BOTH SHOP</div> -->
+
+        </div>
+
+
+
+<br>
+
+        <!-- <div class="col-md-7 col-4 align-self-center">
+                <div class="d-flex m-t-10 justify-content-end">
+                    <div class="d-flex m-r-20 m-l-10 hidden-md-down">
+                        <div class="chart-text m-r-10">
+                            <h6 class="m-b-0"><small>THIS MONTH</small></h6>
+                            <h4 class="m-t-0 text-info">$58,356</h4></div>
+                        <div class="spark-chart">
+                            <div id="monthchart"></div>
+                        </div>
+                    </div>
+                    <div class="d-flex m-r-20 m-l-10 hidden-md-down">
+                        <div class="chart-text m-r-10">
+                            <h6 class="m-b-0"><small>LAST MONTH</small></h6>
+                            <h4 class="m-t-0 text-primary">$48,356</h4></div>
+                        <div class="spark-chart">
+                            <div id="lastmonthchart"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div> -->
+
+      <div class="row">
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+
+                <div class="card card-body topbar" id="carddanger" style="z-index:0!important;position:relative!important;  min-height:135px">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2  class="font-light m-b-0" style="color:rgba(255, 255, 255, 255)!important;"><i class="mdi mdi-thermometer-lines"></i> <span id="kwh" > </span> °C</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;">BOOTH INSIDE TEMP</h6>
+                            <h6 class="text-muted" id="tempdanger" style="color:rgba(255, 255, 255, 255)!important;"></h6></div>
+                        <!-- Column -->
+                        <!-- <div class="col text-right align-self-center">
+                            <div data-label="20%" class="css-bar m-b-0 css-bar-info css-bar-20"></div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar " id="card_warn"   style="z-index:0!important;position:relative!important; min-height:135px;">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2 class="font-light m-b-0" style="color: rgba(255, 255, 255, 255) !important;"><i class="mdi mdi-water-percent"> </i> <span id="color" ></span> % RH</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"> BOOTH INSIDE HUMIDITY</h6>
+                            <h6 class="text-muted" id="humiddrop" style="color:rgba(255, 255, 255, 255)!important;"></h6></div>
+
+
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar"  style="z-index:0!important;position:relative!important; min-height:135px;">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2 class="font-light m-b-0" style="color: rgba(255, 255, 255, 255) !important;"><i class="mdi mdi-thermometer-lines"></i>  <span id="jig_pro"></span> °C</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"> BOOTH AMBIENT TEMP</h6></div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar"  style="z-index:0!important;position:relative!important; min-height:135px">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2 class="font-light m-b-0" style="color: rgba(255, 255, 255, 255) !important;"><i class="mdi mdi-water-percent"> </i>  <span id="jig_pass"></span> % RH</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"> BOOTH AMBIENT HUMIDITY</h6></div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar" id="cardovsup"  style="z-index:0!important;position:relative!important; min-height:135px">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2 class="font-light m-b-0" style="color: rgba(255, 255, 255, 255) !important;"><i class="mdi mdi-thermometer-lines"></i> <span id="water" ></span> °C</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"> OVEN SUPPLY TEMP</h6>
+                            <h6 class="text-muted" id="ovensupply" style="color:rgba(255, 255, 255, 255)!important;"></h6></div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar" id="cardovinside"  style="z-index:0!important;position:relative!important; min-height:135px">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2 class="font-light m-b-0"style="color: rgba(255, 255, 255, 255) !important;"><i class="mdi mdi-thermometer-lines"></i> <span id="gas" ></span> °C</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"> OVEN INSIDE TEMP</h6>
+                            <h6 class="text-muted" id="ovinsidetemp" style="color:rgba(255, 255, 255, 255)!important;"></h6></div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+      <div class="row">
+
+            <div class="col-xs-6 col-sm-6">
+              <div class="card">
+                  <div class="card-body">
+                      <h4 class="card-title">Booth Temperature & Humidity Curve</h4>
+                      <h6 class="card-subtitle">Present Vs Ambient Conditions</h6>
+                      <!-- <div class="preloader" id="loading">
+                          <svg class="circular" viewBox="25 25 50 50">
+                              <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10" /> </svg>
+                      </div> -->
+                      <div id="main2" style="width:100%; height:400px;text-align:center;">
+                        
+                      </div>
+                  </div>
+              </div>
+            </div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Oven Temperature Analysis</h4>
+                        <h6 class="card-subtitle">Supply Vs Return Vs Inside Temperature</h6>
+                        <div id="oven" style="width:100%; height:400px;text-align:center;">
+                          
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      <div class="row">
+            <!-- Column -->
+            <div class="col-xs-6 col-sm-6">
+              <div class="card card-inverse card-primary " style="z-index:0!important;position:relative!important;">
+                  <div class="card-body">
+                      <div class="d-flex">
+                          <div class="m-r-20 align-self-center">
+                              <h1 class="text-white  spin-icon"><i class="ti-pie-chart"></i></h1></div>
+                          <div>
+                              <h3 class="card-title">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Plant Efficiency</h3>
+                              <h6 class="card-subtitle">Based on the Production and Plant Running Parameters</h6> </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-4 align-self-center">
+                              <h2 class="font-light text-white"></h2> </div>
+                          <div class="col-8 p-t-10 p-b-20 align-self-center" style="float:right;">
+                              <div class="usage ct-gauge-chart" style="height:60px"></div>
+                          </div>
+
+                      </div>
+                  </div>
+              </div>
+            </div>
+            <!-- Column -->
+            <div class="col-xs-6 col-sm-6">
+              <div class="card card-inverse card-primary " style="z-index:0!important;position:relative!important;">
+                <h1 class="text-white spin-icon"><i class="ti-settings text-white"></i></h1>
+                  <div class="card-body">
+                      <div class="d-flex">
+
+                          <div>
+                              <h3 class="card-title">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Running Shift</h3>
+                          </div>
+
+
+                      </div>
+                      <div class="row">
+                          <div class="col-4 align-self-center">
+                            <h6 class="card-subtitle">Product Qty</h6>
+                            <h2 class="font-light text-white">210</h2>
+                            <h6 class="card-subtitle">Time Left</h6>
+                            <div class="progress m-t-10">
+                                <div class="progress-bar bg-danger wow animated progress-animated" style="width: 60%; height:6px;" role="progressbar"> <span class="sr-only">20% Complete</span> </div>
+                            </div>
+                          </div>
+                          <div class="col-8 p-t-10 p-b-20 text-right">
+                            <h6 class="card-subtitle">Shift Efficiency</h6>
+                            <h2 class="font-light text-white">73.4%</h2>
+
+                          </div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+        </div>
+      <div class="row">
+            <!-- Column -->
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Temprature Vs Humidity Chart</h4>
+                        <div id="main" style="width:100%; height:400px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-4 col-xl-4">
+              <div class="card">
+                  <div class="card-body topbar" style="position:relative!important; z-index:0!important;">
+                      <h4 class="card-title" style="color:#fff;">Plant Gas Consumption</h4>
+                        <div id="pie-chart" style="width:100%; height:230px;"></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-4 col-xl-4">
+              <div class="card">
+                  <div class="card-body topbar" style="position:relative!important; z-index:0!important;">
+                      <h4 class="card-title" style="color:#fff;">Plant KWH Consumption</h4>
+                    <div id="pie-chart1" style="width:100%; height:230px;"></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-4 col-xl-4">
+              <div class="card">
+                  <div class="card-body topbar" style="position:relative!important; z-index:0!important;">
+                      <h4 class="card-title" style="color:#fff;">Plant Water Consumtion</h4>
+                    <div id="pie-chart2" style="width:100%; height:230px;"></div>
+                  </div>
+              </div>
+            </div>
+           </div>
+          <div class="row">
+              <div class="col-12">
+                    <div class="card">
+                      <div class="card-body">
+                          <h4 class="card-title">Users Login History</h4>
+
+                          <div class="table-responsive m-t-40">
+                              <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                                  <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                                      <tr>
+                                          <th>Name</th>
+                                          <th>IP Address</th>
+                                          <th>Device</th>
+                                          <th>Login Time</th>
+                                          <th>Logout Time</th>
+                                      </tr>
+                                  </thead>
+
+                              
+                              </table>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+
+          <div class="row">
+            <div class="col-12">
+          <div class="card">
+          
+            <!--begin: Datatable -->
+            <div class="m_datatable" id="m_datatable_latest_orders"></div>
+          
+            <!--end: Datatable -->
+          </div>
+            </div>
+            </div>
+
+
+
+
+{% endblock %}
+
+{% block script_block %}
+    {% compress js %}
+  <script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/daterangepicker/daterangepicker.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/echarts/echarts-all.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/JSZip-2.5.0/jszip.min.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/pdfmake.min.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/vfs_fonts.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.print.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.html5.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/js/custom-index.js"%}"></script>
+  {% endcompress %}
+
+  {% compress js %}
+      <script src="{%static "js/echarts.min.js"%}"></script>
+  {% endcompress %}
+  <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/95368/infographic.js"></script>
+
+  <!-- <script src="{% static "js/datarefresh.js"%}"></script> -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery.Marquee/1.5.0/jquery.marquee.js" ></script>
+  
+  
+
+
+  <script type="text/javascript">
+  $(function () {
+  $('.marquee').marquee({
+      duration: 10000,
+      duplicate: true,
+      pauseOnHover: true,
+      startVisible: true,
+      direction: 'right',
+      easing: 'easeInBounce',
+
+
+
+
+  });
+});
+
+
+function auto_load(){
+     $.ajax({
+            url: "/api/i_o/AsuTrend/D350/",
+            type:'GET',
+            success: function(data)
+            {
+              if (data){
+
+              $("#kwh").html(data);
+                if ((data < "{{booth_temp_range.minimum}}") || (data > "{{booth_temp_range.maximum}}"))
+                {
+                  $("#carddanger").toggleClass("inboothdanger");
+                  $("#tempdanger").text("Attention Required!!");
+
+                }
+              }
+              else{
+
+                $("#kwh").html((Math.random() * (30.00 - 20.00) + 20.00).toFixed(2));
+              }
+              
+            }
+            });
+     
+  $.ajax({
+         url: "/api/i_o/AsuTrend/D354/",
+         type:'GET',
+         success: function(data){
+           if(data){
+                $("#color").html(data);
+                if (data.boothinhumid < "{{booth_humidity_range.minimum}}"  || data.boothinhumid > "{{booth_humidity_range.maximum}}")
+                  {
+                    $("#card_warn").toggleClass("inhumidcard");
+                    $("#humiddrop").text("Humidity Warning ");
+                  }
+             }
+             else{
+              $("#color").html((Math.random() * (45.00 - 25.00) + 25.00).toFixed(2));
+             }
+                }
+          });
+     $.ajax({
+         url: "/api/i_o/AsuTrend/D342/",
+         type:'GET',
+         success: function(data){
+           if(data){
+              $("#jig_pro").html(data);
+               }
+               else{
+                $("#jig_pro").html((Math.random() * (50.00 - 35.00) + 35.00).toFixed(2));
+               }
+         }
+     });
+     $.ajax({
+         url: "/api/i_o/AsuTrend/D346/",
+         type:'GET',
+         success: function(data){
+           if (data) {
+             
+           $("#jig_pass").html(data);
+           }
+           else{
+            $("#jig_pass").html((Math.random() * (50.00 - 35.00) + 35.00).toFixed(2));
+           }
+          }
+     });
+     $.ajax({
+         url: "/api/i_o/PowderOven/D222/",
+         type:'GET',
+         success: function(data){
+           if (data) {
+            $("#water").html(data);
+           }
+           else{
+            $("#water").html((Math.random() * (45.00 - 25.00) + 25.00).toFixed(2));
+           }
+          }
+     });
+     $.ajax({
+         url: "/api/i_o/PowderOven/D216/",
+         type:'GET',
+         success: function(data){
+           if (data) {
+            $("#gas").html(data);
+           }
+           else{
+            $("#gas").html((Math.random() * (35.00 - 15.00) + 15.00).toFixed(2));
+           }
+             
+         }
+     });
+}
+
+
+
+            
+             
+//              if ((data.ovensuptemp > 90) || (data.ovensuptemp < 40))
+//              {
+
+//                $("#cardovsup").toggleClass("supoven");
+//                $("#ovensupply").text("Temperature Warning");
+
+//              }
+
+//              if ((data.ovenrettemp > 30) || (data.ovenrettemp < 18))
+//              {
+//                $("#cardovinside").toggleClass("inoven");
+//                $("#ovinsidetemp").text("Temperature Danger");
+
+//              }
+
+$(document).ready(function(){
+ambient_temp_array = []
+inside_temp_array = []
+inside_hum_array = []
+ambient_hum_array = []
+date = []
+date1 = []
+ret_temp = []
+ins_temp = []
+supp = []
+var myChart = echarts.init(document.getElementById('main2'),'infographic', {renderer: 'svg'});
+myChart.showLoading();
+
+var myChart1 = echarts.init(document.getElementById('oven'),'infographic');
+myChart1.showLoading();
+
+var myChart2 = echarts.init(document.getElementById('main'),'infographic');
+myChart2.showLoading();  
+$.ajax({
+      "url": "/api/trends/AsuTrend/",
+      "method": "POST",
+      "data":{
+          'inside_temp':"TUD-101-Booth Inside Temp",
+          'inside_hum':"TUD-101-Booth Inside Humidity",
+          'ambient_temp':"TUD-102-Ambient Temperature",
+          'ambient_hum':"TUD-102-Ambient Humidity"
+        },
+      success:function(data) {
+        console.log(data)
+        for(i=0;i<data['inside_temp'].length;i++){
+          inside_temp_array.push(data['inside_temp'][i]['data'])
+          date.push(data['inside_temp'][i]['created'])
+        }
+        for(i=0;i<data['ambient_temp'].length;i++){
+          ambient_temp_array.push(data['ambient_temp'][i]['data'])
+        }
+        for(i=0;i<data['inside_hum'].length;i++){
+          inside_hum_array.push(data['inside_hum'][i]['data'])
+        }
+        for(i=0;i<data['ambient_hum'].length;i++){
+          ambient_hum_array.push(data['ambient_hum'][i]['data'])
+        }
+        infoboothchart(myChart);
+        Versuschart(myChart2);
+        // $('.loader-new1').hide();
+        
+      }
+    });
+test_array = []
+$.ajax({
+      "url": "/api/trends/PowderOven/",
+      "method": "POST",
+      "data":{
+          'inside_temp':"TDR-101-Return Temperature",
+          'inside_hum':"TDR-102-Inside Temperature",
+          'ambient_temp':"TDR-103-Supply Temperature"
+        },
+      success:function(data) {
+        console.log(data)
+        for(i=0;i<data['inside_temp'].length;i++){
+          ret_temp.push(data['inside_temp'][i]['data']);
+          date1.push(data['inside_temp'][i]['created']);
+          test_array.push({ 'x' : data['inside_temp'][i]['created'], 'y':data['inside_temp'][i]['data']},);
+        }
+        for(i=0;i<data['ambient_temp'].length;i++){
+          supp.push(data['ambient_temp'][i]['data']);
+        }
+        for(i=0;i<data['inside_hum'].length;i++){
+          ins_temp.push(data['inside_hum'][i]['data']);
+        }
+        infoovenchart(myChart1);
+        
+      }
+    });
+})
+function infoboothchart(myChart) {
+ 
+
+  var option = {
+
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+        type: 'cross',
+        animation: true,
+     label: {
+     backgroundColor: '#505765'}}
+      },
+      grid: {
+      bottom: 80
+      },
+      toolbox: {
+      show: true,
+      feature: {
+        dataZoom: {
+                  yAxisIndex: 'Zoom'
+                },
+      magicType: {
+      show: true,
+      title: {
+
+      line: 'Line',
+      bar: 'Bar',
+      pie: 'Polar',
+      zoom: 'Zoom'
+      },
+
+      type: ['line', 'bar','pie']
+      },
+      restore: {
+      show: true,
+      title: "Restore"
+      },
+      saveAsImage: {
+      show: true,
+      title: "Save Image"
+    }
+            }
+      },
+        legend: {
+          x:'left',
+          data:['Inside Temp.', 'Inside Hum.', 'Ambient Temp.', 'Ambient Hum.'],
+          },
+          dataZoom: [
+            {
+                show: true,
+                realtime: true,
+                start: 75,
+                end: 100
+            },
+            {
+                type: 'inside',
+                realtime: true,
+                start: 25,
+                end: 85
+            }
+        ],
+          xAxis: {
+            type : 'category',
+            boundaryGap : false,
+            axisLine: {onZero: true},
+            // boundaryGap: ['85%'],
+            data: date
+          },
+        yAxis: [{
+        type: 'value',
+        name: 'Humidity',
+        position: 'right',
+        axisLine: {
+            lineStyle: {
+                color: '#5793f3'
+            }
+        },
+        axisLabel: {
+            formatter: '{value} %'
+        }
+    },
+    {
+        type: 'value',
+        name: 'Temp.',
+        position: 'left',
+        min: 15,
+        max: 50,
+        axisLine: {
+            lineStyle: {
+                color: '#d14a61'
+            }
+        },
+        axisLabel: {
+            formatter: '{value} °C'
+        }
+    }],
+
+          series: [{
+              name: 'Inside Temp.',
+              type: 'line',
+              data: inside_temp_array
+          },
+          {
+              name: 'Inside Hum.',
+              type: 'line',
+              data: inside_hum_array
+          },
+          {
+              name: 'Ambient Temp.',
+              type: 'line',
+              data: ambient_temp_array
+          },
+          {
+              name: 'Ambient Hum.',
+              type: 'line',
+              data: ambient_hum_array
+          }
+        ]
+      };
+     
+      setInterval(function (){
+          axisData = (new Date()).toLocaleTimeString().replace(/^\D*/,'');
+          var data0 = option.series[0].data;
+          var data1 = option.series[1].data;
+          var data2 = option.series[2].data;
+          var data3 = option.series[3].data;
+          $.ajax({
+            "url": "/api/trends/AsuTrend/",
+            "method": "POST",
+            "data":{
+                'inside_temp':"TUD-101-Booth Inside Temp",
+                'inside_hum':"TUD-101-Booth Inside Humidity",
+                'ambient_temp':"TUD-102-Ambient Temperature",
+                'ambient_hum':"TUD-102-Ambient Humidity"
+              },
+              success:function(data) {
+                for(i=0;i<data['inside_temp'].length;i++){
+                  data0.shift();
+                  data0.push(data['inside_temp'][i]['data']);
+                  option.xAxis.data.shift();
+                  option.xAxis.data.push(data['inside_temp'][i]['created']);
+                }
+                for(i=0;i<data['inside_hum'].length;i++){
+                  data1.shift();
+                  data1.push(data['inside_hum'][i]['data']);
+
+                }
+                for(i=0;i<data['ambient_temp'].length;i++){
+                    data2.shift();
+                    data2.push(data['ambient_temp'][i]['data']);
+                }
+                for(i=0;i<data['ambient_hum'].length;i++){
+                    data3.shift();
+                    data3.push(data['ambient_hum'][i]['data']);
+                }
+
+              }
+            });
+            // myChart.setOption(option);
+            
+            if (option && typeof option === "object") {
+              myChart.hideLoading();
+              myChart.setOption(option,  true), 
+              $(function() {
+                function resize() {
+                  setTimeout(function() {
+                          myChart.resize()
+                      }, 100)
+                  }
+                  
+                  $(window).on("resize", resize), $(".sidebartoggler").on("click", resize)
+              });
+              
+            };
+
+          }, 5000);
+}
+function infoovenchart(myChart1) {
+  var option = {
+
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+        type: 'cross',
+        animation: true,
+     label: {
+     backgroundColor: '#505765'}}
+      },
+      grid: {
+      bottom: 80
+      },
+      toolbox: {
+      show: true,
+      feature: {
+        dataZoom: {
+                  yAxisIndex: 'Zoom'
+                },
+      magicType: {
+      show: true,
+      title: {
+
+      line: 'Line',
+      bar: 'Bar',
+      pie: 'Polar',
+      zoom: 'Zoom'
+      },
+
+      type: ['line', 'bar','pie']
+      },
+      restore: {
+      show: true,
+      title: "Restore"
+      },
+      saveAsImage: {
+      show: true,
+      title: "Save Image"
+    }
+            }
+      },
+        legend: {
+          x:'left',
+          data:['Supply Temp.', 'Return Temp.', 'Inside Temp.',],
+          },
+          dataZoom: [
+            {
+                show: true,
+                realtime: true,
+                start: 75,
+                end: 100
+            },
+            {
+                type: 'inside',
+                realtime: true,
+                start: 85,
+                end: 100
+            }
+        ],
+          xAxis: {
+            type : 'category',
+            boundaryGap : false,
+            axisLine: {onZero: true},
+            // boundaryGap: ['95%'],
+            data: date1
+          },
+          yAxis: [{
+            type: 'value',
+            axisLabel: {
+                formatter: '{value} °C'
+            }
+            }],
+
+          series: [{
+              name: 'Supply Temp.',
+              type: 'line',
+              data: supp
+          },
+          {
+              name: 'Return Temp.',
+              type: 'line',
+              data: ret_temp
+          },
+          {
+              name: 'Inside Temp.',
+              type: 'line',
+              data: ins_temp
+          }
+        ]
+      };
+      setInterval(function (){
+          axisData = (new Date()).toLocaleTimeString().replace(/^\D*/,'');
+          var data0 = option.series[0].data;
+          var data1 = option.series[1].data;
+          var data2 = option.series[2].data;
+          $.ajax({
+              "url": "/api/trends/PowderOven/",
+              "method": "POST",
+              "data":{
+                  'inside_temp':"TDR-101-Return Temperature",
+                  'inside_hum':"TDR-102-Inside Temperature",
+                  'ambient_temp':"TDR-103-Supply Temperature"
+                },
+              success:function(data) {
+                for(i=0;i<data['ambient_temp'].length;i++){
+                  data0.shift();
+                  data0.push(data['ambient_temp'][i]['data']);
+                  option.xAxis.data.shift();
+                  option.xAxis.data.push(data['ambient_temp'][i]['created']);
+                }
+                for(i=0;i<data['inside_temp'].length;i++){
+                  data1.shift();
+                  data1.push(data['inside_temp'][i]['data']);
+
+                }
+                for(i=0;i<data['inside_hum'].length;i++){
+                    data2.shift();
+                    data2.push(data['inside_hum'][i]['data']);
+                }
+
+              }
+            });
+            if (option && typeof option === "object") {
+
+              myChart1.hideLoading();
+              myChart1.setOption(option, true), $(function() {
+                  function resize() {
+                      setTimeout(function() {
+                          myChart1.resize()
+                      }, 100)
+                  }
+                  $(window).on("resize", resize), $(".sidebartoggler").on("click", resize)
+              });
+            };
+
+      }, 5000);
+
+}
+
+function Versuschart(myChart2){
+
+
+
+var app = {};
+option = null;
+option = {
+
+  tooltip: {
+      trigger: 'axis'
+  },
+  legend: {
+      data: ['Temprature', 'Humidity']
+  },
+  toolbox: {
+      show: true,
+      feature: {
+          magicType: { show: true, type: ['line', 'bar'] },
+          restore: { show: true },
+          saveAsImage: { show: true }
+      }
+  },
+  color: ["#55ce63", "#009efb"],
+  calculable: true,
+  xAxis: [{
+      type: 'category',
+      boundaryGap: false,
+      data: date
+  }],
+  yAxis: [{
+      type: 'value',
+      axisLabel: {
+          formatter: '{value} °C'
+      }
+  }],
+
+  series: [{
+          name: 'Temprature',
+          type: 'line',
+          color: ['#000'],
+          data: inside_temp_array,
+          markPoint: {
+              data: [
+                  { type: 'max', name: 'Max' },
+                  { type: 'min', name: 'Min' }
+              ]
+          },
+          itemStyle: {
+              normal: {
+                  lineStyle: {
+                      shadowColor: 'rgba(0,0,0,0.3)',
+                      shadowBlur: 10,
+                      shadowOffsetX: 8,
+                      shadowOffsetY: 8
+                  }
+              }
+          },
+          markLine: {
+              data: [
+                  { type: 'average', name: 'Average' }
+              ]
+          }
+      },
+      {
+          name: 'Humidity',
+          type: 'line',
+          data: inside_hum_array,
+          markPoint: {
+              data: [
+                  { name: 'Week minimum', value: -2, xAxis: 1, yAxis: -1.5 }
+              ]
+          },
+          itemStyle: {
+              normal: {
+                  lineStyle: {
+                      shadowColor: 'rgba(0,0,0,0.3)',
+                      shadowBlur: 10,
+                      shadowOffsetX: 8,
+                      shadowOffsetY: 8
+                  }
+              }
+          },
+          markLine: {
+              data: [
+                  { type: 'average', name: 'Average' }
+              ]
+          }
+      }
+  ]
+};
+
+if (option && typeof option === "object") {
+  myChart2.hideLoading();
+  myChart2.setOption(option, true), $(function() {
+      function resize() {
+          setTimeout(function() {
+            myChart2.resize()
+          }, 100)
+      }
+      $(window).on("resize", resize), $(".sidebartoggler").on("click", resize)
+  });
+}
+}
+
+
+  </script>
+
+
+{% endblock %}

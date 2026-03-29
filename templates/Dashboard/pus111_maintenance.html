@@ -1,0 +1,147 @@
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% block body_block %}
+
+<link rel="stylesheet" href="{% static "scada_css/pump_css/vib.css" %}"/>
+<script src="{% static "js/paper.js"%}"></script>
+<script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+<script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+<!-- <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css"> -->
+<link rel="stylesheet" href="{% static "vendor/DataTables/datatables.css" %}"/>
+<link rel="stylesheet" href="{% static "tables/tables.css" %}"/>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
+
+
+<h2 class="text-center">PUS_111 Maintenance History Data</h2>
+
+
+<table class="table" >
+  <thead class="thead-dark">
+    <tr>
+      <th class="text-center" scope="col">MAINTENANCE ACTIVITIES</th>
+      <th class="text-center" scope="col">DAILY</th>
+      <th class="text-center" scope="col">WEEKLY</th>
+      <th class="text-center" scope="col">MONTHLY</th>
+      <th class="text-center" scope="col">YEARLY</th>
+      <th class="text-center" scope="col">DUE ON</th>
+      <th class="text-center" scope="col">LAST MAINTENANCE ON</th>
+      <th class="text-center" scope="col">LAST MAINTENANCE DETAIL</th>
+
+    </tr>
+  </thead>
+
+  <tbody>
+
+    <tr>
+
+      <td class="text-center"> <a href="/static/manuals/regreasing.pdf" target="_blank">Regreasing</a> </td>
+      <td class="text-center"> <input type="radio" name="daily" value="" > </td>
+      <td class="text-center"> <input type="radio" name="daily" value="w"> </td>
+      <td class="text-center"> <input type="radio" name="daily" value="m" checked> </td>
+      <td class="text-center"> <input type="radio" name="daily" value="y"> </td>
+      <td class="text-center">2018-10-23</td>
+      <td class="text-center">2018-08-21</td>
+      <td class="text-center">Refreased & maintentenace was done by Mr. XXXX</td>
+    </tr>
+
+    <tr>
+
+      <td class="text-center">Activity A</td>
+      <td class="text-center"> <input type="radio" name="A" value="" checked > </td>
+      <td class="text-center"> <input type="radio" name="A" value="w"> </td>
+      <td class="text-center"> <input type="radio" name="A" value="m" > </td>
+      <td class="text-center"> <input type="radio" name="A" value="y"> </td>
+      <td class="text-center">2018-09-23</td>
+      <td class="text-center">2018-09-21</td>
+      <td class="text-center">Activity B date & maintentenace was done by Mr. XXXX</td>
+    </tr>
+
+    <tr>
+
+      <td class="text-center">Activity B</td>
+      <td class="text-center"> <input type="radio" name="B" value=""  > </td>
+      <td class="text-center"> <input type="radio" name="B" value="w" checked> </td>
+      <td class="text-center"> <input type="radio" name="B" value="m" > </td>
+      <td class="text-center"> <input type="radio" name="B" value="y"> </td>
+      <td class="text-center">2018-09-23</td>
+      <td class="text-center">2018-09-16</td>
+      <td class="text-center">Activity B date & maintentenace was done by Mr. XXXX</td>
+    </tr>
+
+    <tr>
+
+      <td class="text-center">Activity C</td>
+      <td class="text-center"> <input type="radio" name="C" value=""  > </td>
+      <td class="text-center"> <input type="radio" name="C" value="w" > </td>
+      <td class="text-center"> <input type="radio" name="C" value="m" checked > </td>
+      <td class="text-center"> <input type="radio" name="C" value="y"> </td>
+      <td class="text-center">2018-10-23</td>
+      <td class="text-center">2018-08-21</td>
+      <td class="text-center">Activity C date & maintentenace was done by Mr. XXXX</td>
+    </tr>
+  </tbody>
+
+</table>
+
+
+<h3>  <a href="#">PUS_111</a></h3>
+
+
+
+
+
+
+
+
+
+
+            <footer class="main-footer">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-sm-6">
+                  <p>OpenSCADA &copy; 2018-2019</p>
+                </div>
+                <div class="col-sm-6 text-right">
+                  <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a></p>
+                  <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+                </div>
+              </div>
+            </div>
+          </footer>
+
+
+
+
+          <!-- JavaScript files-->
+
+          <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+          <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+          <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+          <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+          <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+          <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+          <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+          <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+          <script src="https://rawgit.com/beaver71/Chart.PieceLabel.js/master/build/Chart.PieceLabel.min.js"></script>
+
+
+
+          <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+          <!-- <script src="{% static "js/charts-home.js"%}"></script> -->
+          <!-- <script src="{% static "js/paper.js"%}"></script>
+          <script src="{% static "js/equipchart.js"%}"></script>
+          <script src="{% static "js/slider.js"%}"></script> -->
+
+          <script src="{% static "vendor/DataTables/datatables.js"%}"></script>
+          <!-- <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script> -->
+          <script src="{% static "js/tables.js"%}"></script>
+          <!-- Main File-->
+          <script src="{% static "js/front.js"%}"></script>
+
+
+
+
+
+
+
+        {% endblock %}

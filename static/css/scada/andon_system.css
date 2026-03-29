@@ -1,0 +1,104 @@
+
+
+@media screen and (min-width: 1240px) {
+    svg#svg8 {
+        position: absolute;
+        width: 100%!important;
+        left: 0px;
+        top: 0px;
+        /* height:0px!important; */
+       } 
+}
+
+
+
+.red {
+    animation-name: flashing;
+    animation-duration: 0.7s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+   }
+   @keyframes flashing {
+   0% {
+    fill:red;
+   }
+   
+   50% {
+    fill: white;
+   }
+   
+   100% {
+    fill: red	;
+   
+   }
+   }
+   
+
+   .white {
+    animation-name: flashingwhite;
+    animation-duration: 0.7s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+   }
+   @keyframes flashingwhite {
+   0% {
+    fill:white;
+   }
+   
+   50% {
+    fill: grey;
+   }
+   
+   100% {
+    fill: white	;
+   
+   }
+   }   
+
+
+   .yellow {
+    animation-name: flashingyellow;
+    animation-duration: 0.7s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+   }
+   @keyframes flashingyellow {
+   0% {
+    fill:yellow;
+   }
+   
+   50% {
+    fill: white;
+   }
+   
+   100% {
+    fill: yellow;
+   
+   }
+   }   
+   
+   .orange {
+    animation-name: flashingorange;
+    animation-duration: 0.7s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+   }
+   @keyframes flashingorange {
+   0% {
+    fill:orange;
+   }
+   
+   50% {
+    fill: white;
+   }
+   
+   100% {
+    fill: orange;
+   
+   }
+   }   
+     
+.reset {
+
+    fill: #ccc;
+}

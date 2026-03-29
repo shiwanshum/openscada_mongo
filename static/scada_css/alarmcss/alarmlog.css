@@ -1,0 +1,17 @@
+.reject { opacity: 0.2 }
+.fault { background-color: #ff0000; }
+.fault { color: #ffffff; }
+.warning { background-color: #FF7F50; }
+.warning { color: #000000; }
+.info { background-color: #33D1FF; }
+.info { color: #000000; }
+
+.ack{ cursor: pointer;}
+.general{ background-color: #FCF6BD; }
+
+/* .applied { background-color: #F2CDBF; }
+.reviewed { background-color: #fdffd7; }
+.screen { background-color: #d7e0ff; } */
+.btn-color{
+  background-color: #59575a; 
+}

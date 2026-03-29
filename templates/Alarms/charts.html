@@ -1,0 +1,348 @@
+{% extends "Dashboard/base.html"%}
+{% load widget_tweaks %}
+{% load static %}
+{% block body_block %}
+<link rel="stylesheet" href="{% static "scada_css\alarmcss\charts.css" %}">
+<script src="{% static "js/paper.js" %}"></script>
+<script src="{% static "vendor/jquery/jquery.min.js"%}"></script>
+<script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+<!-- <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.css"> -->
+<link rel="stylesheet" href="{% static "vendor/DataTables/datatables.css" %}"/>
+<link rel="stylesheet" href="{% static "tables/tables.css" %}"/>
+<link rel="stylesheet" href="{% static "scada_css/alarmcss/alarm.css" %}"/>
+<link rel="stylesheet" href="{% static "scada_css\alarmcss\charts.css" %}"/>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script>
+<script src="{%static "js/echarts.min.js"%}"></script>
+<script src="{% static "js/p_alarm.js"%}"></script>
+
+<style media="screen">
+  #myTable_filter label{
+    float: right;
+  }
+  #myTable_paginate{
+    float: right;
+  }
+</style>
+<div class="container" style="max-width:100%;">
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card bar-chart-example">
+      <div class="card-header d-flex align-items-center">
+        <h4>Priority Counts Chart</h4>
+
+      </div>
+      <div class="card-body">
+        <canvas id="main" width="800" height="600"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card bar-chart-example">
+      <div class="card-header d-flex align-items-center">
+       <h4>Priorty base Alarm table</h4>
+
+        </div>
+        <div class="card-body p-table">
+
+          {%  if p_alarms_table  %}
+           <table class="table" id="p_alarm_table" style="width:100%;">
+             <thead class="thead-dark">
+               <tr>
+
+                 <th class="text-center all" scope="col"> ID</th>
+
+                 <th class="text-center all" scope="col">ZONE</th>
+                 <th class="text-center all" scope="col">I/O ADD</th>
+                 <th class="text-center all" scope="col">ALARM TEXT</th>
+                 <th class="text-center all" scope="col">TIME</th>
+
+                 <th class="text-center all" scope="col">PRIORITY</th>
+
+                </tr>
+             </thead>
+
+             <tbody>
+           {% for d in p_alarms_table %}
+             <tr>
+
+                 <td  class="text-center" >{{d.id}}</td>
+                 <td  class="text-center" >{{d.zone}}</td>
+                 <td  class="text-center" >{{d.i_o}}</td>
+                 <td  class="text-center" >{{d.name}}</td>
+                 <td  class="text-center" >{{d.starttime|date:'d-m-Y h:m:s' }}</td>
+
+                 <td  class="text-center" >{{d.priority}}</td>
+                </tr>
+
+
+
+
+
+           {% endfor %}
+             </tbody>
+
+           </table>
+   {% endif %}
+
+
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <footer class="main-footer">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-sm-6">
+                  <p>OpenSCADA &copy; 2018-2019</p>
+                </div>
+                <div class="col-sm-6 text-right">
+                  <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a>&nbsp;&nbsp; <span style="color:#33b35a;"> 顧客 第一 Customer first</span></p>
+                  <!-- <span id="customer">顧客 第一<i>Customer first </i> </span>  -->
+                  <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+                </div>
+              </div>
+            </div>
+          </footer>
+
+
+
+
+          <!-- JavaScript files-->
+          <script src="{%static "js/echarts.min.js"%}"></script>
+          <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/95368/infographic.js"></script>
+          <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+          <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+          <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+          <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+          <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+          <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+          <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+          <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+
+
+
+
+          <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+          <!-- <script src="{% static "js/charts-home.js"%}"></script> -->
+          <!-- <script src="{% static "js/paper.js"%}"></script>
+          <script src="{% static "js/equipchart.js"%}"></script>
+          <script src="{% static "js/slider.js"%}"></script> -->
+
+          <script src="{% static "vendor/DataTables/datatables.js"%}"></script>
+          <!-- <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.js"></script> -->
+          <script src="{% static "js/alarm.js"%}"></script>
+          <!-- Main File-->
+          <script src="{% static "js/front.js"%}"></script>
+          <script src="{% static "js/p_alarm.js"%}"></script>
+
+          <script type="text/javascript">
+                          $('#p_alarm_table').DataTable({
+                            // dom: 'Bfrtip',
+                            // "language" : {
+                            //   "processing" : '<span style="width:100%;"><img src="http://www.snacklocal.com/images/ajaxload.gif"></span>'
+                            // },
+               dom: 'Bfrtip',
+               buttons: [{"extend": 'pdf', "text":'PDF     <i class="fa fa-download" aria-hidden="true"></i>',"className": 'btn btn-default dt_pdf_button'},
+                         {"extend": 'colvis', "text":'Column Visiblity',"className": 'btn btn-default '},
+                         {"extend": 'print', "text":'PRINT   <i class="fa fa-print" aria-hidden="true"></i>',"className": 'btn btn-default dt_print_btn'},
+                         {"extend": 'pageLength',"className": 'btn btn-default dt_print_btn'},
+
+
+
+                   // 'colvis',
+                 // 'excel',
+                   // 'C'
+               ],
+                         responsive:true,
+                        "fnRowCallback": function( nRow, aData, iDisplayIndex, iDisplayIndexFull ) {
+                              if ( aData[5] == "P1" )
+                               {
+                                   $('td', nRow).addClass('fault');
+                               }
+                               else if ( aData[5] == "P2" )
+                               {
+                                 $('td', nRow).addClass('warning');
+                               }
+                               else if ( aData[5] == "P3" )
+                              {
+                                 $('td', nRow).addClass('info');
+                             }
+                           }
+                       });
+
+
+
+
+
+
+          </script>
+          <script type="text/javascript">
+
+       // based on prepared DOM, initialize echarts instance
+       var myChart = echarts.init(document.getElementById('main'),'infographic');
+
+       // specify chart configuration item and data
+       var option = {
+           // title: {
+           //     text: 'PRIORITY Based Alarms'
+           // },
+           toolbox: {
+             show: true,
+             feature: {
+               dataZoom: {
+                       yAxisIndex: 'Zoom'
+                     },
+                magicType: {
+                  show: true,
+                title: {
+                    line: 'Line',
+                    bar: 'Bar',
+                    pie: 'Polar',
+                    },
+                type: ['line', 'bar']
+                },
+                restore: {
+                  show: true,
+                  title: "Restore"
+                },
+                saveAsImage: {
+                    show: true,
+                    title: "Save Image"
+                    }
+                  }
+                },
+                tooltip: {
+                trigger: 'axis',
+
+
+
+                     },
+           legend: {
+
+               data:['Today', 'Yesterday', 'Last Week', 'Last Month'],
+
+           },
+
+           xAxis: {
+                type: 'category',
+               data: ["P1","P2","P3","P4"]
+               // data: [{% for data in process_yesterday%}"{{data.priority}}", {% endfor%}]
+
+           },
+           yAxis: {},
+           series: [
+             {
+               name: 'Today',
+               type: 'bar',
+               step: 'start',
+               data: [{% for data in process_today%}{{data.priority__count}}, {% endfor%}],
+               label: {
+               normal: {
+                   show: true,
+                   position: 'top'
+               }
+           },
+
+             },
+             {
+               name: 'Yesterday',
+               type: 'bar',
+               step: 'start',
+               data: [{% for data in process_yesterday%}{{data.priority__count}}, {% endfor%}],
+               label: {
+               normal: {
+                   show: true,
+                   position: 'top'
+               }
+           },
+
+             },
+             {
+               name: 'Last Week',
+               type: 'bar',
+               step: 'start',
+               data: [{% for data in process_last_week%}{{data.priority__count}}, {% endfor%}],
+               label: {
+               normal: {
+                   show: true,
+                   position: 'top'
+               }
+           },
+             },
+             {
+               name: 'Last Month',
+               type: 'bar',
+               step: 'start',
+               data: [{% for data in process_last_month%}{{data.priority__count}}, {% endfor%}],
+               label: {
+               normal: {
+                   show: true,
+                   position: 'top'
+               }
+           },
+
+             },
+         ],
+         animationEasing: 'elasticOut',
+ animationDelayUpdate: function (idx) {
+     return idx * 1;
+ }
+       };
+
+       // use configuration item and data specified to show chart
+       myChart.setOption(option);
+       // myChart.on('legendselectchanged', function (param){
+       //   name = param.name;
+       //   if(name == "Last Week")
+       //   {
+       //     // alert("process_last_week selected");
+       //     param.selected['Yesterday'] =false;
+       //     param.selected['Last Month'] =false;
+       //
+       //   }
+       //   else if(name == "Last Month")
+       //   {
+       //     // alert("process_last_week selected");
+       //     param.selected['Yesterday'] =false;
+       //     param.selected['Last Week'] =false;
+       //
+       //   }
+       //   else
+       //   {
+       //     // alert("process_last_week selected");
+       //     param.selected['Yesterday'] =false;
+       //     param.selected['Last Month'] =false;
+       //
+       //   }
+       //          });
+              //   myChart.on('click', function (param){
+              //     var name=param.name;
+              //        if(name=="P1"){
+              //            window.location ="/alarminsert/";
+              //        }else if(name=="P2"){
+              //            window.location.href="/";
+              //        }else if(name=="P3"){
+              //            window.location.href="/";
+              //        }
+              // });
+                // myChart.on('click',eConsole);
+
+
+       </script>
+
+
+
+
+
+
+{% endblock %}

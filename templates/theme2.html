@@ -1,0 +1,527 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% load compress %}
+{% block body_block %}
+<link href="/static/oscda/assets/plugins/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css" />
+<link href="/static/oscda/assets/plugins/bootstrap-select/bootstrap-select.min.css" rel="stylesheet" />
+<link href="/static/oscda/assets/plugins/bootstrap-touchspin/dist/jquery.bootstrap-touchspin.min.css" rel="stylesheet" />
+<link href="/static/oscda/assets/plugins/multiselect/css/multi-select.css" rel="stylesheet" type="text/css" />
+      <div class="page-titles" style="text-align:center; font-size:20px;">
+        
+        <!-- <div class="col-md-6 col-6 align-self-center" style="margin-bottom:2%; margin-left:36%; ">TAIKISHA PUNE WET-PAINT BOTH SHOP</div> -->
+
+        </div>
+
+
+
+<br>
+<style>
+.default_height{
+    height:500px
+}
+.right_hidden_div .select2-container--default.select2-container--focus .select2-selection--multiple {
+    border: solid #ced4da 1px !important;
+}
+</style>
+<div id="container">
+
+<div style="display: none" class="graphs"></div>
+<ul style="display: none" class="fac_id"></ul>
+<div style="display: none" class="pie_id"></div>
+<div class="row">
+    <!-- Column -->
+   
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-4 col-xl-4">
+      <div class="card" id="pie_chart_1">
+          <div class="card-body" style="position:relative!important; z-index:0!important;">
+             
+                <!-- <div  style="width:100%; height:230px;text-align: center;"> <i class="themes fa fa-plus"  style="margin: 80px 0;"></i></div> -->
+          </div>
+      </div>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-4 col-xl-4">
+      <div class="card" id="pie_chart_2">
+          <div class="card-body" style="position:relative!important; z-index:0!important;">
+              
+            <!-- <div  style="width:100%; height:230px;text-align: center;"> <i class="themes fa fa-plus"  style="margin: 80px 0;"></i></div> -->
+          </div>
+      </div>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-4 col-xl-4">
+      <div class="card" id="pie_chart_3">
+          <div class="card-body" style="position:relative!important; z-index:0!important;">
+             
+            <!-- <div  style="width:100%; height:230px;text-align: center;"> <i class="themes fa fa-plus"  style="margin: 80px 0;"></i></div> -->
+          </div>
+      </div>
+    </div>
+    <div class="col-lg-12">
+        <div class="card grey box_click1" id="graph3">
+            <div class="card-body">
+               
+                <div style="width:100%; height:400px;text-align: center;"> <i class="themes fa fa-plus" style="margin: 155px 0px;"></i></div>
+            </div>
+        </div>
+    </div>
+   </div>
+      <div class="row">
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+
+                <div class="card card-body grey  box_click" id="carddanger" style="z-index:0!important;position:relative!important;  min-height:135px" data-toggle="modal" data-target="#myModal">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 p-l-0 align-self-center text-center">
+                            <i class="themes fa fa-plus"></i>
+                           </div>
+                      
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body grey  box_click" id="card_warn"   style="z-index:0!important;position:relative!important; min-height:135px;">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                          <i class="themes fa fa-plus" ></i>
+                         </div>
+
+
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body grey  box_click" id="third_card"  style="z-index:0!important;position:relative!important; min-height:135px;">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                          <i class="themes fa fa-plus" ></i>
+                         </div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body grey  box_click" id="fourth_card"  style="z-index:0!important;position:relative!important; min-height:135px">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                          <i class="themes fa fa-plus" ></i>
+                           </div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body grey  box_click" id="cardovsup"  style="z-index:0!important;position:relative!important; min-height:135px">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                          <i class="themes fa fa-plus"></i>
+                          </div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body grey box_click" id="cardovinside"  style="z-index:0!important;position:relative!important; min-height:135px">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                          <i class="themes fa fa-plus" ></i>
+                          </div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+      <div class="row">
+
+            <div class="col-xs-6 col-sm-6">
+              <div class="card grey box_click1" id="graph1" >
+                  <div class="card-body">
+                     
+                     
+                      <!-- <div class="preloader" id="loading">
+                          <svg class="circular" viewBox="25 25 50 50">
+                              <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10" /> </svg>
+                      </div> -->
+                      <div style="width:100%;text-align:center;">
+                        <i class="themes fa fa-plus"  style="margin: 150px 0;" ></i>
+                      </div>
+                  </div>
+              </div>
+            </div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6" >
+                <div class="card grey box_click1" id="graph2">
+                    <div class="card-body">
+                        
+                        <div style="width:100%;text-align:center;">
+                          <i class="themes fa fa-plus"  style="margin: 150px 0;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+  
+</div>
+           
+            <div class="right_hidden_div  ui-widget-content" style="display: none;">
+              <span class="closed">x</span>
+              <div class="col-md-12 pl-0 pr-0">
+              <h2 class="text-center" style="background: #27c6da;font-size: 25px;color: #fff;font-weight: bold;padding: 5px 0;margin-bottom:20px"> Customize Your Layout</h2>
+              </div>
+              <div class="row" style="margin:0">
+              <div class="col-md-3">
+              <h4 style="font-size:16px;color:#000">Select Project</h4>
+              <select class="form-control" id="pro_right_name">
+                <option></option>
+                {% for pro in project  %}
+               
+                <option>{{ pro.project_name }}</option>
+                {% endfor %}
+
+              </select>
+              </div>
+              <div class="col-md-3">
+                <h4 style="font-size:16px;color:#000">Select Facility</h4>
+              <select id="fac_right_name" class="form-control">
+
+              </select>
+              </div>
+              <div class="col-md-6">
+                <h4 style="font-size:16px;color:#000">Select Facility Tag</h4>
+              <select id="eqtab"  class="js-example-basic-multiple oyehoye"  multiple="multiple" >
+             </select>
+             </div>
+         
+           </div>
+            </div>
+      
+           <button class="btn btn-success" onclick="render_html()">Apply</button>
+            <script src="/static/oscda/assets/plugins/echarts/echarts-all.js"></script>
+            <script src="{%static "js/echarts.min.js"%}"></script>
+
+<script src="/static/oscda/assets/plugins/jquery/jquery.min.js"></script>
+<script src="/static/oscda/assets/plugins/select2/dist/js/select2.full.min.js" type="text/javascript"></script>
+<script>
+  $(".js-example-basic-multiple").select2({
+    tags: true,
+    maximumSelectionLength: 5
+    
+})
+
+                    
+
+</script>
+
+            <script>
+            
+                     $('#pro_right_name').change(function() {
+                    
+                        $("#fac_right_name").empty()
+                        var proj_name = $("#pro_right_name").val();
+                        $.ajax({
+                          url:"/get_fac/" +proj_name+"/",
+                          type: 'GET',
+                          success:function (result) {
+                              for(var i=0;i<result.length;i++){
+                                  $('#fac_right_name').append('<option value="'+result[i].facility_name+'">'+result[i].facility_name+'</option>')
+          }
+                   
+                  },
+              });
+            });
+                 $('#fac_right_name').change(function(){
+                      $("#eqtab").empty()
+                      
+                        var fac_name = $("#fac_right_name").val();
+                        $.ajax({
+                          url:"/qr/maint/get_eq_tags/" +fac_name+"/",
+                          type: 'GET',
+                          success:function (result) {
+                          
+                          for(var i=0;i<result.length;i++){
+                            $('#eqtab').append('<option value="'+result[i].tag_address+'">'+result[i].tag_description+'</option>')
+                            
+          }
+
+                   
+                  },
+              });
+            });
+      
+                $(".box_click").click(function(e){
+                    var bts= $(this).attr('id')
+                    var class_name = $(this).attr('class', ""+bts+ " card card-body topbar text-center box_click")               
+                    $("#eqtab").empty()
+                    $('.right_hidden_div').attr("id", "grey"+bts+"").show(500)
+                  
+                    $('#eqtab').change(function(){
+                        //console.log(class_name)
+                      var equip_val=  $(this).val()
+                      var equip_desc=  $('#eqtab :selected').text()
+                      $('.right_hidden_div').attr("id", "grey"+bts+"").hide(500)
+                    change_id(equip_val, bts, equip_desc)
+          
+        });
+        function change_id(equip_val, bts, equip_desc, proj_name){
+                var proj_name_val=$('#pro_right_name :selected').text()
+            var bng = $('#'+bts).attr("id",  equip_val)
+            // console.log(bng)
+            var fac_id_grab = $(bng).attr("id")
+            $(bng).html('<h2 class="font-light m-b-0" style="color:rgba(255, 255, 255, 255)!important;"> <span id="kwh">'+equip_val+'</span></h2><h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"> '+equip_desc+'</h6>')
+            $('.fac_id').append('<li id="ids=TIPS.'+proj_name_val+'.'+fac_id_grab+'"></li>')
+            $('.grab_id').append('<li id="'+fac_id_grab+'"></li>')
+        }
+               });
+            
+                       $(".box_click1").click(function(){
+                  
+                            var bts= $(this).attr('id')
+                            
+                            var class_name = $(this).attr('class', ""+bts+ " card card-body text-center default_height box_click1")               
+                            $("#eqtab").empty()
+                           $('.right_hidden_div').attr("id", "grey"+bts+"").show(500)
+                           $('#eqtab').off('change').on('change', function() {
+                                 var equip_val=  $(this).val()
+                                 var equip_desc=  $('#eqtab :selected').hide(500)
+                                 change_id1(equip_val, class_name, equip_desc)
+                           });
+       
+               });
+               function change_id1(equip_val, class_name, equip_desc, proj_name){
+              
+                  var proj_name_val=$('#pro_right_name :selected').text()
+                  var bng = $(class_name).attr("id",  equip_val)
+               
+                    var fac_id_grab = $(bng).attr("id")
+                   
+                    $(bng).html('<h5 class="font-light m-b-0" style="color#000 !important;"> <span id="kwh">'+equip_val+'</span></h5><h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"> '+equip_desc+'</h6>')
+                   // $('.fac_id').append('<li id="ids=TIPS.'+proj_name_val+'.'+fac_id_grab+'"></li>')
+                }
+$( document ).ready(function() {
+    gas_consumption = "ids=TIPS.SML_OVEN.TAG_DATA.OEE_BFL_111_D8142_MONTHLY&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_BFP_101_D8142_MONTHLY&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_BFP_101_D8142_MONTHLY&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_BFP_101_D8142_MONTHLY"
+    water_consumption = "ids=TIPS.SML_ED.TAG_DATA.EEE_PUS_311_D8020_PV"
+    energy_consumption = "ids=TIPS.SML_OVEN.TAG_DATA.OEE_UTI_111_D8124_KWH&ids=TIPS.SML_ED.TAG_DATA.EEE_UTI_111_D8134_KWH&ids=TIPS.SML_PRETREATMENT.TAG_DATA.PXE_UTI_111_D8114_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.BTT_UTI_111_D8016_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.ATT_UTI_111_D8416_KWH&ids=TIPS.TCL_BOOTH.TAG_DATA.STT_UTI_111_D8616_KWH&ids=TIPS.TCL_OVEN.TAG_DATA.OTT_UTI_111_D8124_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.BTC_UTI_111_D8016_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.AXC_UTI_111_D8416_KWH&ids=TIPS.CL_BOOTH.TAG_DATA.SSC_UTI_111_D8616_KWH&ids=TIPS.CL_PRETREATMENT.TAG_DATA.PXC_UTI_111_D8114_KWH&ids=TIPS.CL_DRY_OFF_OVEN.TAG_DATA.OPC_UTI_111_D8122_KWH&ids=TIPS.CL_TOP_COAT_OVEN.TAG_DATA.OTC_UTI_111_D8124_KWH"
+    $.ajax({
+            url:"https://192.168.1.253:39320/iotgateway/read/?"+gas_consumption,
+            type: 'GET',
+            success:function (result) {
+                    data = []
+                    data_legends = ['PLC-OVEN', 'PLB-OVEN', 'PLA-DRY-OVEN', 'PLA-TOP-COAT-OVEN']      
+            // for (i=0, i < result.length, i++) {
+             data.append({value: 335, name: 'PLC-OVEN'},
+             {value: 335, name: 'PLB-OVEN'},
+             {value: 335, name: 'PLA-DRY-OVEN'},
+             {value: 335, name: 'PLA-TOP-COAT-OVEN'})
+             drawPieChart('pie_chart_1', data, data_legends)
+            // }
+
+                   
+                  },
+              });
+    $.ajax({
+            url:"https://192.168.1.253:39320/iotgateway/read/?"+energy_consumption,
+            type: 'GET',
+            success:function (result) {
+                    data = []
+                    data_legends = ['PLC-OVEN','PLC-ED', 'PLC-PT','PLB-BOOTH', 'PLB-ASU', 'PLB-WRS','PLB-OVEN', 'PLA-BOOTH', 'PLA-ASU','PLA-WRS', 'PLA-PT','PLA-DRY-OVEN', 'PLA-TOP-COAT-OVEN']      
+            // for (i=0, i < result.length, i++) {
+              data.append({ value:123, name:'PLC-OVEN'},
+              { value:123, name:'PLC-ED'}, 
+              { value:123, name:'PLC-PT'},
+              { value:123, name:'PLB-BOOTH'}, 
+              { value:123, name:'PLB-ASU'}, 
+              { value:123, name:'PLB-WRS'},
+              { value:123, name:'PLB-OVEN'}, 
+              { value:123, name:'PLA-BOOTH'}, 
+              { value:123, name:'PLA-ASU'},
+              { value:123, name:'PLA-WRS'}, 
+              { value:123, name:'PLA-PT'},
+              { value:123, name:'PLA-DRY-OVEN'}, 
+              { value:123, name:'PLA-TOP-COAT-OVEN'})
+             
+             drawPieChart('pie_chart_2', data, data_legends)
+              },
+            });        
+
+  });
+function drawPieChart(chartName, data, data_legends) {
+  var myChart = echarts.init(document.getElementById(chartName));
+  option = {
+    title: {
+        text: '某站点用户访问来源',
+        subtext: '纯属虚构',
+        left: 'center'
+    },
+    tooltip: {
+        trigger: 'item',
+        formatter: '{a} <br/>{b} : {c} ({d}%)'
+    },
+    legend: {
+        orient: 'vertical',
+        left: 'left',
+        data: data_legends
+    },
+    series: [
+        {
+            name: '访问来源',
+            type: 'pie',
+            radius: '55%',
+            center: ['50%', '60%'],
+            data: data,
+            emphasis: {
+                itemStyle: {
+                    shadowBlur: 10,
+                    shadowOffsetX: 0,
+                    shadowColor: 'rgba(0, 0, 0, 0.5)'
+                }
+            }
+        }
+    ]
+};
+  myChart.setOption(option);
+}
+                
+ 
+
+function render_html(){
+
+   var proj_name_val= $('#pro_right_name :selected').text()
+
+      var some = [];
+      var some1 = [];
+        $('ul.fac_id li').each(function () {
+          some.push($(this).attr("id"));
+       });
+      var string_ids= some.toString();
+      string_ids = string_ids.split(',')
+      for(var i=0;i<=string_ids.length;i++){
+        if(string_ids[i] !='ids=TIPS.'+proj_name_val+'.undefined'){
+          some1.push(string_ids[i])
+        }
+      }
+  
+      some1 = some1.join('&');
+
+      some1 = some1.substring(0,some1.length-1);
+
+      var graph_1 = []
+      graph_1.push($('.graph1').attr('id'))
+      graph1 =graph_1.join()
+      var graph_2 = []
+      graph_2.push($('.graph2').attr('id'))
+      graph2 =graph_2.join()
+      var graph_3 = []
+      graph_3.push($('.graph3').attr('id'))
+      graph3 =graph_3.join()
+
+      // console.log(graph_1);
+      // console.log(graph_2);
+      // console.log(graph_3);
+      
+
+
+
+      var pie_1 = []
+      pie_1.push($('.pie_chart_1').attr('id'))
+      pie_1 =pie_1.join()
+      var pie_2 = []
+      pie_2.push($('.pie_chart_2').attr('id'))
+      pie_2 =pie_2.join()
+      var pie_3 = []
+      pie_3.push($('.pie_chart_3').attr('id'))
+      pie_3 =pie_3.join()
+      
+
+          var page_data = $('#container').html();
+          var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+   }
+   $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+           if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+               xhr.setRequestHeader("X-CSRFToken", csrftoken);
+           }
+       }
+   });
+
+          $.ajax({
+                  type: 'POST',
+                  url:'/dashboard/template1/',
+                  data: {'page_data':page_data,
+                          'template_name':'template2',
+                          'graph_1':graph1,
+                          'graph_2':graph2,
+                          'graph_3':graph3,
+                          'some1':some1,
+                          // 'pie_1':pie_1,
+                          // 'pie_2':pie_2,
+                          // 'pie_3':pie_3,
+                          },
+                  headers: {
+                       'X-CSRF-Token': csrftoken 
+                  },
+                  success:function (data) {
+                   // console.log('filtered_data', data)
+                  window.location.href = '/';
+
+                  },
+              });
+
+
+     
+          
+         
+      }
+
+       
+//       setInterval(function(){
+//         var some = [];
+//         $('ul.grab_id li').each(function () {
+//           some.push($(this).attr("id"))
+// });
+//       $.ajax({
+//                   type: 'GET',
+//                   url:'/index/',
+                  
+//                   success:function (data) {
+//                    for (var i=0; i<data.length; i++) {
+//                    // console.log(Object.keys(data[i]), Object.values(data[i]))
+//                     for (var j=0; j<some.length; j++) {
+//                     if(some[j] == Object.keys(data[i])){
+//                       $('#'+some[j]+ ' span').html(Object.values(data[i]))
+                       
+
+//                     }  
+                       
+//             }
+//                    }
+                   
+//                   },
+//               });   
+       
+//             }, 1000);
+$(".closed").click(function(){
+  $('.right_hidden_div').hide(500)
+});
+
+       </script>
+         
+{% endblock %}

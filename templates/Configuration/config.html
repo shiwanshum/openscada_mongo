@@ -1,0 +1,112 @@
+
+
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% block body_block %}
+
+<link rel="stylesheet" href="{% static "scada_css/pump_css/vib.css" %}"/>
+<script src="{% static "js/paper.js"%}"></script>
+<script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+
+<script src="{% static "vendor/flowchart/dist/flowsvg.js"%}"></script>
+<script src="{% static "vendor/flowchart/dist/flowsvg.min.js"%}"></script>
+<script src="{% static "vendor/flowchart/dist/svg.js"%}"></script>
+<script src="{% static "vendor/flowchart/dist/jquery.scrollTo.min.js"%}"></script>
+
+{# Page Starts From Here---------------------------------------------------------------------------------------------------------- #}
+
+<h1> Welcome to Configuration Page</h1>
+<p> Only OpenSCADA Personnel is Authorised to this Page</p>
+
+<form class="" action="." method="post">{% csrf_token %}
+  {{ config_form.as_p }}
+  <input type="submit" name="" value="Register">
+
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{# Page Ends Here---------------------------------------------------------------------------------------------------------- #}
+
+      <footer class="main-footer">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-6">
+            <p>OpenSCADA &copy; 2018-2019</p>
+          </div>
+          <div class="col-sm-6 text-right">
+            <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a></p>
+            <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+    <!-- JavaScript files-->
+    {# <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script> #}
+    <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+    <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+    <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+    <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+    <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+    <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+    <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+    <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+
+
+
+
+    <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+    <script src="{% static "js/charts-home.js"%}"></script>
+    <script src="{% static "js/paper.js"%}"></script>
+    <script src="{% static "js/equipchart.js"%}"></script>
+    <script src="{% static "js/slider.js"%}"></script>
+    {# <script src="{% static "js/highchart.js"%}"></script> #}
+    <script src="{% static "js/datarefreshfan.js"%}"></script>
+    <!-- Main File-->
+    <script src="{% static "js/front.js"%}"></script>
+
+
+
+
+
+
+
+  {% endblock %}

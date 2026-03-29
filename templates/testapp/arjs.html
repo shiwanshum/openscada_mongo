@@ -1,0 +1,266 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block body_block %}
+<style media="screen">
+  /* .marquee{
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+    height: 20px;
+    max-width: 550px;
+} */
+/* .li-marq{
+  border: 1px solid #e2e2e2;
+  list-style: none;
+  padding: 5px;
+} */
+
+/* .marquee{
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+    height: 20px;
+    max-width: 550px;
+} */
+
+/* .marquee ul li{
+    position: absolute;
+} */
+/* ul.slide{margin:0;
+          padding:0;
+          height:80px;
+          list-style-type:none;}
+ ul.slide li{float:left;
+             list-style-type:none;} */
+             .slider{
+                 width:100%;
+                 overflow:hidden;
+                 position:relative;
+                 margin:0;
+             }
+             .edge{
+                 left:0;
+                 right:0;
+                 top:0;
+                 bottom:0;
+                 position:absolute;
+                 height:100%;
+                 display:block;
+             }
+             .edge:before{
+                 content:'';
+                 position:absolute;
+                 left:0;
+                 background:-webkit-linear-gradient(left, white 10%, rgba(0,0,0,0) 100%);
+                 width:25%;
+                 height:100%;
+             }
+             .edge:after{
+                 content:'';
+                 position:absolute;
+                 right:0;
+                 background:-webkit-linear-gradient(right, white 10%, rgba(0,0,0,0) 100%);
+                 width:25%;
+                 height:100%;
+             }
+             .slideContainer{
+                 background:#ddd;
+                 overflow:hidden;
+                 width:1000%;
+                 margin:0;
+             }
+            .slideItem{
+                 list-style:none;
+                 display:inline-block;
+                 padding:0 50px;
+                 border: 1px solid black;
+
+             }
+
+             .marquee {
+                width: 100%;
+                overflow: hidden;
+                /* border:1px solid #ccc; */
+                /* background: black; */
+                /* color: rgb(202, 255, 195); */
+                margin:0;
+                position: absolute;
+                left: 0;
+                top: 128px;
+            }
+            ul.marquee li {
+                display: inline-block;
+                padding: 5px 5px;
+                font-size: 20px;
+            }
+            .page-titles{
+              height:50px;
+            }
+
+</style>
+
+      <div class="page-titles" style="text-align:center; font-size:20px;">
+         TAIKISHA PUNE WET-PAINT BOOTH SHOP
+        <!-- <div class="col-md-6 col-6 align-self-center" style="margin-bottom:2%; margin-left:36%; ">TAIKISHA PUNE WET-PAINT BOTH SHOP</div> -->
+
+        </div>
+
+
+<ul class="marquee" >
+{% if alarmmar %}
+{% for d in alarmmar %}
+{% if d.priority == "P1" %}
+<li class="ribbon-danger"style=" color: white;">
+      {{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}
+</li>
+{% elif d.priority == "P2" %}
+<li  class="ribbon-warning"style=" color: white;">
+  {{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}
+</li>
+{% elif d.priority == "P3" %}
+<li  class="ribbon-success"style=" color: white;">
+  {{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}
+</li>
+{% elif d.priority == "P4" %}
+<li  class="alert-info"style=" color: black;">
+  {{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}
+</li>
+
+{% endif %}
+
+{% endfor %}
+{% endif %}
+
+</ul>
+
+<script src="https://aframe.io/releases/0.6.1/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/aframevr/aframe/dist/aframe-master.min.js"></script>
+<script src="https://unpkg.com/aframe-environment-component@1.0.0/dist/aframe-environment-component.min.js"></script>
+<script src="https://unpkg.com/aframe-teleport-controls@0.2.0/dist/aframe-teleport-controls.min.js"></script>
+<script src="https://unpkg.com/aframe-event-set-component@3.0.3/dist/aframe-event-set-component.min.js"></script>
+<!-- <script src="https://rawgit.com/donmccurdy/aframe-extras/master/dist/aframe-extras.loaders.min.js"></script> -->
+<!-- <script src="https://jeromeetienne.github.io/AR.js/aframe/build/aframe-ar.js"></script> -->
+<!-- <body style='margin : 0px; overflow: hidden;'> -->
+
+
+
+  <div class="card">
+
+    <a-scene>
+      <a-assets>
+        <a-mixin id="blue" material="color: #4CC3D9"></a-mixin>
+        <a-mixin id="box" geometry="primitive: box; depth: 1; height: 1; width: 1"></a-mixin>
+        <a-mixin id="cylinder" geometry="primitive: cylinder; height: 0.3; radius: 0.75; segmentsRadial: 6"></a-mixin>
+        <a-mixin id="green" material="color: #7BC8A4"></a-mixin>
+        <a-mixin id="orange" material="color: #F16745"></a-mixin>
+        <a-mixin id="purple" material="color: #93648D"></a-mixin>
+        <a-mixin id="short" scale="1 0.5 1"></a-mixin>
+        <a-mixin id="yellow" material="color: #FFC65D"></a-mixin>
+        <a-mixin id="interactable"
+          event-set__mouseenter="_event: mouseenter; material.opacity: 0.75"
+          event-set__mouseleave="_event: mouseleave; material.opacity: 1"
+          event-set__click="_event: click; scale: 1.1 1.1 1.1"></a-mixin>
+        <img id="crateImg" src="https://aframe.io/sample-assets/assets/images/wood/crate.gif" crossOrigin="true">
+        <img id="floorImg" src="https://aframe.io/sample-assets/assets/images/terrain/grasslight-big.jpg" crossOrigin="true">
+      </a-assets>
+
+      <a-entity id="environment" environment="preset: forest; fog: false" shadow="cast: true; receive: true"></a-entity>
+
+      <!-- Meshes. -->
+      <a-entity position="0 0 -8">
+        <a-entity id="blueBox" mixin="interactable" geometry="primitive: box; depth: 2; height: 5; width: 1" material="color: #4CC3D9" position="0 8 0"></a-entity>
+        <a-entity id="shortOrangeBox" mixin="interactable short orange box" position="-5 2 0"></a-entity>
+        <a-entity id="shortYellowBox" mixin="interactable short yellow box" position="5 2 0"></a-entity>
+        <a-entity id="redBox" mixin="interactable" geometry="primitive: box" material="color: #F00" position="-4 1 0">
+          <a-animation attribute="rotation" to="0 360 0" repeat="indefinite" easing="linear" dur="9600"></a-animation>
+        </a-entity>
+        <a-entity id="yellowSphere" mixin="interactable" geometry="primitive: sphere" material="color:#ff0; metalness:0.0; roughness:1.0" position="-2 2 -2"></a-entity>
+        <a-box id="brickBox" mixin="interactable" src="https://aframe.io/sample-assets/assets/images/bricks/brick_bump.jpg" position="-5 5 -2" width="1" color="#F16745"></a-box>
+        <a-box id="box" mixin="interactable" position="0 2 0" height="2" color="#FFC65D"></a-box>
+
+        <!-- Models. -->
+        <a-entity mixin="interactable" class="boxClass" geometry="primitive: box" material="src: #crateImg" position="3 4 0"></a-entity>
+        <a-entity mixin="interactable" class="boxClass" geometry="primitive: box" material="color: #0f0" position="4 2 4"></a-entity>
+
+      </a-entity>
+
+      <!-- Lights. -->
+      <a-entity id="pointLight" light="type: point; intensity: 0.25" position="0 3 3"></a-entity>
+
+      <!-- Hands. -->
+      <a-entity id="rightHand" laser-controls="hand: right"></a-entity>
+      <a-entity id="leftHand" hand-controls="left" teleport-controls></a-entity>
+    </a-scene>
+
+      </div>
+
+
+
+
+{% endblock %}
+
+{% block script_block %}
+    {% compress js %}
+  <script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/daterangepicker/daterangepicker.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/echarts/echarts-all.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/JSZip-2.5.0/jszip.min.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/pdfmake.min.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/vfs_fonts.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.print.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.html5.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/js/custom-index.js"%}"></script>
+  {% endcompress %}
+
+  {% compress js %}
+      <script src="{%static "js/echarts.min.js"%}"></script>
+  {% endcompress %}
+  <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/95368/infographic.js"></script>
+
+  <!-- <script src="{% static "js/datarefresh.js"%}"></script> -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery.Marquee/1.5.0/jquery.marquee.js" ></script>
+{% endblock %}

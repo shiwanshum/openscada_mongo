@@ -1,0 +1,3 @@
+tag_address,tag_description,data_type,equip_id,facility_name,project_name,status,status_type,control_type,start_stop
+CNV_LFT_111_M1022_WAGON,WAGON PRESENT AT LIFTER 1,bool,CNV_LFT_111,CL_CONVEYOR,CHASSIS_LINE,OK,WAGON,READ,FALSE
+CNV_LFT_211_M2022_WAGON,WAGON PRESENT AT LIFTER 2,bool,CNV_LFT_211,CL_CONVEYOR,CHASSIS_LINE,OK,WAGON,READ,FALSE

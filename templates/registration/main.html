@@ -1,0 +1,45 @@
+{% load static %}
+{% load compress %}
+{% load filename %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head> 
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<!-- Primary Meta Tags -->
+
+<title>
+    I - tips scada {% block title %}{% endblock %} | Kubota
+</title>
+
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<!-- Tell the browser to be responsive to screen width -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="OpenSCADA">
+<meta name="author" content="openscada">
+<link rel="shortcut icon" href="{% static "img/favicon.ico"%}"/>
+<title>OpenSCADA - Login</title>
+
+
+
+<!-- Fontawesome -->
+<link type="text/css" href="/static/pwd/assets/vendor/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+
+<!-- Sweet Alert -->
+<link type="text/css" href="/static/pwd/assets/vendor/sweetalert2/dist/sweetalert2.min.css" rel="stylesheet">
+
+<!-- Notyf -->
+<link type="text/css" href="/static/pwd/assets/vendor/notyf/notyf.min.css" rel="stylesheet">
+
+<!-- Volt CSS -->
+<link type="text/css" href="/static/pwd/assets/css/volt.css" rel="stylesheet">
+
+</head>
+<body>
+
+    {% block content %}{% endblock content %}
+
+
+</body>
+</html>

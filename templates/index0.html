@@ -1,0 +1,495 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block body_block %}
+<style media="screen">
+  /* .marquee{
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+    height: 20px;
+    max-width: 550px;
+} */
+/* .li-marq{
+  border: 1px solid #e2e2e2;
+  list-style: none;
+  padding: 5px;
+} */
+
+/* .marquee{
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+    height: 20px;
+    max-width: 550px;
+} */
+
+/* .marquee ul li{
+    position: absolute;
+} */
+/* ul.slide{margin:0;
+          padding:0;
+          height:80px;
+          list-style-type:none;}
+ ul.slide li{float:left;
+             list-style-type:none;} */
+             .slider{
+                 width:100%;
+                 overflow:hidden;
+                 position:relative;
+                 margin:0;
+             }
+             .edge{
+                 left:0;
+                 right:0;
+                 top:0;
+                 bottom:0;
+                 position:absolute;
+                 height:100%;
+                 display:block;
+             }
+             .edge:before{
+                 content:'';
+                 position:absolute;
+                 left:0;
+                 background:-webkit-linear-gradient(left, white 10%, rgba(0,0,0,0) 100%);
+                 width:25%;
+                 height:100%;
+             }
+             .edge:after{
+                 content:'';
+                 position:absolute;
+                 right:0;
+                 background:-webkit-linear-gradient(right, white 10%, rgba(0,0,0,0) 100%);
+                 width:25%;
+                 height:100%;
+             }
+             .slideContainer{
+                 background:#ddd;
+                 overflow:hidden;
+                 width:1000%;
+                 margin:0;
+             }
+            .slideItem{
+                 list-style:none;
+                 display:inline-block;
+                 padding:0 50px;
+                 border: 1px solid black;
+
+             }
+
+             .marquee {
+                width: 100%;
+                overflow: hidden;
+                /* border:1px solid #ccc; */
+                /* background: black; */
+                /* color: rgb(202, 255, 195); */
+                margin:0;
+                position: absolute;
+                left: 0;
+                top: 128px;
+            }
+            ul.marquee li {
+                display: inline-block;
+                padding: 5px 5px;
+                font-size: 20px;
+            }
+            .page-titles{
+              height:50px;
+            }
+
+</style>
+
+      <div class="row page-titles">
+        <div class="col-md-2 col-2 align-self-center" style="float:right;"></div>
+        <div class="col-md-2 col-2 align-self-center" style="float:right;"></div>
+        <div class="col-md-2 col-2 align-self-center" style="float:right;"></div>
+        <div class="col-md-2 col-2 align-self-center" style="float:right;"></div>
+        <div class="col-md-2 col-2 align-self-center" style="float:right;"></div>
+
+
+
+        <div class="col-md-2 col-2 align-self-center" style="float:right;" >
+          <div class='input-group mb-3 ' >
+
+              <input type='text' class="form-control dateranges" />
+              <div class="input-group-append">
+                  <span class="input-group-text">
+                          <span class="ti-calendar"></span>
+                  </span>
+              </div>
+          </div>
+          </div>
+        </div>
+
+
+<ul class="marquee" >
+{% if alarmmar %}
+{% for d in alarmmar %}
+{% if d.priority == "P1" %}
+<li class="ribbon-danger"style=" color: white;">
+      {{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}
+</li>
+{% elif d.priority == "P2" %}
+<li  class="ribbon-warning"style=" color: white;">
+  {{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}
+</li>
+{% elif d.priority == "P3" %}
+<li  class="ribbon-success"style=" color: white;">
+  {{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}
+</li>
+{% elif d.priority == "P4" %}
+<li  class="alert-info"style=" color: black;">
+  {{d.i_o}}-{{d.priority}}-{{d.name}}-{{d.zone}}
+</li>
+
+{% endif %}
+
+{% endfor %}
+{% endif %}
+
+</ul>
+<br>
+
+        <!-- <div class="col-md-7 col-4 align-self-center">
+                <div class="d-flex m-t-10 justify-content-end">
+                    <div class="d-flex m-r-20 m-l-10 hidden-md-down">
+                        <div class="chart-text m-r-10">
+                            <h6 class="m-b-0"><small>THIS MONTH</small></h6>
+                            <h4 class="m-t-0 text-info">$58,356</h4></div>
+                        <div class="spark-chart">
+                            <div id="monthchart"></div>
+                        </div>
+                    </div>
+                    <div class="d-flex m-r-20 m-l-10 hidden-md-down">
+                        <div class="chart-text m-r-10">
+                            <h6 class="m-b-0"><small>LAST MONTH</small></h6>
+                            <h4 class="m-t-0 text-primary">$48,356</h4></div>
+                        <div class="spark-chart">
+                            <div id="lastmonthchart"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div> -->
+
+      <div class="row">
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar" style="z-index:0!important;position:relative!important;mix-height:170">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2  class="font-light m-b-0" style="color:rgba(255, 255, 255, 255)!important;"><span id="kwh" > </span> KWH</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"><i class="mdi mdi-flash"></i>KWH CONSUMED</h6></div>
+                        <!-- Column -->
+                        <!-- <div class="col text-right align-self-center">
+                            <div data-label="20%" class="css-bar m-b-0 css-bar-info css-bar-20"></div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar"  style="z-index:0!important;position:relative!important;mix-height:170;">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2 class="font-light m-b-0" style="color: rgba(255, 255, 255, 255) !important;"> <span id="color" ></span> Nos</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"><i class="mdi mdi-brush"></i> COLOR GAPS</h6></div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar"  style="z-index:0!important;position:relative!important;mix-height:170;">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2 class="font-light m-b-0" style="color: rgba(255, 255, 255, 255) !important;"> <span id="jig_pro"></span> Nos</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"><i class="mdi mdi-flag-triangle"></i> JIGS PRODUCED</h6></div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar"  style="z-index:0!important;position:relative!important;mix-height:170">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2 class="font-light m-b-0" style="color: rgba(255, 255, 255, 255) !important;"> <span id="jig_pass"></span> Nos</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"> <i class="mdi mdi-flag"></i> JIG PASS</h6></div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar"  style="z-index:0!important;position:relative!important;mix-height:170">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2 class="font-light m-b-0" style="color: rgba(255, 255, 255, 255) !important;"> <span id="water" ></span> Ltrs</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"><i class="mdi mdi-water"></i> WATER CONS.</h6></div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-4 col-md-4 col-lg-4 col-xl-2">
+                <div class="card card-body topbar"  style="z-index:0!important;position:relative!important;mix-height:170">
+                    <!-- Row -->
+                    <div class="row">
+                        <!-- Column -->
+                        <div class="col p-r-0 align-self-center text-center">
+                            <h2 class="font-light m-b-0"style="color: rgba(255, 255, 255, 255) !important;"> <span id="gas" ></span> KGs</h2>
+                            <h6 class="text-muted" style="color:rgba(255, 255, 255, 255)!important;"><i class="fa fa-fire"></i> GAS CONS.</h6></div>
+                        <!-- Column -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+      <div class="row">
+
+            <div class="col-xs-6 col-sm-6">
+              <div class="card">
+                  <div class="card-body">
+                      <h4 class="card-title">Production Analysis</h4>
+                      <h6 class="card-subtitle">Planned Vs Acheived Production</h6>
+                      <div id="bar-chart" style="width:100%; height:400px;"></div>
+                  </div>
+              </div>
+            </div>
+
+            <div class="col-xs-6 col-sm-6 col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Quality Measures</h4>
+                        <h6 class="card-subtitle">Passed Vs Rejected Bodies</h6>
+                        <div id="bar-chart-q" style="width:100%; height:400px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      <div class="row">
+            <!-- Column -->
+            <div class="col-xs-6 col-sm-6">
+              <div class="card card-inverse card-primary " style="z-index:0!important;position:relative!important;">
+                  <div class="card-body">
+                      <div class="d-flex">
+                          <div class="m-r-20 align-self-center">
+                              <h1 class="text-white  spin-icon"><i class="ti-pie-chart"></i></h1></div>
+                          <div>
+                              <h3 class="card-title">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Plant Efficiency</h3>
+                              <h6 class="card-subtitle">Based on the Production and Plant Running Parameters</h6> </div>
+                      </div>
+                      <div class="row">
+                          <div class="col-4 align-self-center">
+                              <h2 class="font-light text-white"></h2> </div>
+                          <div class="col-8 p-t-10 p-b-20 align-self-center" style="float:right;">
+                              <div class="usage ct-gauge-chart" style="height:60px"></div>
+                          </div>
+
+                      </div>
+                  </div>
+              </div>
+            </div>
+            <!-- Column -->
+            <div class="col-xs-6 col-sm-6">
+              <div class="card card-inverse card-primary " style="z-index:0!important;position:relative!important;">
+                <h1 class="text-white spin-icon"><i class="ti-settings text-white"></i></h1>
+                  <div class="card-body">
+                      <div class="d-flex">
+
+                          <div>
+                              <h3 class="card-title">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Running Shift</h3>
+                          </div>
+
+
+                      </div>
+                      <div class="row">
+                          <div class="col-4 align-self-center">
+                            <h6 class="card-subtitle">Product Qty</h6>
+                            <h2 class="font-light text-white">210</h2>
+                            <h6 class="card-subtitle">Time Left</h6>
+                            <div class="progress m-t-10">
+                                <div class="progress-bar bg-danger wow animated progress-animated" style="width: 60%; height:6px;" role="progressbar"> <span class="sr-only">20% Complete</span> </div>
+                            </div>
+                          </div>
+                          <div class="col-8 p-t-10 p-b-20 text-right">
+                            <h6 class="card-subtitle">Shift Efficiency</h6>
+                            <h2 class="font-light text-white">73.4%</h2>
+
+                          </div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+        </div>
+      <div class="row">
+            <!-- Column -->
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Line chart</h4>
+                        <div id="main" style="width:100%; height:400px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-xl-3">
+              <div class="card">
+                  <div class="card-body topbar" style="position:relative!important; z-index:0!important;">
+                      <h4 class="card-title" style="color:#fff;">Plant Gas Consumption</h4>
+                        <div id="pie-chart" style="width:100%; height:230px;"></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-xl-3">
+              <div class="card">
+                  <div class="card-body topbar" style="position:relative!important; z-index:0!important;">
+                      <h4 class="card-title" style="color:#fff;">Plant KWH Consumption</h4>
+                    <div id="pie-chart1" style="width:100%; height:230px;"></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-xl-3">
+              <div class="card">
+                  <div class="card-body topbar" style="position:relative!important; z-index:0!important;">
+                      <h4 class="card-title" style="color:#fff;">Plant Water Consumtion</h4>
+                    <div id="pie-chart2" style="width:100%; height:230px;"></div>
+                  </div>
+              </div>
+            </div>
+            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-3 col-xl-3">
+              <div class="card">
+                  <div class="card-body topbar" style="position:relative!important; z-index:0!important;">
+                      <h4 class="card-title" style="color:#fff;">Utility</h4>
+                    <div id="pie-chart3" style="width:100%; height:230px;"></div>
+                  </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+              <div class="col-12">
+                    <div class="card">
+                      <div class="card-body">
+                          <h4 class="card-title">Live Active Users</h4>
+
+                          <div class="table-responsive m-t-40">
+                              <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                                  <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                                      <tr>
+                                          <th>First Name</th>
+                                          <th>Last Name</th>
+                                          <th>Email</th>
+                                          <th>Active</th>
+                                          <th>Last login</th>
+                                      </tr>
+                                  </thead>
+
+                                  <tbody>
+                                    {% if request.user in request.online_now %}
+                                          {% for user in request.online_now %}
+                                            <tr>
+                                                <th>{{user.first_name}}</th>
+                                                <th>{{user.last_name}}</th>
+                                                <th>{{user.email}}</th>
+                                                <th><i class="fas fa-check-circle" style="color:#26c6da;"></i></th>
+                                                <th>{{user.last_login}}</th>
+                                            </tr>
+                                        {% endfor %}
+                                    {% endif %}
+
+                                  </tbody>
+                              </table>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+
+{% endblock %}
+
+{% block script_block %}
+    {% compress js %}
+  <script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/daterangepicker/daterangepicker.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/echarts/echarts-all.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/JSZip-2.5.0/jszip.min.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/pdfmake.min.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/vfs_fonts.js" %}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.print.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.html5.min.js"%}"></script>
+  {% endcompress %}
+<!-- chartist CSS -->
+  {% compress js %}
+  <script src="{% static "oscda/js/custom-index.js"%}"></script>
+  {% endcompress %}
+  <script src="{% static "js/datarefresh.js"%}"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery.Marquee/1.5.0/jquery.marquee.js" ></script>
+
+  <script type="text/javascript">
+  $(function () {
+  $('.marquee').marquee({
+      duration: 10000,
+      duplicate: true,
+      pauseOnHover: true,
+      startVisible: true,
+      direction: 'right',
+      easing: 'easeInBounce',
+
+
+
+
+  });
+});
+  </script>
+
+{% endblock %}

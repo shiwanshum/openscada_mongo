@@ -1,0 +1,301 @@
+
+
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% block body_block %}
+
+
+      <!-- Counts Section -->
+      <section class="dashboard-counts section-padding">
+        <div class="container-fluid">
+          <div class="row">
+            <!-- Count item widget-->
+            <div class="col-xl-2 col-md-4 col-6">
+              <div class="wrapper count-title d-flex">
+                <div class="icon"><i class="fa fa-plug"></i></div>
+                <div class="name"><strong class="text-uppercase">PLANT OEE</strong><span>%</span>
+                  <div class="count-number">100</div>
+                </div>
+              </div>
+            </div>
+            <!-- Count item widget-->
+            <div class="col-xl-2 col-md-4 col-6">
+              <div class="wrapper count-title d-flex">
+                <div class="icon"><i class="fa fa-paint-brush"></i></div>
+                <div class="name"><strong class="text-uppercase">AVAILIABILITY</strong><span>%</span>
+                  <div  id="plc_color" class="count-number">100</div>
+                </div>
+              </div>
+            </div>
+            <!-- Count item widget-->
+            <div class="col-xl-2 col-md-4 col-6">
+              <div class="wrapper count-title d-flex">
+                <div class="icon"><i class="fa fa-flag"></i></div>
+                <div class="name"><strong class="text-uppercase">QUALITY</strong><span>%</span>
+                  <div class="count-number">100</div>
+                </div>
+              </div>
+            </div>
+            <!-- Count item widget-->
+            <div class="col-xl-2 col-md-4 col-6">
+              <div class="wrapper count-title d-flex">
+                <div class="icon"><i class="fa fa-flag"></i></div>
+                <div class="name"><strong class="text-uppercase">PERFORMANCE</strong><span>%</span>
+                  <div class="count-number">100</div>
+                </div>
+              </div>
+            </div>
+            <!-- Count item widget-->
+
+            <!-- Count item widget-->
+
+          </div>
+        </div>
+      </section>
+      <!-- Header Section-->
+      <section class="dashboard-header section-padding">
+        <div class="container-fluid">
+          <div class="row d-flex align-items-md-stretch">
+            <!-- To Do List-->
+             <!-- <div class="col-lg-3 col-md-6"> -->
+              <!-- <div class="card to-do">
+                <h2 class="display h4">To do List</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+                <ul class="check-lists list-unstyled">
+                  <li class="d-flex align-items-center">
+                    <input type="checkbox" id="list-1" name="list-1" class="form-control-custom">
+                    <label for="list-1">Similique sunt in culpa qui officia</label>
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <input type="checkbox" id="list-2" name="list-2" class="form-control-custom">
+                    <label for="list-2">Ed ut perspiciatis unde omnis iste</label>
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <input type="checkbox" id="list-3" name="list-3" class="form-control-custom">
+                    <label for="list-3">At vero eos et accusamus et iusto </label>
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <input type="checkbox" id="list-4" name="list-4" class="form-control-custom">
+                    <label for="list-4">Explicabo Nemo ipsam voluptatem</label>
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <input type="checkbox" id="list-5" name="list-5" class="form-control-custom">
+                    <label for="list-5">Similique sunt in culpa qui officia</label>
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <input type="checkbox" id="list-6" name="list-6" class="form-control-custom">
+                    <label for="list-6">At vero eos et accusamus et iusto </label>
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <input type="checkbox" id="list-7" name="list-7" class="form-control-custom">
+                    <label for="list-7">Similique sunt in culpa qui officia</label>
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <input type="checkbox" id="list-8" name="list-8" class="form-control-custom">
+                    <label for="list-8">Ed ut perspiciatis unde omnis iste</label>
+                  </li>
+                </ul>
+              </div> -->
+            <!-- </div> -->
+            <!-- Pie Chart2-->
+            <div class="col-lg-3 col-md-6">
+              <div class="card project-progress">
+                <h2 class="display h4">Plant Gas Consumption</h2>
+                <p> </p>
+                <div class="pie-chart">
+                  <canvas id="pieChart" width="300" height="300"> </canvas>
+                </div>
+              </div>
+            </div>
+            <!-- Pie Chart2-->
+            <div class="col-lg-3 col-md-6">
+              <div class="card project-progress">
+                <h2 class="display h4">Panel KWH Consumption</h2>
+                <p></p>
+                <div class="pie-chart">
+                  <canvas id="piechart2" width="300" height="300"></canvas>
+                </div>
+              </div>
+            </div>
+            <!-- Line Chart -->
+            <div class="col-lg-6 col-md-12 flex-lg-last flex-md-first align-self-baseline">
+              <div class="card sales-report">
+                <h2 class="display h4">Planned & Acheived Production Graph</h2>
+                <p></p>
+                <div class="linechart" id="ptoee">
+                  <canvas id="ptoee"  ></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Statistics Section-->
+      <section class="statistics">
+        <div class="container-fluid">
+          <div class="row d-flex">
+            <div class="col-lg-4">
+              <!-- Income-->
+              <div class="card income text-center">
+                <div class="icon"><i class="icon-line-chart"></i></div>
+                <div class="number">126,418</div><strong class="text-primary">Total Production</strong>
+                <p>Production With Zero Defects</p>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <!-- Monthly Usage-->
+              <div class="card data-usage">
+                <h2 class="display h4">Plant Efficiency</h2>
+                <div class="row d-flex align-items-center">
+                  <div class="col-sm-6">
+                    <div id="progress-circle" class="d-flex align-items-center justify-content-center"></div>
+                  </div>
+                  <div class="col-sm-6"><strong class="text-primary">80.56 %</strong><small></small><span></span></div>
+                </div>
+                <p>Based on the Production and Plant Running Parameters</p>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <!-- User Actibity-->
+              <div class="card user-activity">
+                <h2 class="display h4">Running Shift-A</h2><span>Produced Qty</span>
+                <div class="number">210</div>
+                <h3 class="h4 display">Time Left</h3>
+                <div class="progress">
+                  <div role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" class="progress-bar progress-bar bg-primary"></div>
+                </div>
+                <div class="page-statistics d-flex justify-content-between">
+                  <div class="page-statistics-left"><span>Production Qty</span><strong>210</strong></div>
+                  <div class="page-statistics-right"><span>Shift Efficiency</span><strong>73.4%</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+<p></p>
+<br>
+
+
+<div class="row">
+      <div class="col-lg-6">
+        <div class="card line-chart-example">
+          <div class="card-header d-flex align-items-center">
+            <h4>MTTR Vs MTBF</h4>
+          </div>
+          <div class="card-body">
+            <canvas id="lineChartExample"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card bar-chart-example">
+          <div class="card-header d-flex align-items-center">
+            <h4>Quality|Passed Vs Rejected Bodies</h4>
+          </div>
+          <div class="card-body">
+            <canvas id="barChartExample"></canvas>
+          </div>
+        </div>
+      </div>
+</div>
+
+
+
+      <!--Modal-->
+    <div class="modal fade" id="#myModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span>
+
+            </button>
+            <h4 class="modal-title">Modal title</h4>
+
+          </div>
+          <div class="modal-body">
+            <p>One fine body&hellip;</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary">Save changes</button>
+          </div>
+        </div>
+        <!-- /.modal-content -->
+      </div>
+      <!-- /.modal-dialog -->
+    </div>
+    <!-- /.modal -->
+    <!--End Modal-->
+
+
+    <div class="sidebar_menu">
+
+
+          <div id="container" style="min-width: 400px; height: 230px; margin: 0 auto">
+          </div>
+
+          </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <footer class="main-footer">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-6">
+            <p>OpenSCADA &copy; 2018-2019</p>
+          </div>
+          <div class="col-sm-6 text-right">
+            <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a></p>
+            <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+    <!-- JavaScript files-->
+    <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+    <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+    <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+    <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+    <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+    <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+    <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+    <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+    <script src="{% static "js/charts-home.js"%}"></script>
+
+    <script src="{% static "js/datarefresh.js"%}"></script>
+
+    <script src="{% static "js/charts-custom.js"%}"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="{% static "js/oee.js"%}"></script>
+
+    <!-- Main File-->
+    <script src="{% static "js/front.js"%}"></script>
+
+
+
+
+
+
+
+  {% endblock %}

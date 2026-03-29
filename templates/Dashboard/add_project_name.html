@@ -1,0 +1,361 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block body_block %}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css">
+<style>
+
+.alert-warning {
+    text-align: center;
+    font-size: large;
+    color: #090752;
+}
+
+.card {
+    margin-bottom: 15px;
+}
+.card_top{
+  margin-top: 10px;
+}
+.dt-buttons {
+    
+    margin-bottom: 0px;
+}
+</style>
+
+<div class="row p-t-20">
+  <div class="card col-xl-12 col-lg-12 c0l-md-12">
+    {% if message %}
+    <div class="alert alert-warning" role="alert" >
+        {{message}}
+      </div>
+      {% endif %} 
+      <div class="row">
+          <!-- <div class="card_top col-sm-12 col-md-12 col-lg-12">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title">Upload Project List</h4>
+                <h6 class="card-subtitle">Please check the format of csv from sample file</h6>
+                <form action="" method="POST" enctype="multipart/form-data">
+                  {% csrf_token %}
+                    <label for="input-file-now-custom-1">CSV File to Upload</label>
+                    <input type="file" id="input-file-now" class="dropify"  name="files"/>
+                    <div class="form-group" style="margin-bottom: 0;">
+                      <div class=" m-t-10 text-right">
+                          <button class="btn btn-success" type="button" onclick="window.open('/static/sample_pdf/FAC.csv')"><i class="fas fa-download" aria-hidden="true"></i> Sample File</button>
+                          <button id="csv_upload" type="submit"  class="btn btn-success" ><i class="fas fa-upload" aria-hidden="true"></i> Upload File</button>
+                      </div>
+                  </div>
+                </form>
+              </div>
+           </div>
+          </div> -->
+
+          <div class="card-body wizard-content">
+            <div class="tab-wizard wizard-circle">
+               <h2 style="text-align: center; font-weight: 500;">Project List Table</h2>
+               <table id="facility_table" class="display responsive nowrap text-center" cellspacing="0" width="100%">
+                  <div class="dt-buttons">
+                     <button class="btn btn-info btn-rounded " data-toggle="modal" data-target="#exampleModal" tabindex="0" aria-controls="" type="button"><span>Add New Project   <i class="mdi mdi-file-excel" aria-hidden="true"></i></span>
+                     </button>
+                     <button type="button" class="btn btn-info btn-rounded" data-toggle="modal" data-target="#add-model">Upload Csv <i class="fas fa-upload" aria-hidden="true"></i></button>
+                     </div>
+                     <thead style="background: #1d88e5; color:#fff; position:relative!important;">
+                        <tr>
+                          <th>PROJECT_NAME</th>
+                          <th>TM NO</th>
+                          <th scope="col">ACTION</th>
+                          <th scope="col" style="display:none;"></th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        {% for project in project_names %}
+                        <tr>
+                          <td>{{project.project_name}}</td>
+                          <td>{{project.tm_no}}</td>
+                           
+                           <td scope="col" tabindex="0"  rowspan="1" colspan="1" aria-label="Ideal Cycle: activate to sort column ascending" style="width: 178px;">
+                              <form><button type="button"  class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn"  data-toggle="modal" onclick="get_data()" style="font-size: 15px;"><i class="fas fa-pencil-alt" style="background: #27c6da;color: #fff;padding: 13px;border-radius: 30px;"></i></button>
+                                 <button type="submit" class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn"  onclick="Delete()"  style="font-size: 15px;"><i class="fas fa-trash-alt" style="background: red;color: #fff;padding: 13px 15px;border-radius: 30px;"></i></button>
+                              </form>
+                            </td>
+                           <td style="display:none;">{{project.id}}</td>
+                        </tr>
+                        {% endfor %}
+                     </tbody>
+               </table>
+               </div>
+            </div>
+
+  
+
+    </div>
+</div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Enter Project Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal form-material" id="" method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-group ">
+                        <div class="col-xs-12">
+                           
+                            <input class="form-control" type="text" required="" placeholder="Enter Project Name"
+                                name="project_name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-xs-12">
+                            <input class="form-control" type="text" required="" placeholder="Enter Project TM CODE"
+                                name="tm_no">
+                        </div>
+                    </div>
+
+
+
+            </div>
+            <div class=" modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Save changes</button>
+             
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- csv upload model -->
+
+
+<div id="add-model" class="modal fade in" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title" id="myModalLabel" style="text-align:center;">Add Project list</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+      </div>
+      <div class="modal-body">
+        <form class="form p-t-20" method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          
+          <div class="form-group">
+            <label for="input-file-max-fs">Upload Project list</label>
+            <!-- <input type="file" id="input-file-max-fs4" class="dropify" name ="image" data-max-file-size="0.5M" /> -->
+            <input type="file" id="input-file-now" class="dropify"  name="files"/>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success waves-effect waves-light m-r-10">Submit</a>
+            <button type="button" class="btn btn-inverse waves-effect waves-light" data-dismiss="modal">Cancel</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- edit Modal -->
+<div class="modal fade all-form" id="edit_modal">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+     <div class="modal-content">
+        <div class="modal-header">
+           <h4 class="modal-title" id="Title" style="color: #fff;">Edit Project Details</h4>
+           <button type="button" class="close"  style="color: #fff;" data-dismiss="modal" aria-label="Close">
+           <span aria-hidden="true">&times;</span>
+           </button>
+        </div>
+        <div class="modal-body">
+          <form class="form-horizontal form-material" id="add_project">
+              {% csrf_token %}
+
+              <div class="form-group ">
+                
+                  <div class="col-xs-12">
+                    <label for="project_name">Project name</label>
+                      <input class="form-control" type="text" id="project_name" required="" placeholder="Enter Project Name"
+                          name="project_name">
+                  </div>
+                  <input class="form-control" type="text" id="ids" style="display: none;">
+              </div>
+              <div class="form-group">
+                  <div class="col-xs-12">
+                    <label for="tm_no">Tm_no</label>
+                      <input class="form-control" type="text" id="tm_no" required="" placeholder="Enter Project TM CODE"
+                          name="tm_no">
+                  </div>
+              </div>
+
+
+
+      </div>
+        <div class="modal-footer b-0">
+        <button  type="submit"  id="save2" onclick="update()"  class="btn btn-success">Save</button>
+        <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cancel</button>
+        </div>
+     </div>
+  </div>
+</div>
+
+
+
+ 
+
+{% endblock%}
+
+{% block script_block %}
+
+<script src="/static/oscda/assets/plugins/moment/min/moment.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.validate.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"></script>
+
+<script>
+
+$("#facility_table").DataTable();
+
+
+$(document).ready(function () {
+	$('#csv_upload').prop('disabled', true);
+	$('.dropify').click(function () {
+
+		$('#csv_upload').removeAttr('disabled');
+	})
+
+	// $('#csv_upload').prop('disabled',true);
+});
+window.setTimeout(function () {
+	$(".alert").fadeTo(500, 0).slideUp(500, function () {
+		$(this).remove();
+	});
+}, 4000);
+
+
+function get_data() {
+
+	$('tr').each(function () {
+		$(this).click(function () {
+			var project_name = $(this).children('td:first-child').text();
+			var tm_no = $(this).children('td:first-child +td').text();
+			var ids = $(this).children('td:first-child +td +td +td').text()
+			// console.log(project_name);
+			// console.log(tm_no);
+
+			// console.log(ids);
+			document.getElementById("project_name").value = project_name
+			document.getElementById("tm_no").value = tm_no
+			document.getElementById('ids').value = ids
+			$('#edit_modal').modal('show');
+
+
+		});
+
+	});
+}
+
+
+function update() {
+
+	var project_name = document.getElementById("project_name").value
+	var tm_no = document.getElementById("tm_no").value
+	var ids = document.getElementById('ids').value
+
+
+	var csrftoken = $("[name*='csrfmiddlewaretoken']").val();
+
+	function csrfSafeMethod(method) {
+		return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+	}
+	$.ajaxSetup({
+		beforeSend: function (xhr, settings) {
+			if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+				xhr.setRequestHeader("X-CSRFToken", csrftoken);
+			}
+		}
+	});
+
+
+	$.ajax({
+		type: "PUT",
+		url: "/api/configuration/projects/" + ids + "/",
+		data: {
+			'project_name': project_name,
+			'tm_no': tm_no,
+		},
+		headers: {
+			'X-CSRF-Token': csrftoken
+		},
+		success: function (data) {
+
+			console.log("data", data)
+
+
+			$('#edit_modal').modal('hide');
+			//  location.reload()
+
+
+		}
+
+
+	});
+
+
+}
+
+
+function Delete() {
+	$('tr').each(function () {
+		$(this).click(function () {
+			var ids = $(this).children('td:first-child +td +td +td').text()
+			// console.log(ids);
+
+			var csrftoken = $("[name*='csrfmiddlewaretoken']").val();
+
+			function csrfSafeMethod(method) {
+				return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+			}
+			$.ajaxSetup({
+				beforeSend: function (xhr, settings) {
+					if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+						xhr.setRequestHeader("X-CSRFToken", csrftoken);
+					}
+				}
+			});
+
+			$.ajax({
+				type: "DELETE",
+				url: "/api/configuration/projects/" + ids + "/",
+				headers: {
+					'X-CSRF-Token': csrftoken
+				},
+				success: function (data) {
+					location.reload()
+				}
+
+
+			});
+
+		});
+
+	});
+
+}
+
+
+</script>
+
+{% endblock%}

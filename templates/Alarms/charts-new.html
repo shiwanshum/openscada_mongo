@@ -1,0 +1,360 @@
+{% extends "base.html"%}
+
+{% load static %}
+{% load widget_tweaks %}
+{% load compress %}
+{% block style_block %}
+      {% compress css %}
+      <link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+      {% endcompress %}
+
+      {% compress css %}
+      <link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css"%}" >
+      {% endcompress %}
+
+{% endblock%}
+
+{% block body_block %}
+
+      <div class="row page-titles">
+        <div class="col-lg-12 col-xlg-6 m-b-30">
+          <!-- <button type="button" class="btn btn-outline-success btn-rounded"><i class="fa fa-check"></i> Primary</button>
+          <button type="button" class="btn btn-outline-success btn-rounded"><i class="fa fa-check"></i> Success</button>
+          <button type="button" class="btn btn-outline-success btn-rounded"><i class="fa fa-heart"></i> Info</button>
+          <button type="button" class="btn btn-outline-success btn-rounded"><i class="fa fa-heart"></i> Warning</button>
+          <button type="button" class="btn btn-outline-success btn-rounded"><i class="fa fa-heart"></i> Danger</button> -->
+        </div>
+      </div>
+        <!-- <div class="col-md-7 col-4 align-self-center">
+                <div class="d-flex m-t-10 justify-content-end">
+                    <div class="d-flex m-r-20 m-l-10 hidden-md-down">
+                        <div class="chart-text m-r-10">
+                            <h6 class="m-b-0"><small>THIS MONTH</small></h6>
+                            <h4 class="m-t-0 text-info">$58,356</h4></div>
+                        <div class="spark-chart">
+                            <div id="monthchart"></div>
+                        </div>
+                    </div>
+                    <div class="d-flex m-r-20 m-l-10 hidden-md-down">
+                        <div class="chart-text m-r-10">
+                            <h6 class="m-b-0"><small>LAST MONTH</small></h6>
+                            <h4 class="m-t-0 text-primary">$48,356</h4></div>
+                        <div class="spark-chart">
+                            <div id="lastmonthchart"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div> -->
+
+
+      <div class="row">
+            <!-- Column -->
+            <!-- Column -->
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Priority Counts Chart</h4>
+                        <div id="bar-chart" style="width:100%; height:400px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-body">
+                      <h4 class="card-title">Alarms And I/O List</h4>
+                      <!-- <h6 class="card-subtitle">Export data to Copy, CSV, Excel, PDF & Print</h6> -->
+                      <div class="table-responsive">
+                          <table id="example23" class="display responsive nowrap dataTable no-footer dtr-inline collapsed" cellspacing="0" width="100%">
+                            <thead class="topbar" style="color:#fff;position:relative!important;">
+                              <tr>
+                                <!-- <th class="text-center"> ID</th> -->
+                                <th class="text-center">PRIORITY</th>
+                                <th class="text-center">I/O ADD</th>
+                                <th class="text-center">ALARM TEXT</th>
+                                <th class="text-center">TIME</th>
+                                <th class="text-center">ZONE</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {% if filter %}
+                              {% for d in filter.qs %}
+                                <tr>
+                                  <!-- <td  class="text-center">{{d.id}}</td> -->
+                                  <td  class="text-center">{{d.priority}}</td>
+                                  <td  class="text-center">{{d.i_o}}</td>
+                                  <td  class="text-center">{{d.name}}</td>
+                                  <td  class="text-center">{{d.starttime|date:'d-m-Y h:m:s' }}</td>
+                                  <td  class="text-center">{{d.zone}}</td>
+                                </tr>
+                                {% endfor %}
+                              {% else %}
+                            {% for d in p_alarms_table %}
+                              <tr>
+                                <!-- <td  class="text-center">{{d.id}}</td> -->
+                                <td  class="text-center">{{d.zone}}</td>
+                                <td  class="text-center">{{d.i_o}}</td>
+                                <td  class="text-center">{{d.name}}</td>
+                                <td  class="text-center">{{d.starttime|date:'d-m-Y h:m:s' }}</td>
+                                <td  class="text-center">{{d.priority}}</td>
+                              </tr>
+                              {% endfor %}
+                              {% endif %}
+                            </tbody>
+                          </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+{% endblock %}
+
+{% block script_block %}
+
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+  {% endcompress %}
+
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/echarts/echarts-all.js"></script>
+  {% endcompress %}
+
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+  {% endcompress %}
+
+  {% compress js %}
+  <script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+  {% endcompress %}
+
+<script type="text/javascript">
+    $('#example23').DataTable({"pagingType": "numbers"});
+// var myChart = echarts.init(document.getElementById('main'),'infographic');
+//
+// // specify chart configuration item and data
+// var option = {
+//     // title: {
+//     //     text: 'PRIORITY Based Alarms'
+//     // },
+//     toolbox: {
+//       show: true,
+//       feature: {
+//         dataZoom: {
+//                 yAxisIndex: 'Zoom'
+//               },
+//          magicType: {
+//            show: true,
+//          title: {
+//              line: 'Line',
+//              bar: 'Bar',
+//              pie: 'Polar',
+//              },
+//          type: ['line', 'bar']
+//          },
+//          restore: {
+//            show: true,
+//            title: "Restore"
+//          },
+//          saveAsImage: {
+//              show: true,
+//              title: "Save Image"
+//              }
+//            }
+//          },
+//          tooltip: {
+//          trigger: 'axis',
+//
+//
+//
+//               },
+//     legend: {
+//
+//         data:['Today', 'Yesterday', 'Last Week', 'Last Month'],
+//
+//     },
+//
+//     xAxis: {
+//          type: 'category',
+//         data: ["P1","P2","P3","P4"]
+//         // data: [{% for data in process_yesterday%}"{{data.priority}}", {% endfor%}]
+//
+//     },
+//     yAxis: {},
+//     series: [
+//       {
+//         name: 'Today',
+//         type: 'bar',
+//         step: 'start',
+//         data: [{% for data in process_today%}{{data.priority__count}}, {% endfor%}],
+//         label: {
+//         normal: {
+//             show: true,
+//             position: 'top'
+//         }
+//     },
+//
+//       },
+//       {
+//         name: 'Yesterday',
+//         type: 'bar',
+//         step: 'start',
+//         data: [{% for data in process_yesterday%}{{data.priority__count}}, {% endfor%}],
+//         label: {
+//         normal: {
+//             show: true,
+//             position: 'top'
+//         }
+//     },
+//
+//       },
+//       {
+//         name: 'Last Week',
+//         type: 'bar',
+//         step: 'start',
+//         data: [{% for data in process_last_week%}{{data.priority__count}}, {% endfor%}],
+//         label: {
+//         normal: {
+//             show: true,
+//             position: 'top'
+//         }
+//     },
+//       },
+//       {
+//         name: 'Last Month',
+//         type: 'bar',
+//         step: 'start',
+//         data: [{% for data in process_last_month%}{{data.priority__count}}, {% endfor%}],
+//         label: {
+//         normal: {
+//             show: true,
+//             position: 'top'
+//         }
+//     },
+//
+//       },
+//   ],
+//   animationEasing: 'elasticOut',
+// animationDelayUpdate: function (idx) {
+// return idx * 1;
+// }
+// };
+//
+// // use configuration item and data specified to show chart
+// myChart.setOption(option, true), $(function() {
+//   function resize() {
+//       setTimeout(function() {
+//           myChart.resize()
+//       }, 100)
+//   }
+//   $(window).on("resize", resize), $(".sidebartoggler").on("click", resize)
+// });
+var myChart = echarts.init(document.getElementById('bar-chart'));
+
+// specify chart configuration item and data
+option = {
+    tooltip: {
+        trigger: 'axis'
+    },
+    legend: {
+       data:['Today', 'Yesterday', 'Last Week', 'Last Month']
+    },
+    toolbox: {
+        show: true,
+        feature: {
+
+            magicType: { show: true, type: ['line', 'bar'] },
+            restore: { show: true },
+            saveAsImage: { show: true }
+        }
+    },
+    color: ["#1e88e5", "#11a0f8", "#51bdff", "#fc4b6c"],
+    calculable: true,
+    xAxis: [{
+        type: 'category',
+        data: ["P1","P2","P3","P4"]
+    }],
+    yAxis: [{
+        type: 'value'
+    }],
+    series: [{
+            name: 'Today',
+            type: 'bar',
+            data: [{% for data in process_today%}{{data.priority__count}}, {% endfor%}],
+
+            markLine: {
+                data: [
+                    { type: 'average', name: 'Average' }
+                ]
+            }
+        },
+        // {
+        //     name: 'Yesterday',
+        //     type: 'bar',
+        //     data: [{% for data in process_yesterday%}{{data.priority__count}}, {% endfor%}],
+        //     markPoint: {
+        //         data: [
+        //             { type: 'max', name: 'Max' },
+        //             { type: 'min', name: 'Min' }
+        //         ]
+        //     },
+        //     markLine: {
+        //         data: [
+        //             { type: 'average', name: 'Average' }
+        //         ]
+        //     }
+        // },
+        // {
+        //     name: 'Last Week',
+        //     type: 'bar',
+        //     data: [{% for data in process_last_week%}{{data.priority__count}}, {% endfor%}],
+        //     markPoint: {
+        //         data: [
+        //           { type: 'max', name: 'Max' },
+        //           { type: 'min', name: 'Min' }
+        //         ]
+        //     },
+        //     markLine: {
+        //         data: [
+        //             { type: 'average', name: 'Average' }
+        //         ]
+        //     }
+        // },
+        // {
+        //     name: 'Last Month',
+        //     type: 'bar',
+        //     data: [{% for data in process_last_month%}{{data.priority__count}}, {% endfor%}],
+        //     markPoint: {
+        //         data: [
+        //           { type: 'max', name: 'Max' },
+        //           { type: 'min', name: 'Min' }
+        //         ]
+        //     },
+        //     markLine: {
+        //         data: [
+        //             { type: 'average', name: 'Average' }
+        //         ]
+        //     }
+        // }
+    ]
+};
+
+
+// use configuration item and data specified to show chart
+myChart.setOption(option, true), $(function() {
+    function resize() {
+        setTimeout(function() {
+            myChart.resize()
+        }, 100)
+    }
+    $(window).on("resize", resize), $(".sidebartoggler").on("click", resize)
+});
+</script>
+
+
+
+{% endblock %}

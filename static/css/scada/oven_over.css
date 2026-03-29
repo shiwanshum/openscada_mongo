@@ -1,0 +1,76 @@
+body{
+   overflow:hidden;
+}
+
+#accordion button{
+   margin-bottom:0
+}
+.anim-left{
+   position:absolute;
+   left:30px;
+}
+#down svg{
+   position:absolute;
+   left:30px;
+}
+.modal-dialog {
+          
+    width: 470px;
+    height: 1010px;
+    overflow: hidden !important;
+    
+    
+    float: right;
+    position: static !important;
+    
+
+   }
+
+.table td{
+border:1px solid;
+}
+.modal-content{
+   background: #081e26;
+   color: white;
+
+}
+.modal-header{
+   color: white;
+}
+.modal-title{
+   color: white;
+}
+
+#equip_name{
+   color: white;
+}
+.table{
+border-spacing: 0px 0;
+}
+.sloides{
+   left:-100% !important;
+}
+
+
+.selected{
+background: #1e88e5!important;
+color:#fff;
+}
+
+a.page-scroll {
+   fill: #1d88e5;
+   font-weight: bold;
+}
+@media only screen and (max-width:1440px){
+   .anim-left {
+      left: 90px;
+      width:92% ;
+  }
+}
+@media only screen and (max-width:1366px){
+   .anim-left {
+      left: 90px;
+      width:92% ;
+      height:83%;
+  }
+}

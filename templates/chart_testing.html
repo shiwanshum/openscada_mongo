@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% load compress %}
+{% block body_block %}
+
+       <div id="container" style="height: 800px"></div>
+       <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+       <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts-gl/dist/echarts-gl.min.js"></script>
+       <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts-stat/dist/ecStat.min.js"></script>
+       <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts/dist/extension/dataTool.min.js"></script>
+       <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts/map/js/china.js"></script>
+       <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts/map/js/world.js"></script>
+       <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/echarts/dist/extension/bmap.min.js"></script>
+       <script src="/static/oscda/assets/plugins/jquery/jquery.min.js"></script>
+
+
+
+       <script type="text/javascript">
+
+$.ajax({
+    url:"/dashboard_data/",
+
+    success: function(data){
+    
+    var row2_legends = data['row2_legends']
+    var row2_data = data['row2_data']
+    var row2_time = data['row2_time']
+    console.log(row2_data)
+
+var dom = document.getElementById("container");
+var myChart = echarts.init(dom);
+var app = {};
+option = null;
+
+
+var xaxis_data = row2_time 
+
+option = {
+    title: {
+        text: 'Row2 Chart'
+    },
+    tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+            type: 'cross',
+            label: {
+                backgroundColor: '#6a7985'
+            }
+        }
+    },
+    legend: {
+        data: row2_legends
+    },
+    toolbox: {
+        feature: {
+            saveAsImage: {}
+        }
+    },
+    grid: {
+        left: '3%',
+        right: '4%',
+        bottom: '3%',
+        containLabel: true
+    },
+    xAxis: [
+        {
+            type: 'category',
+            boundaryGap: false,
+            data: xaxis_data
+        }
+    ],
+    yAxis: [
+        {
+            type: 'value'
+        }
+    ],
+    series:row2_data
+
+};
+;
+if (option && typeof option === "object") {
+    myChart.setOption(option, true);
+}
+
+}
+});
+
+       </script>
+   </body>
+
+{% endblock %}

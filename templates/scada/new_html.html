@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load compress %}
+
+{% block body_block %}
+<style>
+
+    .loader {
+        width: 100%;
+       
+        position: relative;
+    }
+
+    .loader .loading_1 {
+        position: relative;
+        width: 100%;
+        height: 10px;
+        border: 1px solid yellowgreen;
+        border-radius: 10px;
+        animation: turn 4s linear 1.75s infinite;
+    }
+
+    .loader .loading_1:before {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 0;
+        height: 100%;
+        background-color: yellowgreen;
+        box-shadow: 10px 0px 15px 0px yellowgreen;
+        animation: load 2s linear infinite;
+    }
+
+    .loader .loading_2 {
+        position: absolute;
+        width: 100%;
+        top: 10px;
+        color: green;
+        font-size: 22px;
+        text-align: center;
+        animation: bounce 2s linear infinite;
+    }
+
+    @keyframes load {
+        0% {
+            width: 0%;
+        }
+
+        87.5% {
+            width: 100%;
+        }
+    }
+
+    @keyframes turn {
+        0% {
+            transform: rotateY(0deg);
+        }
+
+        6.25%,
+        50% {
+            transform: rotateY(180deg);
+        }
+
+        56.25%,
+        100% {
+            transform: rotateY(360deg);
+        }
+    }
+
+    @keyframes bounce {
+
+        0%,
+        100% {
+            top: 10px;
+        }
+
+        12.5% {
+            top: 30px;
+        }
+    }
+</style>
+<form action="/data_logs/export/exportreport" method="post">
+{% csrf_token %}
+<div class="modal-content" style="margin-top: 64px;">
+
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h4 class="modal-title">Export Utility Data</h4>
+      <button type="button" class="close" data-dismiss="modal">&times;</button>
+    </div>
+    
+    <!-- Modal body -->
+    <div class="modal-body">
+
+      <!-- <form  class="top_form m-auto" method="GET" >
+    {% csrf_token  %} -->
+    <div class="row" >
+
+<div class="col-md-6">
+    <h5 >Select Month</h5>
+    <input type="month" id="month" name="month" min="2020-12" class="form-control">    
+</div>
+<div class="col-md-6">
+<h5 >Select Utility Type</h5>
+<select id="type" class="form-control" data-style="form-control btn-secondary" name="type">
+<option value="">-----------</option>
+<option value="gas">Gas</option>
+            <!-- <option value="water">Water</option> -->
+            <option value="electricity_pla">Electricity_PLA</option>
+            <option value="electricity_plb">Electricity_PLB</option>
+            <option value="electricity_plc">Electricity_PLC</option>
+            <option value="conveyor">Electricity_Conveyor</option>
+            <option value="anode">Anode</option>
+
+</select>
+</div>
+
+
+
+</div>
+
+<div class="p-20" style="padding-top: 7px; text-align: right;">
+<!-- <h5  style="visibility:hidden">hidden_div</h5> -->
+<button type="submit" style="width: 30%;font-weight: 500;padding: 10px 0;" >Download</button>
+</div>
+<!-- </form> -->
+<!-- </div> -->
+</div>
+</div>
+</form>
+
+<div class="row" style="margin-top: 64px;">
+    <div class="card w-100">
+        <div class="card-body wizard-content">
+            <div class="tab-wizard wizard-circle">
+              <h2>Utility Consumption Report</h2>
+                    <table id="export" class="display responsive nowrap text-center responsive" cellspacing="0" width="100%">
+                        <thead class="topbar" style="color:#fff;position:relative!important;">
+                            <tr>
+                                    <th>ID</th>
+                                    <th>Report Requested By</th>
+                                    <th>Report Requested For</th>
+                                    <th>Report</th>
+                                    <th>Report Generated On</th>
+                            </tr>
+                        </thead>
+    <tbody>
+        {% if report_log %}
+        {% for report_log in report_log %}
+     <tr>
+         <td> {{report_log.id}}</td>
+         <td>{{report_log.generated_by}}</td>
+         <td >{{report_log.generated_for}}</td>
+
+         <td id="{{report_log.id}}">
+            {% if report_log.generated_report %} 
+              <a href = "{{report_log.generated_report.url}}" target="_blank"><i class="mdi mdi-download"></i>Download Now </a>
+            {% else %}
+              <div class="loader"><div class="loading_1"></div></div> 
+            {% endif %}
+          </td>
+         <td>{{report_log.generated_on}}</td>
+         
+     </tr>
+         {% endfor %}
+         {% else %}
+         <tr>No Data Available..</tr>
+         {% endif %}
+    </tbody>
+ </table>
+     </div>
+   </div>
+     </div>
+   </div>
+
+
+
+
+{% endblock %}
+{% block script_block %} 
+<script src="/static/oscda/assets/plugins/moment/min/moment.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.validate.min.js"></script>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css">
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+{% compress js %}
+
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+{% endcompress %}
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js" %}"></script>
+{% endcompress %}
+<script>
+var table1 = $('#export').DataTable()
+
+setInterval(function(){
+    table1.reload();
+  },1000);
+
+</script>
+
+<script>
+
+setInterval(function(){ 
+
+   
+    $.ajax({
+      
+                type: "GET",
+                url: '/data_logs/api/exports/',
+                
+                success: function (data) {  
+                    console.log(data.results);
+                    for(i=0;i<=data.results.length;i++){
+                      
+
+                        
+                        if (data.results[i]!=undefined){
+                            console.log(data.results[i].generated_reports)
+                            if(data.results[i].generated_reports==null && data.results[i].id==$('#'+data.results[i].id).attr('id')){
+                              $('#'+data.results[i].id).empty()
+                              $('#'+data.results[i].id).append('<div class="loader"><div class="loading_1"></div></div>')
+                            }
+                            else if(data.results[i].id==$('#'+data.results[i].id).attr('id')){
+                              $('#'+data.results[i].id).empty()
+                              console.log($('#'+data.results[i].id).text());
+                              $('#'+data.results[i].id).append('<a href = "'+data.results[i].generated_reports+'" target="_blank"><i class="mdi mdi-download"></i>Download Now </a>')
+                            }
+           
+ 
+                    }}
+                },
+                  
+             
+
+            });
+            
+ 
+  }, 1000);
+
+  </script>
+ 
+{% endblock%}
+              

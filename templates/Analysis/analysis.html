@@ -1,0 +1,326 @@
+{% extends "base.html"%}
+{% load static %}
+{% load compress %}
+
+{% block style_block%}
+{% compress css %}
+<link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+{% endcompress %}
+
+<link href="/static/oscda/assets/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="/static/oscda/assets/plugins/bootstrap-select/bootstrap-select.min.css" rel="stylesheet" />
+<style media="screen">
+  .dataTables_sizing{
+    height: auto!important;
+  }
+  /* .dataTables_scrollBody table thead{
+    display: none!important;
+  } */
+</style>
+
+{% endblock %}
+
+{% block body_block %}
+<div class="page-titles" style="text-align: center;font-size: 20px; margin-bottom: 20px;">
+        <h2 class="text-uppercase"> {{slug}} Analysis </h2>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+      <div class="card">
+          <div class="card-body">
+            <div class="row">
+              
+            <div class="col-lg-12 col-xlg-21 col-md-12 col-sm-12">
+                <h4 class="card-title">Temperature & Humidity Analysis</h4>
+                  <div id="container" style="width:100%; height:400px;text-align:center;"></div>
+            </div>
+            </div>
+          </div>
+      </div>
+  </div>
+</div>
+              
+
+<div class="row">
+  <div class="col-lg-12 col-12">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title">Historical Data</h4>
+        <div class="table-responsive m-t-40">
+          <table id="example2rohit" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+            <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+              <tr>
+                <th scope=“col”>Tag Address</th>
+                <th scope=“col”>Tag Description</th>
+                <th scope=“col”>Value</th>
+                <th scope=“col”>Equipment Id </th>
+                <th scope=“col”>Equipment Name</th>
+                <th scope=“col”>Facility Name</th>
+                <th scope=“col”>Logged At</th>
+                <th scope=“col”>Logged At</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+{% block script_block %}
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+{% endcompress %}
+{% compress js %}
+    <script src="{%static 'js/echarts.min.js'%}"></script>
+{% endcompress %}
+
+
+<script type="text/javascript">
+var data1 =[]
+var data2 =[]
+var data3 =[]
+var data4 =[]
+$('#example2rohit').DataTable({
+  'processing':true,
+            "serverSide": true,
+            "sorting":false,
+ "ajax": "/new_data/{{equipment_data.equip_id}}/?format=datatables",
+ "columns": [
+                {"data": "tag_address", "searchable": false},
+                {"data": "tag_desc"},
+                {"data":"value"},
+                {"data": "id"},
+                {"data": "equip_name"},
+                {"data": "facility"},
+                {"data": "logged_at"},  
+                {  mRender : function(data, type, row) {
+                //   console.log(row);
+                  
+                    if(row.tag_address.includes('D8000'))
+                      {
+                        data1.push(row.value)
+                      }
+                    else if(row.tag_address.includes('D8002'))
+                      {
+                        data2.push(row.value)
+                      }
+                    else if(row.tag_address.includes('D8004'))
+                      {
+                        data3.push(row.value)
+                      }
+                    else if(row.tag_address.includes('D8006'))
+                      {
+                        data4.push(row.value)
+                      }
+                    //   console.log(data1);
+                    return row.value
+                }
+            },
+            ],
+          })
+
+</script>
+
+<script>
+var row2_data = []
+var row2_time = []
+var legends = []
+var new_url = ""
+var dom = document.getElementById("container");
+var myChart = echarts.init(dom);
+var app = {};
+option = null;
+$.ajax({
+    url:"/new_data/{{equipment_data.equip_id}}/",
+
+    success: function(data){
+      console.log(data.results);
+      
+        res = data.results
+        new_url = data.next 
+        var lis =[]
+        for (let i = 0; i < res.length; i++) {
+            row2_data.push({'name': res[i].tag_address,'type':"line", 'data':[res[i].value, ]});
+            row2_time.push(res[i].logged_at);
+            legends.push(res[i].tag_address);
+            
+        }
+    // var row2_legends = data['row2_legends']
+    
+    console.log(row2_time)
+    console.log(row2_data)
+    console.log(legends)
+
+
+
+      
+
+// END Data Call
+        //setInterval(function(){
+
+
+
+
+
+
+
+
+
+option = {
+   
+    tooltip: {
+        trigger: 'axis',
+        axisPointer: {
+            type: 'cross',
+            label: {
+                backgroundColor: '#6a7985'
+            }
+        }
+    },
+    legend: {
+        data: legends
+    },
+    
+    toolbox: {
+            left: 'center',
+           
+        },
+    dataZoom: [
+    //     {
+    //     startValue: '2014-06-01'
+    // }, 
+    {
+        type: 'slider', 
+        show:true,
+        reatime:true, 
+        bottom:'auto',
+        start: 10,
+            end: 98,
+    }],
+    grid: {
+        left: '3%',
+        right: '4%',
+        bottom: '3%',
+        containLabel: true
+    },
+    xAxis: [
+        {
+            type: 'category',
+            boundaryGap: false,
+            data: row2_time
+        }
+    ],
+    yAxis: [
+        {
+            type: 'value'
+        }
+    ],
+    series:row2_data
+    
+};
+
+if (option && typeof option === "object") {
+    myChart.setOption(option, true);
+}
+
+}
+});
+
+myChart.on('dataZoom', function (params) {
+    console.log(params);
+    $.ajax({
+        url:new_url,
+        method:'get',
+        success:function(result){
+            new_url = result.next
+            console.log(result);
+            res = result.results
+            for (let i = 0; i < res.length; i++) {
+            row2_data.push({'name': res[i].tag_address,'type':"line", 'data':res[i].value});
+            row2_time.push(res[i].logged_at);
+            legends.push(res[i].tag_address);
+            
+        }
+            
+        }
+    });
+    
+    option = {
+   
+   tooltip: {
+       trigger: 'axis',
+       axisPointer: {
+           type: 'cross',
+           label: {
+               backgroundColor: '#6a7985'
+           }
+       }
+   },
+   legend: {
+       data: legends
+   },
+   
+   toolbox: {
+           left: 'center',
+          
+       },
+   dataZoom: [
+   //     {
+   //     startValue: '2014-06-01'
+   // }, 
+   {
+       type: 'slider', 
+       show:true,
+       reatime:true, 
+       bottom:'auto',
+       start: 10,
+           end: 98,
+   }],
+   grid: {
+       left: '3%',
+       right: '4%',
+       bottom: '3%',
+       containLabel: true
+   },
+   xAxis: [
+       {
+           type: 'category',
+           boundaryGap: false,
+           data: row2_time
+       }
+   ],
+   yAxis: [
+       {
+           type: 'value'
+       }
+   ],
+   series:row2_data
+   
+};
+    if (option && typeof option === "object") {
+    myChart.setOption(option, true);
+}
+});
+
+
+</script>
+
+
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,493 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load compress %}
+
+{% block style_block %}
+<link href="/static/oscda/assets/plugins/select2/dist/css/select2.min.css" rel="stylesheet" type="text/css" />
+<link href="/static/oscda/assets/plugins/bootstrap-select/bootstrap-select.min.css" rel="stylesheet" />
+<link href="/static/oscda/assets/plugins/bootstrap-touchspin/dist/jquery.bootstrap-touchspin.min.css" rel="stylesheet" />
+<link href="/static/oscda/assets/plugins/multiselect/css/multi-select.css" rel="stylesheet" type="text/css" />
+{% compress css %}
+<link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+{% endcompress %}
+{% compress css %}
+<link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css"%}">
+{% endcompress %}
+
+{% endblock %}
+
+{% block body_block %}
+<ul style="display: none" class="fac_id"></ul>
+
+<div class="row page-titles">
+       
+</div>
+
+<div class="row m-0">
+    <div class="card w-100 align-self-center" style="box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.06); border:none">
+       <h2 class="text-center" style="background: #1d88e5;font-size: 22px;color: #fff;font-weight: 500;padding: 5px 0;margin-bottom:20px"> Select Tags To Generate Alert</h2>
+        <form action="/alerts/" class="top_form m-auto" style="width:95%" method="POST">
+            {% csrf_token  %}
+            <div class="row m-0">
+                <div class="chart-text col-xs-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 text-center">
+                    <h5 >Select Project</h5>
+                    <select id="pro_right_name" class="form-control" data-style="form-control btn-secondary" name ="project">
+                        <option value=""></option>
+                        {% for pro in projects  %}
+                        <option value="{{pro.project_name}}" >{{ pro.project_name }}</option>
+                        {% endfor %}
+            
+                    </select>
+                </div>
+                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 text-center">
+                    <h5 >Select Facility</h5>
+                    <select id="fac_right_name" class="form-control" data-style="form-control btn-secondary" name="facility">
+
+                    </select>
+                </div>
+                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 text-center">
+                    <h5 >Select Equipment Type</h5>
+                    <select id="equip_type" class="form-control" data-style="form-control btn-secondary" name="equip_type" >
+                        <option>Please Select Data Type</option>
+                        <option value="bool"> Boolean</option>
+                        <option value="float"> Float</option>
+                    </select>
+                </div>
+                
+            </div>
+            <div class="row m-0" style="padding: 20px 0;">
+                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 text-center">
+                    <h5 >Select Facility Tag</h5>
+                    <select   class="form-control btn-secondary select2  select2-multiple" style="width: 100%;max-height: 10px;" multiple="multiple" data-placeholder="Choose" id = "eqtab" name="tag_add">
+                    </select>
+                </div>
+                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 text-center" id="range" style="display: none;">
+                    <div class="form-group">
+                        <h5 >Select Range</h5>
+                        <div class="row demo-checkbox">
+                            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 text-center">
+                                <input type="number" id="from" name="min_value" placeholder="From" class="form-control">
+                            </div>
+                            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 col-xl-6  text-center">
+                                <input type="number" id="to" name="max_value" placeholder="TO" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 text-center">
+                    <div class="form-group">
+                        <h5>Select Notification Type</h5>
+                        <div class="row demo-checkbox">
+                            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 text-center">
+                                <input type="checkbox" id="vehicle" name="checks[]" value="sms" class="form-control">
+                                <label for="vehicle" style="min-width:10px;">SMS alert</label><br>
+                               <select name="sms_level" id="">
+                                   {% for user_level in user_levels %}
+                                        <option value="{{user_level.user_level}}">{{user_level.user_level}}</option>
+                                   {% endfor %}
+                               </select>
+                            </div>
+                            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 text-center">
+                                <input type="checkbox" id="vehicle5" name="checks[]" value="email" class="form-control">
+                                <label for="vehicle5" style="min-width:10px;">Email alert</label><br>
+                                <select name="email_level" id="">
+                                    {% for user_level in user_levels %}
+                                         <option value="{{user_level.user_level}}">{{user_level.user_level}}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-right" style="padding-bottom: 10px;">
+                    <button id="export" class="btn btn-success" type="submit">Create Alert</button>
+                </div>
+                
+            
+        </form>
+    </div>
+</div>
+
+
+ 
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Current Alerts Tags</h4>
+                <div class="table-responsive">
+                    <table id="p_alarm_table" class="display responsive nowrap dataTable no-footer dtr-inline collapsed" cellspacing="0" width="100%">
+                        <thead class="topbar" style="color:#fff;position:relative!important;z-index:0;">
+                            <tr>
+                              <!-- <th></th> -->
+                              <th style="display: none;">id</th>
+                              <th class="text-center" scope="col">Tag Address</th>
+                              <th class="text-center" scope="col">Tag Description</th>
+                              <th class="text-center" scope="col">Min Value</th>
+                              <th class="text-center" scope="col">Max value</th>
+                              <th class="text-center" scope="col">Alert Type</th>
+                              <th class="text-center" scope="col">Actions</th>
+                              
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for alert in alerts %}
+                            <tr>
+                                <td style="display: none;">{{alert.id}}</td>
+                                <td class="text-center">{{alert.tag_address}}</td>
+                                <td class="text-center">{{alert.tag_description}}</td>
+                                <td class="text-center">{{alert.min_value}}</td>
+                                <td class="text-center">{{alert.max_value}}</td>
+                                <td class="text-center">{% if alert.sms %} SMS,    {% endif %}
+                                    {% if alert.email %} EMAIL {% endif %}
+                                </td class="text-center">
+                                <td  class="text-center"style="display: inline-flex; ">
+                                    <button type="button" id="edit_doc" class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn" onclick="open_model('{{alert.id}}')"data-toggle="modal" data-target="#edit-doc" style="font-size: 22px;"><i class="fas fa-pencil-alt" style="background: #27c6da;color: #fff;padding: 13px;border-radius: 30px;"></i></button>
+                                    <button type="button" id="delete_doc-1" class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn" onclick="delete_alert('{{alert.id}}')" data-toggle="tooltip" data-original-title="Delete" style="font-size: 22px;"><i class="fas fa-trash-alt" style="background: red;color: #fff;padding: 13px 15px;border-radius: 30px;"></i></button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="edit-doc" class="modal fade in all-form" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background:#26c6da">
+              <h4 class="modal-title" id="myModalLabel" style="text-align:center; color:#fff;font-weight:500">Update Document</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true" style="color:#fff;opacity:1">×</button>
+               </div>
+            <div class="modal-body">
+                <form class="form-horizontal form-material">
+                  {% csrf_token %}
+                    <div class="form-group">
+                      <input type="hidden" style="display: none" id="doc_id" name="id">
+                      <div class="row">
+                       <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center">
+                           <h1 style="display: none;" id="tag_id"></h1>
+                        <h5 >Tag Address</h5>
+                        <input type="text" name="tag_description" id="tag_des" class="form-control " style="text-align: center;" readonly>
+                   
+                        
+
+                        </div>
+                        
+
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center" id="range1" style="display: none;">
+                            <div class="form-group">
+                                <h5 >Select Range</h5>
+                                <div class="row demo-checkbox">
+                                    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 text-center">
+                                        <input type="number" id="from1" name="min_value" placeholder="From" class="form-control">
+                                    </div>
+                                    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 col-xl-6  text-center">
+                                        <input type="number" id="to1" name="max_value" placeholder="TO" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center">
+                            <div class="form-group">
+                                <h5>Select Notification Type</h5>
+                                <div class="row demo-checkbox">
+                                    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 text-center">
+                                        <input type="checkbox" id="vehicle1" name="checks[]" value="sms" class="form-control">
+                                        <label for="vehicle1" style="min-width:10px;">SMS alert</label><br>
+                                    </div>
+                                    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 text-center">
+                                        <input type="checkbox" id="vehicle2" name="checks[]" value="email" class="form-control">
+                                        <label for="vehicle2" style="min-width:10px;">Email alert</label><br>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                      
+                    </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success waves-effect" onclick="update_alert()" >Update</button>
+                <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+      </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+{% endblock %}
+{% block script_block %}
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/JSZip-2.5.0/jszip.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/pdfmake.min.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/pdfmake-0.1.36/vfs_fonts.js" %}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.print.min.js"%}"></script>
+{% endcompress %}
+
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/buttons.html5.min.js"%}"></script>
+{% endcompress %}
+
+<script src="/static/oscda/assets/plugins/select2/dist/js/select2.full.min.js" type="text/javascript"></script>
+
+<script src="/static/oscda/assets/plugins/moment/moment.js"></script>
+<script>
+  $(".js-example-basic-multiple").select2({
+    tags: true,
+    maximumSelectionLength: 5
+    
+  })
+</script>
+
+<script src="/static/oscda/assets/plugins/timepicker/bootstrap-timepicker.min.js"></script>
+<script src="/static/oscda/assets/plugins/daterangepicker/daterangepicker.js"></script>
+<script type="text/javascript">
+
+
+$('.timeseconds').daterangepicker({
+          timePicker: true,
+          timePickerIncrement: 30,
+          timePicker24Hour: true,
+          timePickerSeconds: true,
+          locale: {
+              format:'YYYY/MM/DD H:mm:ss'
+          }
+      });
+
+
+$('#pro_right_name').change(function() {
+     $("#fac_right_name").empty()
+        var proj_name = $("#pro_right_name").val();
+     $.ajax({
+     url:"/get_fac/" +proj_name+"/",
+     type: 'GET',
+     success:function (result) {
+       for(var i=0;i<result.length;i++){
+         $('#fac_right_name').append('<option value="'+result[i].facility_name+'">'+result[i].facility_name+'</option>')
+    $('#proj_store').addClass(proj_name)
+    var stored_class = $('#proj_store').attr('class');
+     
+        }
+    
+     },
+
+             });
+  });
+
+
+      $('#fac_right_name').change(function(){
+          var proj_names = $('#pro_right_name').val();
+                    $("#eqtab").empty()
+                    $('#eqtab').select2({});
+                   var data_type = "float"
+                //    $('#equip_type').append('<option value = "bool">BOOL</option><option value = "float">Float</option>')
+                    
+             var fac_name = $("#fac_right_name").val();
+        //           $.ajax({
+        //           url:"/qr/maint/get_eq_tags/"+fac_name+"/?data_type=float",
+        //           type: 'GET',
+        //           success:function (result) {
+        //             for(var i=0;i<result.length;i++){
+        //               $('#eqtab').append('<option value = "bool">BOOL</option>')
+        //   }
+        //           },
+        //       });
+             
+});
+
+$('#equip_type').change(function(){
+        //   var proj_names = $('#pro_right_name').val();
+          var type= $('#equip_type').val();
+          if (type=="float"){
+              $('#range').show();
+          }else{
+            $('#range').hide();
+          }
+                    $("#eqtab").empty()
+                    $('#eqtab').select2({});
+                   var data_type = "float"
+                //    $('#equip_type').append('<option value = "bool">BOOL</option><option value = "float">Float</option>')
+                    
+             var fac_name = $("#fac_right_name").val();
+             console.log(fac_name);
+                  $.ajax({
+                  url:"/qr/alert_equip_tags/"+fac_name+"/?data_type="+type,
+                  type: 'GET',
+                  success:function (result) {
+                      console.log(result,"aisa kaise/.....");
+                    for(var i=0;i<result.length;i++){
+                        $('#eqtab').append('<option value = '+result[i].tag_address+'>'+result[i].tag_address+' - '+result[i].tag_description+'</option>')
+          }
+                  },
+              });
+             
+});
+        
+    $('#eqtab').on("select2:select", function(e) {
+     
+      var proj_names = $('#pro_right_name').val();
+      var fac_name = $("#fac_right_name").val();
+      var tag_list = $(this).val()
+    
+                // console.log('Selecting', e.params.data.text);
+                $("#seleted_tag_ids").append(
+                  
+                  '<li class="select2-selection__choice" title="'+e.params.data.text+'"><span class="select2-selection__choice__remove" role="presentation">×</span>'+e.params.data.text+'</li>'
+                                 )
+                $('.fac_id').append('<li id="' + tag_list + '">'+tag_list+'</li>')
+
+        });
+function delete_alert(id) {
+    var confirmation = confirm("Do you really want to delete?");
+     if( confirmation == true ) {
+      var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+     function csrfSafeMethod(method) {
+       return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+   }
+
+   $.ajaxSetup({
+       beforeSend: function(xhr, settings) {
+           if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+               xhr.setRequestHeader("X-CSRFToken", csrftoken);
+           }
+       }
+   });
+    $.ajax({
+                  url:"/api/alert/alert_crud/"+id,
+                  type: 'DELETE',
+                  success:function (result) {
+                      location.reload();
+        //             for(var i=0;i<result.length;i++){
+        //                 $('#eqtab').append('<option value = '+result[i].tag_address+'>'+result[i].tag_address+' - '+result[i].tag_description+'</option>')
+        //   }
+                  },
+              });   
+}
+}
+function open_model(id){
+    $('tr').each(function() {
+        console.log("out");
+             $(this).click(function() {
+                 console.log('klkl');
+                var tag_id = $(this).children('td:first-child').text();
+                var tag_address = $(this).children('td:first-child +td').text();
+                var min_value = $(this).children('td:first-child +td +td +td').text();
+                var max_value = $(this).children('td:first-child +td +td +td +td').text();
+                var alert_type = $(this).children('td:first-child +td +td +td +td +td').text();
+              
+                  var al=alert_type.replace(/\s/g,'')
+                      var rt=al.split(',')
+                      console.log(al);
+                      $("#tag_des").val(tag_address)   
+                      $("#tag_id").text(tag_id) 
+                      $("#from1").val(min_value)
+                      $("#to1").val(max_value)
+                        for(var i=0;i<=rt.length;i++){
+                
+                if (rt[i] == 'SMS' ){
+                    console.log(rt[i]);
+                   
+                    $('#vehicle1').prop("checked", true );
+                        }
+                else if(rt[i] == 'EMAIL' )  {
+                    $('#vehicle2').prop("checked", true );
+                }
+            }
+            if(min_value == 'None' || min_value == ''){
+                console.log(min_value);
+
+            }
+            else{
+                $("#range1").removeAttr('style')
+            }
+             
+            });
+    });
+
+            
+}
+
+function update_alert() {
+    
+    var id=$("#tag_id").text()    
+                          var tag=$("#tag_des").val() 
+                          var sms=$('#vehicle1').is(":checked")
+                          var email=$('#vehicle2').is(":checked")
+                          var min=$('#from1').val()
+                          var max=$("#to1").val()
+                          console.log(id)
+
+                      var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+                function csrfSafeMethod(method) {
+                return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+            }
+                $.ajaxSetup({
+                    beforeSend: function(xhr, settings) {
+                    if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+                            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                    }
+                    }
+                });
+                $.ajax({
+                    type: "PUT",
+                    url: "/api/alert/alert_crud/"+id+"/",
+                    data:{
+                    'min_value':min,
+                    'max_value':max,
+                    'sms':sms,
+                    'email':email,
+                        },
+                    headers: {'X-CSRF-Token': csrftoken},
+                    success: function (data) {
+                        location.reload()
+
+             
+
+            } 
+                  
+                
+          
+           
+            
+    
+            });
+            
+          
+     
+}
+</script>
+
+
+{% endblock %}

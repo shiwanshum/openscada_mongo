@@ -1,0 +1,258 @@
+{% extends "base.html"%}
+{% load static %}
+{% block body_block %}
+<style>
+
+#SvgjsSvg1000{
+  width: 100%;
+  height:458px;
+}
+</style>
+<div class="row page-titles">
+  <a class="btn btn-info"href="#">Back to PUT-211</a>
+</div>
+<div class="row">
+  <div class="col-lg-12">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title text-center">Overload Troubleshoot Guide Step by Step
+            <a href="/static/manuals/OCR.pdf" target="_blank"> Click here</a> For Detailed Manual
+          </h4>
+          <div id="drawing" style="margin:10px auto; width:1700px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+{% endblock %}
+{% block script_block %}
+<script src="{% static "vendor/flowchart/dist/flowsvg.js"%}"></script>
+<script src="{% static "vendor/flowchart/dist/flowsvg.min.js"%}"></script>
+<script src="{% static "vendor/flowchart/dist/svg.js"%}"></script>
+
+<script>
+
+    flowSVG.draw(SVG('drawing').size(1200, 1800));
+    flowSVG.config({
+        interactive: true,
+        showButtons: false,
+        connectorLength: 60,
+        scrollto: true
+    });
+    flowSVG.shapes(
+        [
+            {
+			label: 'knowPolicy',
+			type: 'decision',
+			text: [
+				'Check OCR Setting',
+                'For Manual Click Yes',
+                'For Next reason Click No'
+			],
+			yes: 'ocr',
+			no: 'voltage'
+		},
+    {
+        label: 'ocr',
+        type: 'finish',
+        text: [
+            'For Change the OCR Setting',
+            'Please follow this Manual'
+        ],
+        links: [
+            {
+                text: 'Click Here For Manuals',
+                url: '/static/manuals/OCR.pdf',
+                target: '_blank'
+
+            }],
+
+
+
+        tip: {title: 'Note',
+        text:
+        [
+            'PLease Inform others',
+            'before repairing',
+            'or replacing the Belt',
+
+            'to comply.'
+        ]}
+    },
+    {
+			label: 'voltage',
+			type: 'decision',
+			text: [
+                'Check Voltage ',
+                'Parameters',
+                'For Manual Click Yes',
+                'For Next reason Click No'
+            ],
+            yes: 'voltagemanual',
+			no: 'winding'
+		},
+    {
+        label: 'voltagemanual',
+        type: 'finish',
+        text: [
+            'For help in Voltage parameters',
+            'Please follow this Manual'
+        ],
+        links: [
+            {
+                text: 'Click Here For Manuals',
+                url: '#',
+                target: '_blank'
+
+            }],
+
+
+
+        tip: {title: 'Note',
+        text:
+        [
+            'PLease Inform others',
+            'before repairing',
+            'or replacing the Belt',
+
+            'to comply.'
+        ]}
+    },
+    {
+			label: 'winding',
+			type: 'decision',
+			text: [
+                'Check for Winding  ',
+                'Resistance & parameters',
+                'For Manual Click Yes',
+                'For Next reason Click No'
+            ],
+            yes: 'basereplace',
+			no: 'insulation'
+		},
+    {
+        label: 'basereplace',
+        type: 'finish',
+        text: [
+            'For Checking the ',
+             'Winding Resistance',
+            ' Please follow this Manual'
+        ],
+        links: [
+            {
+                text: 'Click Here For Manuals',
+                url: '#',
+                target: '_blank'
+
+            }],
+
+
+
+        tip: {title: 'Note',
+        text:
+        [
+            'PLease Inform others',
+            'before repairing',
+            'or replacing the Belt',
+
+            'to comply.'
+        ]}
+    },
+    {
+      label: 'insulation',
+      type: 'decision',
+      text: [
+                'Check for Insulation',
+                'Resistance & parameters',
+                'For Manual Click Yes',
+                'For Next reason Click No'
+            ],
+            yes: 'insulreplace',
+      no: 'driven'
+    },
+    {
+        label: 'insulreplace',
+        type: 'finish',
+        text: [
+            'For check the resistance',
+            'Please follow this Manual'
+        ],
+        links: [
+            {
+                text: 'Click Here For Manuals',
+                url: '#',
+                target: '_blank'
+
+            }],
+
+
+
+        tip: {title: 'Note',
+        text:
+        [
+            'PLease Inform others',
+            'before repairing',
+            'or replacing the Belt',
+
+            'to comply.'
+        ]}
+    },
+
+    {
+      label: 'driven',
+      type: 'decision',
+      text: [
+                'Check for driven load',
+
+                'For Manual Click Yes',
+                'For Next reason Click No'
+            ],
+            yes: 'contacts',
+      no: 'sv'
+    },
+
+    {
+        label: 'contacts',
+        type: 'finish',
+        text: [
+            'Check driven load',
+            'Manual'
+        ],
+        links: [
+            {
+                text: 'Click Here For Manuals',
+                url: '#',
+                target: '_blank'
+
+            }],
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ]);
+</script>
+
+
+
+
+
+
+
+
+
+
+  {% endblock %}

@@ -1,0 +1,168 @@
+
+
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% load widget_tweaks %}
+{% block body_block %}
+
+
+<link rel="stylesheet" src="{% static "vendor/bootstrap/css/bootstrap-datetimepicker.css"%}">
+
+
+
+
+
+
+
+
+
+
+{# Page Starts From Here---------------------------------------------------------------------------------------------------------- #}
+
+<form method="get">
+   <div class="well" style="margin-top: 0">
+     <h4 style="margin-top: 0">Filter</h4>
+     <div class="row">
+       <div class="form-group col-sm-4 col-md-3">
+         {{ filter.form.equip_id.label_tag }}
+         {% render_field filter.form.equip_id class="form-control" %}
+       </div>
+       <div class="form-group col-sm-4 col-md-3">
+         {{ filter.form.temperature.label_tag }}
+         {% render_field filter.form.temperature class="form-control" %}
+
+       </div>
+       <div class="form-group col-sm-4 col-md-3">
+         {{ filter.form.vibration.label_tag }}
+         {% render_field filter.form.vibration class="form-control" %}
+       </div>
+       <div class="form-group col-sm-4 col-md-3">
+         {{ filter.form.frequency.label_tag }}
+         {% render_field filter.form.frequency class="form-control" %}
+       </div>
+       <div class="form-group col-sm-4 col-md-3">
+         {{ filter.form.current.label_tag }}
+         {% render_field filter.form.current class="form-control" %}
+       </div>
+       <div class="form-group col-sm-4 col-md-3">
+         {{ filter.form.date.label_tag }}
+         {% render_field filter.form.date class="form-control" %}
+       </div>
+
+
+
+
+     </div>
+     <button type="submit" class="btn btn-primary btn-md">
+       <i class="fa fa-search"></i> Search
+     </button>
+    <a class="btn btn-warning btn-md" href="{% url 'sample_echart_filter:search' %}"> <i class="fa fa-refresh"></i>Reset</a>
+
+   </div>
+ </form>
+
+
+
+ {%  if filter  %}
+
+ <table class="table" id="myTable">
+   <thead class="thead-dark">
+     <tr>
+       <th scope="col">ID</th>
+       <th scope="col">EQUIPMENT ID</th>
+       <th scope="col">TEMPERATURE</th>
+       <th scope="col">VIBRATION</th>
+       <th scope="col">FREQUENCY</th>
+       <th scope="col">CURRENT</th>
+       <th scope="col">DATE</th>
+
+     </tr>
+   </thead>
+
+   <tbody>
+ {% for d in filter.qs %}
+     <tr>
+
+       <td>{{d.id}}</td>
+       <td>{{d.equip_id}}</td>
+       <td>{{d.temperature}}</td>
+       <td>{{d.vibration}}</td>
+       <td>{{d.frequency}}</td>
+       <td>{{d.current}}</td>
+       <td>{{ d.date|date:'Y-m-d h:m:s' }}</td>
+     </tr>
+ {% endfor %}
+   </tbody>
+
+ </table>
+
+
+
+
+
+
+ {% else %}
+ <h3> You don't have any data</h3>
+
+ {%  endif %}
+
+
+
+{# Page Ends Here---------------------------------------------------------------------------------------------------------- #}
+
+      <footer class="main-footer">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-6">
+            <p>OpenSCADA &copy; 2018-2019</p>
+          </div>
+          <div class="col-sm-6 text-right">
+            <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a></p>
+            <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+    <!-- JavaScript files-->
+    {# <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script> #}
+
+    <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script type="text/javascript" src="{% static "vendor/bootstrap/js/bootstrap-datetimepicker.js"%}"></script>
+
+
+    <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+    <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+    <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+    <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+    <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+    <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+    <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+
+
+
+
+    <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+      <script src="{% static "vendor/DataTables/datatables.js"%}"></script>
+
+
+    {# <script src="{% static "js/highchart.js"%}"></script> #}
+    <script src="{% static "js/datarefreshfan.js"%}"></script>
+    <script src="{%static "js/sample_echart.js"%}"></script>
+
+
+    <!-- Main File-->
+    <script src="{% static "js/front.js"%}"></script>
+
+
+
+
+
+
+
+
+  {% endblock %}

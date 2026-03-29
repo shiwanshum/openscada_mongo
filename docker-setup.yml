@@ -1,0 +1,110 @@
+version: '3.3'
+
+services:
+
+  openscada:
+    build:
+      context: .
+      dockerfile: ./docker/django/Dockerfile
+    volumes:
+      - .:/app
+    expose:
+      - "8000"
+    ports:
+      - "8000:8000"
+    networks:
+      - openscada_network
+    depends_on:
+      - db
+    links:
+      - db:db
+    command: bash -c "python manage.py makemigrations --noinput && 
+                      python manage.py migrate  --noinput && 
+                      python manage.py createsuperuser --username=dev_tips --email=dev@tips.com --noinput  && 
+                      python manage.py runscript superuser && 
+                      python manage.py runscript project && 
+                      python manage.py runscript facilities && 
+                      python manage.py runscript equips && 
+                      python manage.py runscript tag_list_upload &&
+                      python manage.py runscript alarm_tags_upload &&
+                      python manage.py runscript kepware_model &&
+                      python manage.py runserver 0.0.0.0:8000"
+                      
+
+  celery:
+    build:
+      context: .
+      dockerfile: ./docker/django/Dockerfile
+    volumes:
+      - .:/app
+    networks:
+      - openscada_network
+    depends_on:
+      - db
+      - redis
+    command: celery worker -A openscada --loglevel=info
+  
+  db:
+    image: postgres:9.6
+    environment:
+      - POSTGRES_DB=openscada
+      - POSTGRES_USER=openscada
+      - POSTGRES_PASSWORD=openscada
+      - POSTGRES_HOST_AUTH_METHOD=trust
+      - PG_SYSTEM_MAX_CONNECTIONS=1500
+      - PG_SYSTEM_SHARED_BUFFERS=5GB
+    expose:
+      - "5432"
+    ports:
+      - "5432:5432"
+    networks:
+      - openscada_network
+    volumes:
+      - db_volume:/var/lib/postgresql/data
+    restart: always
+  
+
+    # Redis
+  redis:
+    expose:
+      - "6379"
+    image: redis:5.0.3
+    networks:
+      - openscada_network
+    restart: always
+    logging:
+      driver: none
+
+  nginx:
+    build: ./docker/nginx
+    expose:
+      - "80"
+    ports:
+      - 80:80
+    networks:
+      - openscada_network
+    volumes:
+      - .:/app
+      - staticfiles:/static
+    links:
+      - openscada:openscada
+    
+  pgadmin:
+      container_name: pgadmin
+      image: dpage/pgadmin4
+      environment:
+        - PGADMIN_DEFAULT_EMAIL=pgadmin4@pgadmin.org
+        - PGADMIN_DEFAULT_PASSWORD=admin
+      ports:
+        - "5050:80"
+      depends_on:
+        - db
+
+
+networks:
+  openscada_network:
+    driver: bridge
+
+volumes:
+  db_volume:
+  staticfiles:

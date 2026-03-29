@@ -1,0 +1,520 @@
+{% extends "base.html"%}
+
+{% load static %}
+{% block style_block %}
+    <link rel="stylesheet" href="{% static "oscda/assets/plugins/dropify/dist/css/dropify.min.css" %}">
+{% endblock %}
+{% block body_block %}
+<style media="screen">
+  .dropify-message p {text-align:center;}
+</style>
+
+<div class="row page-titles">
+  <div class="col-md-5 col-8 align-self-center">
+      <button type="button" class="btn btn-info btn-rounded" data-toggle="modal" data-target="#add-model">Add New Model</button>
+  </div>
+</div>
+<div class="row el-element-overlay">
+
+    <div class="col-md-3" style="max-height: 790px;overflow: scroll;">
+      <!-- <div class="card" style="background:transparent;"> -->
+        <h4 class="card-title text-center">Models</h4>
+        <!-- <h6 class="card-subtitle m-b-20 text-muted">You can use scroll down effect <code>el-overlay scrl-dwn</code></h6> </div> -->
+        {% for model in models %}
+    <div class="col-lg-12 col-md-12">
+        <div class="card">
+
+            <div class="el-card-item">
+                <div class="el-card-avatar el-overlay-1"> <img src="{{model.model_photo.url}}" alt="user" id ="model_img-{{model.id}}"/>
+                    <div class="el-overlay scrl-dwn">
+                        <ul class="el-info">
+                            <li><a class="btn default btn-outline image-popup-vertical-fit" onclick="updatemodel({{model.id}})"><i class="mdi mdi-pencil"></i></a></li>
+                            <li><a class="btn default btn-outline image-popup-vertical-fit" href="javascript:void(0);" onclick="deletemodel({{model.id}})"><i class="mdi mdi-delete"></i></a></li>
+                            <li><a class="btn default btn-outline" href="javascript:void(0);" onclick="getparts({{model.id}})"><i class="mdi mdi-arrow-right-bold"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="el-card-content">
+                    <h3 class="box-title" id="model_name-{{model.id}}">{{model.model_name}}</h3>
+                    <br/>
+
+                  </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+  <!-- </div> -->
+</div>
+<div class="col-md-8" style="max-height: 790px;overflow: scroll;">
+  <!-- <div class="card" style="background:transparent;"> -->
+    <h4 class="card-title text-center">Parts</h4>
+    <!-- <h6 class="card-subtitle m-b-20 text-muted">You can use scroll down effect <code>el-overlay scrl-dwn</code></h6> </div> -->
+  <div class="row"id = "partsdata">
+
+<!-- <div class="col-lg-12 col-md-12">
+    <div class="card">
+
+        <div class="el-card-item">
+            <div class="el-card-avatar el-overlay-1"> <img src="{{model.model_photo.url}}" alt="user" />
+                <div class="el-overlay scrl-dwn">
+                    <ul class="el-info">
+                        <li><a class="btn default btn-outline image-popup-vertical-fit" href="../plugins/images/users/1.jpg"><i class="icon-magnifier"></i></a></li>
+                        <li><a class="btn default btn-outline" href="javascript:void(0);"><i class="icon-link"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="el-card-content">
+                <h3 class="box-title">{{model.model_name}}</h3>
+                <br/> </div>
+        </div>
+    </div>
+</div> -->
+</div>
+
+
+<!-- </div> -->
+</div>
+</div>
+<div id="add-new-part" class="modal fade in" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title" id="myModalLabel" style="text-align:center;">Add Model Parts</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+               </div>
+            <div class="modal-body">
+
+                <form class="form p-t-20" method="post" action="{% url "quality:modelPartUpdate" %}" enctype="multipart/form-data">
+                  {% csrf_token %}
+                  <div class="form-group">
+                    <label for="exampleInputuname">Part Name</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="basic-addon1">
+                          <i class="mdi mdi-car-service"></i>
+                        </span>
+                      </div>
+                      <input type="text" class="form-control" id="exampleInputuname" name ="add-part">
+                        <!-- <input type="text" class="form-control" id="exampleInputuname" name ="add-part" hidden> -->
+                    </div>
+                  </div>
+                                            <div class="form-group">
+                                              <label>Models</label>
+                                              <div class="input-group">
+                                                  <div class="input-group-prepend">
+                                                      <span class="input-group-text" id="basic-addon1">
+                                                          <i class="ti-angle-double-down"></i>
+                                                      </span>
+                                                  </div>
+                                              <input type="text"  id="model" name="part-model" class="form-control" readonly>
+                                              </div>
+                                            </div>
+                                        <div class="form-group">
+                                          <label>Part Reasons</label>
+                                              <div class="input-group">
+                                                  <input type="text" class="form-control" id="Degree" name="reason[]" value="" >
+                                                  <div class="input-group-append">
+                                                      <button class="btn btn-success" type="button" onclick="education_fields();"><i class="fa fa-plus"></i></button>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                          <div id="education_fields"></div>
+
+                                            <div class="form-group">
+                                                <label for="input-file-max-fs">Upload Image Of Part</label>
+                                                <input type="file" id="input-file-max-fs" class="dropify" name ="image" data-max-file-size="0.5M" />
+                                            </div>
+                                            <div class="modal-footer">
+                                            <button type="submit" class="btn btn-success waves-effect waves-light m-r-10" >Submit</button>
+                                            <button type="button" class="btn btn-inverse waves-effect waves-light" data-dismiss="modal">Cancel</button>
+
+            </div>
+        </div>
+      </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+</div>
+
+
+<div id="update-part" class="modal fade in" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title" id="myModalLabel" style="text-align:center;">Update Model Parts And Reasons</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+               </div>
+            <div class="modal-body">
+
+                <form class="form p-t-20" method="post" action="{% url "quality:modelPartUpdate" %}" enctype="multipart/form-data">
+                  {% csrf_token %}
+                  <div class="form-group">
+                    <label for="exampleInputuname">Part Name</label>
+                    <div class="input-group">
+                      <div class="input-group-prepend">
+                        <span class="input-group-text" id="basic-addon1">
+                          <i class="mdi mdi-car-service"></i>
+                        </span>
+                      </div>
+                      <input type="text" class="form-control" id="updatepartname" name ="part-name">
+                        <input type="text" class="form-control" id="updatepartid" name ="update-part" hidden>
+                    </div>
+                  </div>
+                                            <div class="form-group">
+                                              <label>Models</label>
+                                              <div class="input-group">
+                                                  <div class="input-group-prepend">
+                                                      <span class="input-group-text" id="basic-addon1">
+                                                          <i class="ti-angle-double-down"></i>
+                                                      </span>
+                                                  </div>
+                                              <input type="text"  id="model-name" name="part-model" class="form-control" readonly>
+                                              </div>
+                                            </div>
+                      <div class="form-group" >
+                    <label>Part reason</label>
+                    <div id="part-reasons"></div>
+                    </div>
+                                            <div class="form-group">
+                                                <label for="input-file-max-fs">Upload Image Of Part</label>
+                                                <input type="file" id="input-file-max-fs" class="dropify" name ="part-image" data-max-file-size="0.5M" />
+                                            </div>
+                                            <div class="modal-footer">
+                                            <button type="submit" class="btn btn-success waves-effect waves-light m-r-10" >Submit</button>
+                                            <button type="button" class="btn btn-inverse waves-effect waves-light" data-dismiss="modal">Cancel</button>
+
+            </div>
+        </div>
+      </form>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+</div>
+
+<!-- Model Create and Update Modal -->
+  <div id="add-model" class="modal fade in" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="myModalLabel" style="text-align:center;">Add Model</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        </div>
+        <div class="modal-body">
+          <form class="form p-t-20" method="POST" action="/model/" enctype="multipart/form-data">
+            <div class="form-group">
+              <label for="exampleInputuname">Model Name</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1">
+                    <i class="mdi mdi-car-service"></i>
+                  </span>
+                </div>
+                <input type="text" class="form-control" id="exampleInputuname4" name ="add" hidden>
+                <input type="text" class="form-control" id="exampleInputuname4" name ="name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="input-file-max-fs">Upload Image Of Model</label>
+              <input type="file" id="input-file-max-fs4" class="dropify" name ="image" data-max-file-size="0.5M" />
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-success waves-effect waves-light m-r-10">Submit</a>
+              <button type="button" class="btn btn-inverse waves-effect waves-light" data-dismiss="modal">Cancel</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div id="update-model" class="modal fade in" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="myModalLabel" style="text-align:center;">Update Model</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        </div>
+        <div class="modal-body">
+          <form class="form p-t-20" method="POST" action="/model/" enctype="multipart/form-data">
+            <div class="form-group">
+              <label for="exampleInputuname">Model Name</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1">
+                    <i class="mdi mdi-car-service"></i>
+                  </span>
+                </div>
+                <input type="text" class="form-control" id="updatemodelid" name ="update" hidden>
+                <input type="text" class="form-control" id="updatemodelname" name ="name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="input-file-max-fs">Upload Image Of Model</label>
+              <input type="file" id="updatemodelimg" class="dropify" name ="image" data-max-file-size="0.5M" />
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-success waves-effect waves-light m-r-10" >Submit</a>
+              <button type="button" class="btn btn-inverse waves-effect waves-light" data-dismiss="modal">Cancel</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block script_block %}
+<script src="{% static "oscda/assets/plugins/dropify/dist/js/dropify.min.js"%}"></script>
+<script>
+ $(document).ready(function() {
+     // Basic
+     $('.dropify').dropify();
+
+
+
+     // Used events
+     var drEvent = $('#input-file-events').dropify();
+
+     drEvent.on('dropify.beforeClear', function(event, element) {
+         return confirm("Do you really want to delete \"" + element.file.name + "\" ?");
+     });
+
+     drEvent.on('dropify.afterClear', function(event, element) {
+         alert('File deleted');
+     });
+
+     drEvent.on('dropify.errors', function(event, element) {
+         console.log('Has Errors');
+     });
+
+     var drDestroy = $('#input-file-to-destroy').dropify();
+     drDestroy = drDestroy.data('dropify')
+     $('#toggleDropify').on('click', function(e) {
+         e.preventDefault();
+         if (drDestroy.isDropified()) {
+             drDestroy.destroy();
+         } else {
+             drDestroy.init();
+         }
+     })
+ });
+
+  function getparts(id) {
+    var text = $('#model_name-'+id).text();
+    $('#model').val(text);
+    $.ajax({
+        type:"GET",
+        url: "/api/model/parts/"+id+"/",
+        success: function(response){
+          if (document.getElementById('partsdata').innerHTML != ""){
+            document.getElementById('partsdata').innerHTML = "";
+          }
+          if (response.length == 0){
+            var div_add = document.createElement("div");
+              // div.style.width = "100px";
+              // div.style.height = "100px";
+              // div.style.background = "red";
+              // div.style.color = "white";
+              div_add.classList.add("col-lg-2");
+            div_add.innerHTML ='<a href="javascript:void(0);" data-toggle="modal" data-target="#add-new-part"><div id="created" class="card text-center" style="height:271px !important;" >'
+                            +' <img  src="/static/img/20_car.png"  alt="" style= "width: 100%;">'
+                            // +'<button type="button" class="btn btn-info btn-rounded" data-toggle="modal" data-target="#add-doc">Add New Model</button>'
+                            +' <div  class="card-body" style="padding:47px 8px;">'
+                            +' <h6 class="btn btn-info btn-rounded" >ADD NEW PART</h6>'
+                            +'</div>'
+                            +'</div></a>'
+            document.getElementById("partsdata").appendChild(div_add);
+
+          }
+          for (var i = 0; i < response.length; i++) {
+            console.log(response[i].parts_name);
+            part_cat = response[i].parts_name;
+            // console.log(part_cat);
+            // array[i]
+          var div = document.createElement("div");
+            // div.style.width = "100px";
+            // div.style.height = "100px";
+            // div.style.background = "red";
+            // div.style.color = "white";
+            div.classList.add("col-lg-2");
+
+
+            div.innerHTML = '<div id="created" class="card" style="height:271px !important;" >'
+                            +'<input type="text" id = "model-name'+ response[i].id +'" value="'+ text +'" hidden>'
+                            +' <img  src="'+ response[i].parts_photo +'"  alt="" style= "width: 100%; height: 140px;">'
+                            +' <div  class="card-body text-center" style ="font-size:18px;">'
+                            +' <h6 id="part_name_data'+ response[i].id +'" style="min-height:32px;"> '+ response[i].parts_name +' </h6>'
+                            +' <a href ="javascript:void(0);" onclick="deletepart('+response[i].id+')" style="float:left;">'
+                            +'<i class = "mdi mdi-delete" style="font-size: 35px;"></i>'
+                            +'</a>'
+                            +'<a href ="javascript:void(0);" onclick="updatepart('+response[i].id+')" style="float:right;">'
+                            +'<i class = "mdi mdi-pencil" style="font-size: 35px;"></i>'
+                            +'</a>'
+                            +'</div> </div>';
+            // $('#part_name_data').innerHTML = response[i].parts_name;
+            document.getElementById("partsdata").appendChild(div);
+            if ((i + 1) == (response.length)){
+              var div_add = document.createElement("div");
+                // div.style.width = "100px";
+                // div.style.height = "100px";
+                // div.style.background = "red";
+                // div.style.color = "white";
+                div_add.classList.add("col-lg-2");
+              div_add.innerHTML ='<a href="javascript:void(0);" data-toggle="modal" data-target="#add-new-part"><div id="created" class="card text-center" style="height:271px !important;" >'
+                              +' <img  src="/static/img/20_car.png"  alt="" style= "width: 100%;">'
+                              // +'<button type="button" class="btn btn-info btn-rounded" data-toggle="modal" data-target="#add-doc">Add New Model</button>'
+                              +' <div  class="card-body" style="padding:47px 8px;">'
+                              +' <h6 class="btn btn-info btn-rounded" >ADD NEW PART</h6>'
+                              +'</div>'
+                              +'</div></a>'
+              document.getElementById("partsdata").appendChild(div_add);
+            }
+           // console.log(div);
+           // $('#partsdata').append('<div class="col-lg-2 col-md-6 col-sm-6 "><div class="card"> <img  src="/static/quality/img/bonet.png"  alt="" style= "width: 100%; height: 140px;"> <div id="parts_name_data" class="card-body">  </div>  </div> </div>');
+           // $('#parts_name_data').innerHTML = response.parts[i].parts_name;
+             }
+        }
+      });
+
+  };
+
+
+</script>
+<script type="text/javascript">
+function updatemodel(id) {
+    var img = $('#model_img-'+id).attr('src');
+    var text = $('#model_name-'+id).text();
+    $('#updatemodelid').val(id);
+    $('#updatemodelname').val(text);
+    $('.dropify-render  img').attr('src', img);
+    $('.dropify-preview').show();
+    $('#update-model').modal('show');
+  }
+
+
+function deletepart(id) {
+  var r = confirm("Do you really want to delete?");
+  if (r == true) {
+    $.ajax({
+      type:"POST",
+      url: "/model/parts/",
+      data: {'id':id},
+      success: function(response){
+        location.reload();
+      }
+    });
+  }
+}
+function deletemodel(id) {
+  var r = confirm("Do you really want to delete?");
+  if (r == true) {
+  $.ajax({
+      type:"POST",
+      url: "/model/",
+      data: {'id':id, 'delete':'delete'},
+      success: function(response){
+        location.reload();
+      }
+    });
+}
+}
+function updatepart(id){
+  var model_name = $('#model-name'+id).val();
+  var name = $('#part_name_data'+id).text();
+  // alert(name);
+  $("#model-name").val(model_name);
+  $('#updatepartname').val(name);
+  $('#updatepartid').val(id);
+  $.ajax({
+    method: 'GET',
+    url : '/api/model/parts/reason/'+id+'/',
+    success:function(data){
+      if (document.getElementById('part-reasons').innerHTML != ""){
+        document.getElementById('part-reasons').innerHTML = "";
+      }
+      for (var i = 0; i < data.length; i++) {
+        // data[i]
+      var reasons = document.createElement('div');
+      reasons.classList.add("col-md-12");
+      reasons.innerHTML ='<div class="row">'
+                            +'<div class="col-sm-6 nopadding">'
+                              +'<div class="form-group">'
+                                  +'<input type="text" class="form-control"  name="reason[]" value="'+data[i].reason_name+'">'
+                              +'</div>'
+                            +'</div>'
+                            +'<div class="col-sm-6 nopadding">'
+                              +'<div class="form-group">'
+                                +'<div class="checkbox checkbox-success"><input id="checkbox'+i+'" type="checkbox"><label for="checkbox'+i+'">Check me  &nbsp;&nbsp;    </label></div>'
+                              +'</div>'
+                            +'</div>'
+                          +'</div>'
+
+        document.getElementById('part-reasons').appendChild(reasons);
+        if ((i + 1) == (data.length)){
+          var reasons_add = document.createElement('div');
+          reasons_add.classList.add("col-md-12");
+            reasons_add.innerHTML ='<div class="row">'
+                                  // +'<div class="col-sm-6 nopadding">'
+                                  //   +'<div class="form-group">'
+                                  //       +'<input type="text" class="form-control" id="Schoolname" name="Schoolname[]" value="" >'
+                                  //   +'</div>'
+                                  // +'</div>'
+                                +'<div class="col-sm-6 nopadding">'
+                                  +'<div class="form-group">'
+                                    +'<div class="input-group">'
+                                      // +'<div class="checkbox checkbox-success"><input id="checkbox'+i+'" type="checkbox"><label for="checkbox'+i+'">Check me  &nbsp;&nbsp;    </label></div>'
+                                      +'<div class="input-group-append">'
+                                        +'<button class="btn btn-success" type="button" onclick="education_fields();">Add New Part Reason &nbsp;&nbsp; <i class="fa fa-plus"></i></button>'
+                                      +'</div>'
+                                    +'</div>'
+                                  +'</div>'
+                                +'</div>'
+                          +'</div>'
+                        +'<div id="education_fields"></div>'
+          document.getElementById('part-reasons').appendChild(reasons_add);
+        }
+
+
+
+
+      }
+    }
+  });
+  $('#update-part').modal('show');
+}
+var room = 1;
+
+function education_fields() {
+
+    room++;
+    var objTo = document.getElementById('education_fields')
+    var divtest = document.createElement("div");
+    divtest.setAttribute("class", " removeclass" + room);
+    var rdiv = 'removeclass' + room;
+    divtest.innerHTML = '<div class="row">'
++'<div class="col-sm-12">'
+   +'<div class="form-group">'
+     +'<div class="input-group">'
+        +' <input type="text" class="form-control"   name="reason[]" value="" placeholder="New Reason">'
+        +'<div class="input-group-append">'
+            +'<button class="btn btn-danger" type="button" onclick="remove_education_fields('+ room +');"><i class="fa fa-minus"></i></button>'
+        +'</div>'
+     +'</div>'
+   +'</div>'
++'</div>'
+
++'</div>'
++'<div class="clear"></div>'
++'</div>';
+
+    objTo.appendChild(divtest)
+}
+
+function remove_education_fields(rid) {
+    $('.removeclass' + rid).remove();
+}
+
+
+</script>
+{% endblock %}

@@ -1,0 +1,420 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block body_block %}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css">
+<style>
+
+    .alert-warning {
+        text-align: center;
+        font-size: large;
+        color: #090752;
+    }
+
+    .card {
+    margin-bottom: 15px;
+}
+.card_top{
+  margin-top: 10px;
+}
+.btn-sm{
+  padding: .25rem .1rem;
+}
+.dt-buttons {
+    
+    margin-bottom: 0px;
+}
+
+    </style>
+
+<div class="row p-t-20">
+  <div class="card col-xl-12 col-lg-12 c0l-md-12">
+  {% if message %}
+  <div class="alert alert-warning" role="alert" >
+     {{message}}
+  </div>
+  {% endif %}
+  <div class="row">
+     <!-- <div class="card_top col-sm-12 col-md-12 col-lg-12">
+        <div class="card">
+           <div class="card-body">
+              <h4 class="card-title">Upload Facilty List</h4>
+              <h6 class="card-subtitle">Please check the format of csv from sample file</h6>
+              <form action="" method="POST" enctype="multipart/form-data">
+                 {% csrf_token %}
+                 <label for="input-file-now-custom-1">CSV File to Upload</label>
+                 <input type="file" id="input-file-now" class="dropify"  name="files"/>
+                 <div class="form-group" style="margin-bottom: 0;">
+                    <div class=" m-t-10 text-right">
+                       <button class="btn btn-success" type="button" onclick="window.open('/static/sample_pdf/proj.csv')"><i class="fas fa-download" aria-hidden="true"></i> Sample File</button>
+                       <button type="submit"  class="btn btn-success" ><i class="fas fa-upload" aria-hidden="true"></i> Upload File</button>
+                    </div>
+                 </div>
+              </form>
+           </div>
+        </div>
+     </div> -->
+     <div class="card-body wizard-content">
+        <div class="tab-wizard wizard-circle">
+           <h2 style="text-align: center; font-weight: 500;">Facility List Table</h2>
+           <table id="facility_table" class="display responsive nowrap text-center" cellspacing="0" width="100%">
+              <div class="dt-buttons">
+                 <button class="btn btn-info btn-rounded " data-toggle="modal" data-target="#exampleModal" tabindex="0" aria-controls="" type="button"><span>Add New Facility   <i class="mdi mdi-file-excel" aria-hidden="true"></i></span>
+                 </button>
+                 <!-- <div class="col-md-5 col-8 align-self-center"> -->
+                    <button type="button" class="btn btn-info btn-rounded" data-toggle="modal" data-target="#add-model">Upload Csv <i class="fas fa-upload" aria-hidden="true"></i></button>
+                <!-- </div> -->
+                    </div>
+                 <thead style="background: #1d88e5; color:#fff; position:relative!important;">
+                    <tr>
+                       <th  class="sorting" scope="col">PROJECT NAME</th>
+                       <th scope="col">FACILITY NAME</th>
+                       <th scope="col">IP ADDRESS</th>
+                       <th scope="col">REMOTE NETWORK</th>
+                       <th scope="col">ACTION</th>
+                       <th scope="col" style="display:none;"></th>
+                    </tr>
+                 </thead>
+                 <tbody>
+                    {% for facility in facility_names%}
+                    <tr>
+                       <td ><h1 style="display: none;">{{facility.project_name_id}}.</h1>{{facility.project_name}}</td>
+                       <td >{{facility.facility_name}}</td>
+                       <td >{{facility.ip_address}}</td>
+                       <td >{{facility.remote_network}}</td>
+                       
+                       <td scope="col" tabindex="0"  rowspan="1" colspan="1" aria-label="Ideal Cycle: activate to sort column ascending" style="width: 178px;">
+                          <form><button type="button"  class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn"  data-toggle="modal" onclick="get_data()" style="font-size: 15px;"><i class="fas fa-pencil-alt" style="background: #27c6da;color: #fff;padding: 13px;border-radius: 30px;"></i></button>
+                             <button type="submit" class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn"  onclick="Delete()"  style="font-size: 15px;"><i class="fas fa-trash-alt" style="background: red;color: #fff;padding: 13px 15px;border-radius: 30px;"></i></button>
+                          </form>
+                        </td>
+                       <td style="display:none;">{{facility.id}}</td>
+                    </tr>
+                    {% endfor %}
+                 </tbody>
+           </table>
+           </div>
+        </div>
+     </div>
+  </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Enter Facility Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal form-material" id="add_facility" method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-group ">
+                        <div class="col-xs-12">
+                                <Select name="project_name" id="project_name" class="form-control">
+                                <option value="">-----------</option>
+                                {% for project in project_names %}
+                                <option value="{{project.project_name}}">{{project.project_name}}</option>
+                                {% endfor %}
+                            </Select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-xs-12">
+                            <input class="form-control" type="text" required="" placeholder="Enter Facility Name"
+                                name="facility_name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-xs-12">
+                            <input class="form-control" type="text" required="" placeholder="Enter IP Address"
+                                name="ip_address">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <Select name="remote_network" id="remote_network" class="form-control">
+                                <option value="">-----------</option>
+                                <option value="True">True</option>
+                                <option value="False">False</option>
+                            </Select>
+                    </div>
+
+
+
+            </div>
+            <div class=" modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Save changes</button>
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- csv upload model -->
+
+
+<div id="add-model" class="modal fade in" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title" id="myModalLabel" style="text-align:center;">Add Facility list</h4>
+          <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+        </div>
+        <div class="modal-body">
+          <form class="form p-t-20" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <!-- <div class="form-group">
+              <label for="exampleInputuname">sample csv</label>
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text" id="basic-addon1">
+                    <i class="mdi mdi-car-service"></i>
+                  </span>
+                </div>
+                <input type="text" class="form-control" id="exampleInputuname4" name ="add" hidden>
+                <input type="text" class="form-control" id="exampleInputuname4" name ="name">
+              </div>
+            </div> -->
+            <div class="form-group">
+              <label for="input-file-max-fs">Upload Facility list</label>
+              <!-- <input type="file" id="input-file-max-fs4" class="dropify" name ="image" data-max-file-size="0.5M" /> -->
+              <input type="file" id="input-file-now" class="dropify"  name="files"/>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-success waves-effect waves-light m-r-10">Submit</a>
+              <button type="button" class="btn btn-inverse waves-effect waves-light" data-dismiss="modal">Cancel</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+
+<!-- edit facilty model -->
+
+<div class="modal fade all-form" id="edit_modal">
+   <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+         <div class="modal-header">
+            <h4 class="modal-title" id="Title" style="color: #fff;">Edit Project Facilities</h4>
+            <button type="button" class="close"  style="color: #fff;" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+         </div>
+         <div class="modal-body">
+            <form class="form-horizontal form-material" id="edit_facility">
+               {% csrf_token %}
+               <div class="form-group ">
+                  <div class="row">
+                     <div class="col">
+                        <label for="project_name">Project name</label>
+                        <Select name="project_nam" id="project_nam" class="form-control">
+                           <option value="">----- Choose option -----</option>
+                           {% for project in project_names %}
+                           <option value="{{project.id}}.{{project.project_name}}">{{project.project_name}}</option>
+                           {% endfor %}
+                        </Select>
+                     </div>
+                     <div class="col">
+                        <label for="facility_name">Facility name</label> 
+                        <input class="form-control" type="text" required="" id="facility_name" placeholder="Enter Facility Name"
+                           name="facility_name">
+                        <input class="form-control" type="text" id="ids" style="display: none;">    
+                     </div>
+                  </div>
+               </div>
+               <div class="form-group">
+                  <div class="row">
+                     <div class="col">
+                        <label for="ip_address">IP Address</label> 
+                        <input class="form-control" id="ip" type="text" required="" placeholder="Enter IP Address"
+                           name="ip_address">
+                     </div>
+                     <div class="col">
+                        <label for="remote_networ">Remote Network</label> 
+                        <Select name="remote_networ" id="remote_networ" class="form-control">
+                           <option value="">----- Choose option -----</option>
+                           <option value="True">True</option>
+                           <option value="False">False</option>
+                        </Select>
+                     </div>
+                  </div>
+               </div>
+            </form>
+         </div>
+         <div class="modal-footer b-0">
+            <button  type="submit"  id="save2" onclick="update()"  class="btn btn-success">Save</button>
+            <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cancel</button>
+         </div>
+      </div>
+   </div>
+</div>
+
+
+
+{% endblock%}
+
+{% block script_block %}
+
+<script src="/static/oscda/assets/plugins/moment/min/moment.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.validate.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"></script>
+
+
+<script>
+
+
+$("#facility_table").DataTable();  
+window.setTimeout(function() {
+    $(".alert").fadeTo(500, 0).slideUp(500, function(){
+        $(this).remove(); 
+    });
+}, 4000);
+
+
+function get_data(){
+        
+        $('tr').each(function() {
+             $(this).click(function() {
+                var project_name = $(this).children('td:first-child').text();
+                var facility_name = $(this).children('td:first-child +td').text();
+                var ip_address = $(this).children('td:first-child +td +td').text();
+                var remote_network = $(this).children('td:first-child +td +td +td').text();
+                var ids = $(this).children('td:first-child +td +td +td +td +td').text()          
+               // console.log(project_name);
+               // console.log(facility_name);
+               // console.log(ip_address);
+               // console.log(remote_network);
+               // console.log(ids);
+               document.getElementById("project_nam").value =  project_name
+               document.getElementById("facility_name").value = facility_name
+               document.getElementById('ip').value = ip_address
+               document.getElementById('remote_networ').value = remote_network
+               document.getElementById('ids').value = ids
+               $('#edit_modal').modal('show');
+               
+           
+                
+            });
+          
+      });    
+   
+        
+        
+    } 
+
+
+function update(){
+
+   var  project_nam = document.getElementById("project_nam").value
+   var facility_name = document.getElementById("facility_name").value
+   var ip_address = document.getElementById('ip').value
+   var remote_network = document.getElementById('remote_networ').value
+   var ids = document.getElementById('ids').value
+  
+   var pro=project_nam.split(".").join("")
+   for (var i=0; i<=pro.length;i++){
+      var project_name=pro[0]
+   }
+
+
+   var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+                function csrfSafeMethod(method) {
+                return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+            }
+                $.ajaxSetup({
+                    beforeSend: function(xhr, settings) {
+                    if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+                            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                    }
+                    }
+                });
+           
+                
+            $.ajax({
+                    type: "PUT",
+                    url: "/api/configuration/facilities/"+ids+"/",
+                    data:{ 'project_name_id':project_name,
+                           'facility_name':facility_name,
+                           'ip_address':ip_address,
+                           'remote_network':remote_network,
+                        },
+                    headers: {'X-CSRF-Token': csrftoken},
+                    success: function (data) {
+                        
+                        console.log("data", data)
+                 
+                       
+                        $('#edit_modal').modal('hide');
+                        location.reload()
+                        
+          
+                        
+                    
+            }
+               
+                    
+                          
+               });  
+
+
+
+}
+
+
+
+
+    function Delete(){
+        console.log("hello")
+        $('tr').each(function() {
+             $(this).click(function() {
+               var ids = $(this).children('td:first-child +td +td +td +td +td').text()
+                console.log(ids);
+                
+                var csrftoken = $( "[name*='csrfmiddlewaretoken']" ).val();
+                function csrfSafeMethod(method) {
+                return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+               }
+                $.ajaxSetup({
+                    beforeSend: function(xhr, settings) {
+                    if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+                            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                    }
+                    }
+                });
+
+                $.ajax({
+                    type: "DELETE",
+                    url: "/api/configuration/facilities/"+ids+"/",
+                    headers: {'X-CSRF-Token': csrftoken},
+                    success: function (data) {
+                        location.reload()
+               }
+               
+                    
+                });   
+                
+              });
+            
+        });
+                
+    }
+    
+
+
+</script>
+
+{% endblock%}

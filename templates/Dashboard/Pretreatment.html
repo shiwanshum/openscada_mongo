@@ -1,0 +1,326 @@
+
+
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% block body_block %}
+
+<link rel="stylesheet" href="{% static "scada_css/pump_css/pretreat.css" %}"/>
+<link rel="stylesheet" href="{% static "vendor/industrialjs/css/foundation.css"%}"/>
+<link rel="stylesheet" href="{% static "vendor/industrialjs/css/industrial.css"%}"/>
+<link rel="stylesheet" href="{% static "vendor/industrialjs/css/introjs.min.css"%}"/>
+
+{# ######################Popu UP vibration ############################### #}
+
+
+
+
+
+<div id="id01" class="modal">
+
+
+
+  <span onclick="document.getElementById('id01').style.display='none'" class="close" title="Close Modal">&times;</span>
+  <div class="modal-content animate">
+
+  {# <div class="container"> #}
+      <table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th class="text-center" scope="col">#</th>
+        <th class="text-center" scope="col">Problem</th>
+        <th class="text-center" scope="col">Description</th>
+        <th class="text-center" scope="col">Documents</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1</th>
+        <td class="text-center" >Bearing Change</td>
+        <td class="text-center" >Root cause for bearings problem usually such as rusty due to condensation process,ball in housing broken,grease was burn out,a ball bearing nest broken and overload or motor shaft connected with load is not alignment properly.</td>
+        <td class="text-center"> <a href="/static/manuals/fan2.pdf" target="_blank">Read More from Manual</a></td>
+
+      </tr>
+      <tr>
+        <th scope="row">2</th>
+        <td class="text-center">Cleaning Paint Dust</td>
+        <td class="text-center">Keeping the motor clean and free of dust or debris is a great way to ensure it’s using energy efficiently. Not only that, but it’s easy to do and will only take a few minutes to do. Just follow these easy steps to clean your furnace motor:</td>
+        <td class="text-center" ><a href="/static/manuals/fan2.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+      <tr>
+        <th scope="row">3</th>
+        <td class="text-center" >Check Load Balance</td>
+        <td class="text-center" >When an electric motor fails to start, runs intermittently, runs hot, or continually trips its overcurrent device, there my be a variety of causes. Sometimes the trouble lies within the power supply, including branch circuit conductors or motor controller. Another possibility is that the driven load is jammed, binding or mismatched. If the motor itself has developed a fault, the fault may be a burnt wire or connection, a winding failure including insulation deterioration, or a deteriorating bearing.</td>
+        <td class="text-center" ><a href="/static/manuals/op.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+      <tr>
+        <th scope="row">3</th>
+        <td class="text-center" >Equipment Supplier Details</td>
+        <td class="text-center" > For Motors:<a href="mailto:mark.fagan@greenmountfans.co.uk">mark.fagan@greenmountfans.co.uk</a> Conatct No: 44-(0)-1204364362
+          <br>For Fans: <a href="mailto:mark.fagan@greenmountfans.co.uk">mark.fagan@greenmountfans.co.uk</a> Conatct No: 44-(0)-1204364362
+        <br> For Auto Damper: <a href="mailto:teknopoint@rediffmail.com">teknopoint@rediffmail.com</a> Contact No:9870009963
+      <br> For Pumps : <a href="mailto:apvksb@gmail.com">apvksb@gmail.com</a> Conatct No:9971392602 </td>
+        <td class="text-center" ><a href="/static/manuals/contact.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+    </tbody>
+  </table>
+    {# </div> #}
+
+</div>
+</div>
+<script>
+// Get the modal
+var modal = document.getElementById('id01');
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+
+
+
+
+
+
+
+
+{# ######################Popu UP ############################### #}
+
+
+
+
+
+
+
+<img class="random" src="/static/mimics/PT/ptoverview.png" alt="">
+
+
+
+  <div  id="wr1tank" class="industrial tank size one" >
+     <span class="ticks" data-amount="4" data-scale-freq="1"></span>
+        <div class="space"></div>
+          <div class="meter safe"></div>
+  </div>
+
+  <div  id="wr2tank" class="industrial tank size one" >
+     <span class="ticks" data-amount="4" data-scale-freq="1"></span>
+        <div class="space"></div>
+          <div class="meter safe"></div>
+  </div>
+
+  <div  id="wr3tank" class="industrial tank size one" >
+     <span class="ticks" data-amount="4" data-scale-freq="1"></span>
+        <div class="space"></div>
+          <div class="meter safe"></div>
+  </div>
+
+
+  <div  id="wr4tank" class="industrial tank size one" >
+     <span class="ticks" data-amount="4" data-scale-freq="1"></span>
+        <div class="space"></div>
+          <div class="meter safe"></div>
+  </div>
+
+  <div  id="wr5tank" class="industrial tank size one" >
+     <span class="ticks" data-amount="4" data-scale-freq="1"></span>
+        <div class="space"></div>
+          <div class="meter safe"></div>
+  </div>
+
+  <div  id="wr6tank" class="industrial tank size one" >
+     <span class="ticks" data-amount="4" data-scale-freq="1"></span>
+        <div class="space"></div>
+          <div class="meter safe"></div>
+  </div>
+
+  {# #########Pumps########### #}
+
+  <a href="{% url "QRPump:PUT-211"%}">
+    <img  id="wr1pump"src="{% static "mimics/pump/pumpdownred.png" %}" alt=""></a>
+
+    <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="wr2pump"src="{% static "mimics/pump/pumpdownred.png" %}" alt=""></a>
+
+  <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="wr3pump"src="{% static "mimics/pump/pumpdowngreen.png" %}" alt=""></a>
+
+  <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="wr4pump"src="{% static "mimics/pump/pumpdowngreen.png" %}" alt=""></a>
+
+  <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="wr5pump"src="{% static "mimics/pump/pumpdownred.png" %}" alt=""></a>
+
+  <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="wr6pump"src="{% static "mimics/pump/pumpdownred.png" %}" alt=""></a>
+
+  <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="spray1"src="{% static "mimics/spray/sprayoff.png" %}" alt=""></a>
+
+ <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="spray2"src="{% static "mimics/spray/sprayoff.png" %}" alt=""></a>
+
+  <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="spray3"src="{% static "mimics/spray/sprayoff.png" %}" alt=""></a>
+
+  <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="spray4"src="{% static "mimics/spray/sprayoff.png" %}" alt=""></a>
+
+  <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="spray5"src="{% static "mimics/spray/sprayoff.png" %}" alt=""></a>
+
+  <a href="{% url "QRPump:PUT-211"%}">
+      <img  id="spray6"src="{% static "mimics/spray/sprayoff.png" %}" alt=""></a>
+
+
+{# ####### Tank-1 temperature##### #}
+
+
+  <p id="sp1pre">SP 59°C </p>
+
+
+  <p id="pv1"></p>
+  <p id="pv1suf">°C</p>
+  <p id="pv1pre">PV</p>
+
+{# ####### Tank-1 temperature##### #}
+
+{# ####### Tank-2 temperature##### #}
+
+  <p id="sp2pre">SP 59°C </p>
+
+  <p id="pv2"></p>
+  <p id="pv2suf">°C</p>
+  <p id="pv2pre">PV</p>
+
+{# ####### Tank-2 temperature##### #}
+
+{# ####### Tank-3 temperature##### #}
+
+  <p id="sp3pre">SP 59°C </p>
+
+  <p id="pv3"></p>
+  <p id="pv3suf">°C</p>
+  <p id="pv3pre">PV</p>
+
+{# ####### Tank-3 temperature##### #}
+
+{# ####### Tank-4 temperature##### #}
+
+  <p id="sp4pre">SP 59°C </p>
+
+  <p id="pv4"></p>
+  <p id="pv4suf">°C</p>
+  <p id="pv4pre">PV</p>
+
+{# ####### Tank-4 temperature##### #}
+
+{# ####### Tank-5 temperature##### #}
+
+  <p id="sp5pre">SP 59°C </p>
+
+  <p id="pv5"></p>
+  <p id="pv5suf">°C</p>
+  <p id="pv5pre">PV</p>
+
+{# ####### Tank-5 temperature##### #}
+
+{# ####### Tank-6 temperature##### #}
+
+  <p id="sp6pre">SP 59°C </p>
+
+  <p id="pv6"></p>
+  <p id="pv6suf">°C</p>
+  <p id="pv6pre">PV</p>
+
+{# ####### Tank-6 temperature##### #}
+
+
+
+<marquee id="body" behavior="scroll" direction="right"  scrollamount="2" style="z-index:2;position:absolute;left:22px;top:160px;">
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body2.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body3.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body2.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body3.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body2.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body3.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body2.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body3.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body2.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body3.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body2.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body3.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body2.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body3.png" width="100" height="50" alt="Natural" />
+    <img src="/static/mimics/body/body.png" width="100" height="50" alt="Natural" />
+  </marquee>
+
+
+
+
+
+
+
+
+
+
+      <footer class="main-footer">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-6">
+            <p>OpenSCADA &copy; 2018-2019</p>
+          </div>
+          <div class="col-sm-6 text-right">
+            <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a></p>
+            <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+    <!-- JavaScript files-->
+    {# <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script> #}
+    <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+    <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+    <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+    <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+    <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+    <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+    <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+    <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+    <script src="{% static "vendor/industrialjs/js/app.js"%}"></script>
+    <script src="{% static "vendor/industrialjs/js/industrial.js"%}"></script>
+    <script src="{% static "vendor/industrialjs/js/intro.min.js"%}"></script>
+    <script src="{% static "js/charts-home.js"%}"></script>
+    <script src="{% static "js/equipchart.js"%}"></script>
+    <script src="{% static "js/slider.js"%}"></script>
+    <script src="{% static "js/highchart.js"%}"></script>
+    <script src="{% static "js/pretreat.js"%}"></script>
+    <!-- Main File-->
+    <script src="{% static "js/front.js"%}"></script>
+
+
+
+
+
+
+
+  {% endblock %}

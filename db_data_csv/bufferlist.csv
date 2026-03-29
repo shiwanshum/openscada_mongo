@@ -1,0 +1,9 @@
+equip_id,equip_name,slug,zone_of_facility,equip_type,active,qr_image,qr_image_cdn,image,image_cdn,des,spec,acc,model,manf,agent,made_in,width,height,length,volume,created,facility_name,analysis
+BUF_FTM_111,FAF to MAR Buffer,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+BUF_FTM_112,Capacity from FAF to MAR,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+BUF_MTP_111,MAR to PLA Buffer,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+BUF_MTP_112,Capacity from FAF to MAR,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+BUF_PTF_111,PLA to FAF Butter,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+BUF_PTF_112,Capacity from FAF to MAR,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+BUF_NGT_111,Night Storage Actual buffer,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+BUF_NGT_112,Night Storage Total buffer,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE

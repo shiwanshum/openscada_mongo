@@ -1,0 +1,117 @@
+version: '3.3'
+
+services:
+
+  openscada:
+    build:
+      context: .
+      dockerfile: ./docker/django/Dockerfile
+    volumes:
+      - .:/app
+    expose:
+      - "8000"
+    ports:
+      - "8000:8000"
+    networks:
+      - openscada_network
+    depends_on:
+      - mongo
+      - redis
+    links:
+      - mongo:mongo
+      - redis:redis
+    environment:
+      - DJANGO_SETTINGS_MODULE=openscada.settings
+      - DJANGO_SETTINGS=openscada.settings.dev
+      - MONGO_URI=mongodb://mongo:27017
+      - MONGO_DB=openscada
+    entrypoint: /app/docker/django/start.sh
+    restart: always
+
+  openscada_data_logs_iottre:
+    build:
+      context: .
+      dockerfile: ./docker/django/Dockerfile
+    volumes:
+      - .:/app
+    networks:
+      - openscada_network
+    depends_on:
+      - mongo
+      - redis
+    links:
+      - mongo:mongo
+      - redis:redis
+    environment:
+      - DJANGO_SETTINGS_MODULE=openscada.settings
+      - DJANGO_SETTINGS=openscada.settings.dev
+      - MONGO_URI=mongodb://mongo:27017
+      - MONGO_DB=openscada
+    command: bash -c "python manage.py runscript chassis_line_alarm_log chassis_line_equip_log sheet_metal_line_equip_log top_coat_line_equip_log sheet_metal_line_alarm_log top_coat_line_alarm_log"
+
+  celery:
+    build:
+      context: .
+      dockerfile: ./docker/django/Dockerfile
+    volumes:
+      - .:/app
+    networks:
+      - openscada_network
+    depends_on:
+      - mongo
+      - redis
+    links:
+      - mongo:mongo
+      - redis:redis
+    environment:
+      - DJANGO_SETTINGS_MODULE=openscada.settings
+      - DJANGO_SETTINGS=openscada.settings.dev
+      - MONGO_URI=mongodb://mongo:27017
+      - MONGO_DB=openscada
+    command: celery worker -A openscada --loglevel=info
+    restart: always
+
+  mongo:
+    image: mongo:7
+    expose:
+      - "27017"
+    ports:
+      - "27017:27017"
+    networks:
+      - openscada_network
+    volumes:
+      - mongo_data:/data/db
+    restart: always
+
+  mongo-express:
+    image: mongo-express:latest
+    expose:
+      - "8081"
+    ports:
+      - "8081:8081"
+    networks:
+      - openscada_network
+    environment:
+      - ME_CONFIG_MONGODB_URL=mongodb://mongo:27017
+      - ME_CONFIG_MONGODB_ADMINUSERNAME=admin
+      - ME_CONFIG_MONGODB_ADMINPASSWORD=admin
+    depends_on:
+      - mongo
+    restart: always
+
+  redis:
+    expose:
+      - "6379"
+    image: redis:5.0.3
+    networks:
+      - openscada_network
+    restart: always
+    logging:
+      driver: none
+
+networks:
+  openscada_network:
+    driver: bridge
+
+volumes:
+  mongo_data:

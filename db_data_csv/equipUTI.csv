@@ -1,0 +1,7 @@
+equip_id,equip_name,slug,zone_of_facility,equip_type,active,qr_image,qr_image_cdn,image,image_cdn,des,spec,acc,model,manf,agent,made_in,width,height,length,volume,created,facility_name,analysis
+PXC_UTI_111,Utility,,,Utility,t,,,,,Utility,Utility,Utility,,,,,,,,,,CL_PRETREATMENT,FALSE
+SSC_UTI_111,Utility,,,Utility,t,,,,,Utility,Utility,Utility,,,,,,,,,,CL_SLUDGER,FALSE
+OTC_UTI_111,Utility,,,Utility,t,,,,,Utility,Utility,Utility,,,,,,,,,,CL_TOP_COAT_OVEN,FALSE
+OPC_UTI_111,Utility,,,Utility,t,,,,,Utility,Utility,Utility,,,,,,,,,,CL_DRY_OFF_OVEN,FALSE
+BTC_UTI_111,Utility,,,Utility,t,,,,,Utility,Utility,Utility,,,,,,,,,,CL_BOOTH,FALSE
+AXC_UTI_111,Utility,,,Utility,t,,,,,Utility,Utility,Utility,,,,,,,,,,CL_AIR_SUPPLY_UNIT,FALSE

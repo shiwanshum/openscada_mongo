@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <META HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>OpenSCADA Login</title>
+      <link rel="stylesheet" href="{% static "vendor/bootstrap/css/bootstrap.min.css"%}"/>
+      <link rel="stylesheet" href="{% static "scada_css/login.css"%}"/>
+      <link rel="shortcut icon" href="{% static "img/favicon.ico"%}"/>
+  </head>
+  <body>
+  <div class="video-header wrap">
+
+    <video autoplay  muted loop id="video-bg">
+    <source src="/static/video/tks.mp4" type="video/mp4">
+    </video>
+    <div class="header-overlay">
+      <div class="header-content">
+
+
+
+  <h2 id="date"></h2> <br> <h2 id="time"></h2>
+    </div>
+  </div>
+
+
+</div>
+
+<div class="login-box">
+  <img src="/static/img/avatar.png" class="avatar">
+
+  <h1>Login Here</h1>
+
+            <form method="post">
+
+              {% csrf_token %}
+
+          {{form.as_p}}
+            <input type="submit" name="submit" value="Login">
+
+            </form>
+
+
+</div>
+
+
+
+
+
+
+
+
+  </body>
+</html>

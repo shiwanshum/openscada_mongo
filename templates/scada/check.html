@@ -1,0 +1,550 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title_block %}
+<title>Taikisha Asset Management</title>
+{% endblock %}
+
+{% load compress %}
+
+{% block style_block %}
+
+{% compress css %}
+<link rel="stylesheet" href="/static/css/jquery.treefilter.css">
+{% endcompress %}
+
+{% compress css %}
+  <link href="/static/oscda/assets/plugins/horizontal-timeline/css/oven.css" rel="stylesheet">
+{% endcompress %}
+
+{% compress css %}
+<link rel="stylesheet" href="/static/oscda/assets/plugins/dropify/dist/css/dropify.min.css">
+{% endcompress %}
+
+{% endblock %}
+<link rel="stylesheet" href="/static/css/scada/check.css" />
+
+
+
+
+{% block body_block %}
+
+<div class="page-titles" style="text-align:center; font-size:20px;">ASSETS MANAGEMENTS
+  </div>
+
+
+  <div class="col-md-12">
+        <div class="card" style="padding-bottom: 20%;">
+            <div class="card-body">
+                <!-- <h4 class="card-title">Vertical Tab</h4>
+                <h6 class="card-subtitle">Use default tab with class <code>vtabs &amp; tabs-vertical</code></h6> -->
+                <!-- Nav tabs -->
+                <div class="vtabs" style="display: unset;">
+                    <ul class="nav nav-tabs tabs-vertical" role="tablist" style="width:auto;">
+                            <h3 class="b-all" style="border:1px groove;padding-left: 10px;">Assets <span style="padding-left:70px;"><button><i class="mdi mdi-swap-horizontal"></i></button></span><span style="padding-left:0px;"><button><i class="mdi mdi-filter"></i></button></span></h3>    
+                        <input type="search" id="my-search" placeholder="search" style="width: 230px;">
+                        
+                            <ul id="my-tree"  style="padding-top:15px;">
+                                    
+                                
+                                    <li class="nav-item1">
+                                    <div class="li-bottom tab-li-dwn">Pretreatment<span style="float:right;">1&nbsp;<button type="button" class="btn btn-warning btn-circle" style="width:10px;height:10px;"></button><span style="margin-left:8px"></span>
+                                        </span></div>
+                                        <ul class="li-Dropdown">
+                                                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#pus_111" role="tab"><span class="hidden-sm-up"><i class="ti-user"></i></span> <span class="hidden-xs-down">PUS_111</span><span style="float:right;">
+                                                        1&nbsp;<button type="button" class="btn btn-warning btn-circle" style="width:10px;height:10px;"> </button></span></a> </li>
+                                    
+                                    
+                                                <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#pus_112" role="tab"><span class="hidden-sm-up"><i class="ti-email"></i></span> <span class="hidden-xs-down">PUS_112</span><span style="float:right;">
+                                                        &nbsp;&nbsp;&nbsp;<button type="button" class="btn btn-info btn-circle" style="width:10px;height:10px;background-color: yellowgreen;border-color: yellowgreen;"> </button></span></a> </li>
+                                    </ul>
+                                </li>
+                                   
+                                <li >
+                                        <div class="li-bottom  tab-li-dwn">Booth<span style="float:right;">
+                                                &nbsp;<button type="button" class="btn btn-info btn-circle" style="width:10px;height:10px;background-color: yellowgreen;border-color: yellowgreen;"> </button><span style="margin-left:8px"></div>
+                                            <ul class="li-Dropdown">
+                                                    <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#BT_111" role="tab"><span class="hidden-sm-up"><i class="ti-user"></i></span> <span class="hidden-xs-down">BT_111</span></a> </li>
+                                        
+                                        
+                                                    <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#messages4" role="tab"><span class="hidden-sm-up"><i class="ti-email"></i></span> <span class="hidden-xs-down">BT_112</span></a> </li>
+                                        </ul>
+                                    </li>     
+                                           
+                                    
+                                    <li >
+                                            <div class="li-bottom  tab-li-dwn">ASU<span style="float:right;">
+                                                    &nbsp;<button type="button" class="btn btn-info btn-circle" style="width:10px;height:10px;background-color: yellowgreen;border-color: yellowgreen;"> </button><span style="margin-left:8px"></div>
+                                                <ul class="li-Dropdown">
+                                                        <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#asu_111" role="tab"><span class="hidden-sm-up"><i class="ti-user"></i></span> <span class="hidden-xs-down">ASU_111</span></a> </li>
+                                            
+                                            
+                                                        <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#asu_112" role="tab"><span class="hidden-sm-up"><i class="ti-email"></i></span> <span class="hidden-xs-down">ASU_112</span></a> </li>
+                                            </ul>
+                                        </li> 
+                                        
+                                        <li >
+                                                <div class="li-bottom  tab-li-dwn">Oven<span style="float:right;">
+                                                        &nbsp;<button type="button" class="btn btn-info btn-circle" style="width:10px;height:10px;background-color: yellowgreen;border-color: yellowgreen;"> </button><span style="margin-left:8px"></div>
+                                                    <ul class="li-Dropdown">
+                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#ov_111" role="tab"><span class="hidden-sm-up"><i class="ti-user"></i></span> <span class="hidden-xs-down">oven_111</span></a> </li>
+                                                
+                                                
+                                                            <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#ov_112" role="tab"><span class="hidden-sm-up"><i class="ti-email"></i></span> <span class="hidden-xs-down">oven_112</span></a> </li>
+                                                </ul>
+                                            </li> 
+                                    
+                                </ul>
+                    </ul>
+                    <!-- Tab panes -->
+                    <div class="tab-content" style="width: 100%;">
+                            <ol class="breadcrumb m-b-10">
+                        
+                                    <li class="breadcrumb-item"><a href="/index/">Home</a></li>
+                                    <li class="breadcrumb-item"><a href="/PTOverview/">Pretreatment</a></li>
+                                    <li class="breadcrumb-item"><a href="" onclick="showDiv()">PUS_111</a></li>
+                                    <li class="breadcrumb-item active">Performance</li>
+                                </ol>
+                        <div class="tab-pane active" id="home4" role="tabpanel">
+                            <div class="p-20">
+                                <h3>Best Clean Tab ever</h3>
+                                <h4>you can use it with the small code</h4>
+                                <p>Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a.</p>
+                            </div>
+                        </div>
+                        
+                                <div class="tab-pane" id="pus_111" role="tabpanel">
+                                        <div class="card">
+                                            <div class="card-body p-b-0">
+                                                <!-- <h4 class="card-title">Customtab2 Tab</h4>
+                                                <h6 class="card-subtitle">Use default tab with class <code>customtab</code></h6> -->
+                                                <!-- Nav tabs -->
+                                                <ul class="nav nav-tabs customtab2" role="tablist">
+                                                    <li class="nav-item"> <a class="nav-link active" data-toggle="tab" href="#performance" role="tab" aria-selected="true"><span class="hidden-sm-up"><i class="ti-home"></i></span> <span class="hidden-xs-down">Performance</span></a> </li>
+                                                    <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#history" role="tab" aria-selected="false"><span class="hidden-sm-up"><i class="ti-user"></i></span> <span class="hidden-xs-down">History</span></a> </li>
+                                                    <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#sup_111" role="tab" aria-selected="false"><span class="hidden-sm-up"><i class="ti-email"></i></span> <span class="hidden-xs-down">Support</span></a> </li>
+                                                </ul>
+                                                <!-- Tab panes -->
+                                                <div class="tab-content">
+                                                    <div class="tab-pane active show" id="performance" role="tabpanel">
+                                                   
+                                                 
+                                                                  
+                                                            
+                    
+                                                            <div class="row">
+                                                            <div class="col-md-12">
+                                                                        
+                                                                            <div class="card-body" style="width:270%;">
+                                                                                
+                                                                                <!-- <div class="table-responsive"> -->
+                                                                                    <table class="table color-table info-table">
+                                                                                        <thead>
+                                                                                            <tr>
+                                                                                                <th>Parameters</th>
+                                                                                                <th>Values</th>
+                                                                                                <th>Range</th>
+                                                                                            </tr>
+                                                                                        </thead>
+                                                                                        <tbody>
+                                                                                                <tr >
+                                                                                                  <td ><strong>Current I</strong></td>
+                                                                                                  <td id="data_curr"></td>
+                                                                                                  <td id="data_curr">12~13</td>
+                                                                              
+                                                                                                </tr>
+                                                                                                <tr >
+                                                                                                  <td><strong>Voltage V</strong></td>
+                                                                                                  <td id="data_voltage" class=""><strong></strong></td>
+                                                                                                  <td id="data_curr" class="">410~413V<strong></strong></td>
+                                                                              
+                                                                                                 </tr>
+                                                                                                 <tr >
+                                                                                                   <td><strong>Temperature</strong></td>
+                                                                                                   <td id="data_temp" class=""><strong></strong></td>
+                                                                                                   <td id="data_curr" class="">65~70°C<strong></strong></td>
+                                                                              
+                                                                                                 </tr>
+                                                                                                 <tr >
+                                                                                                   <td><strong>Frequency</strong></td>
+                                                                                                   <td id="data_freq" class=""><strong></strong></td>
+                                                                                                   <td id="data_curr" class="">26Hz<strong></strong></td>
+                                                                              
+                                                                                                  </tr>
+                                                                                                  <tr >
+                                                                                                    <td><strong>Vibration</strong></td>
+                                                                                                    <td id="data_vib" class=""><strong></strong></td>
+                                                                                                    <td id="data_curr" class="">1.2~1.3vib<strong></strong></td>
+                                                                              
+                                                                                                  </tr>
+                                                                                                  <tr >
+                                                                                                    <td><strong>Maintenance</strong></td>
+                                                                                                    <td id="data_main" class="">22<strong></strong></td>
+                                                                                                    <td id="data_curr" class="">25Days<strong></strong></td>
+                                                                              
+                                                                                                   </tr>
+                                                                                                   <tr >
+                                                                                                     <td><strong>Running Hours</strong></td>
+                                                                                                     <td id="data_main" class="">118<strong></strong></td>
+                                                                                                     <td id="data_curr" class="">24hr/Day<strong></strong></td>
+                                                                              
+                                                                                                    </tr>
+                                                                                                    <tr >
+                                                                                                      <td><strong>BreakDown Hours</strong></td>
+                                                                                                      <td id="data_main" class="">450 Hr<strong></strong></td>
+                                                                                                      <td id="data_curr" class="1">...<strong></strong></td>
+                                                                              
+                                                                                                     </tr>
+                                                                                                     <tr >
+                                                                                                       <td><strong>BreakDowns</strong></td>
+                                                                                                       <td id="data_main" class="">15 Times<strong></strong></td>
+                                                                                                       <td id="data_main" class="">...<strong></strong></td>
+                                                                                                      </tr>
+                                                                              
+                                                                                              </tbody>
+                                                                                    </table>
+                                                                                <!-- </div> -->
+                                                                            </div>
+                                                                        
+                                                                    </div>
+                    
+                                                        
+                                                    </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="history" role="tabpanel">
+                                                            <div class="container">
+                    
+                                                                    <h1 style="margin-bottom: 2.5rem;"><i class="far fa-clock"></i> Last Five Events</h1>
+                                                                
+                                                                            <div class="timeline-wrapper">
+                                                                    <div class="timeline">
+                                                                
+                                                                
+                                                                        <div class="event">
+                                                                            <span class="close">&times;</span>
+                                                                            <h2>Maintainance on</h2>
+                                                                            <h3> Jan 2019</h3>
+                                                                            <p>Activity 1.0</p>
+                                                                        </div>
+                                                                
+                                                                        <div class="event">
+                                                                            <span class="close">&times;</span>
+                                                                            <h2>Event 2 Name</h2>
+                                                                            <p>Feb 2019</p>
+                                                                            <p>Activity 2.0</p>
+                                                                            
+                                                                        </div>
+                                                                
+                                                                        <div class="event">
+                                                                            <span class="close">&times;</span>
+                                                                            <h2>Event 3 Name</h2>
+                                                                            <p>Mar 2019</p>
+                                                                            <p>Activity 3.0</p>
+                                                                        </div>
+                                                                
+                                                                        <div class="event">
+                                                                            <span class="close">&times;</span>
+                                                                            <h2>Event 4 Name</h2>
+                                                                            <p>Apr 2019</p>
+                                                                            <p>Activity 4.0</p>
+                                                                        </div>
+                                                                        <div class="event">
+                                                                            <span class="close">&times;</span>
+                                                                            <h2>Event 5 Name</h2>
+                                                                            <p>May 2019</p>
+                                                                            <p>Activity 5.0</p>
+                                                                        </div>
+                                                                        <!-- <div class="event">
+                                                                            <span class="close">&times;</span>
+                                                                            <h2>Event 6 Name</h2>
+                                                                            <p>July 2004</p>
+                                                                        </div>
+                                                                        <div class="event">
+                                                                            <span class="close">&times;</span>
+                                                                            <h2>Event 7 Name</h2>
+                                                                            <p>July 2004</p>
+                                                                        </div>
+                                                                        <div class="event">
+                                                                            <span class="close">&times;</span>
+                                                                            <h2>Event 8 Name</h2>
+                                                                            <p>July 2004</p>
+                                                                        </div>
+                                                                        <div class="event">
+                                                                            <span class="close">&times;</span>
+                                                                            <h2>Event 9 Name</h2>
+                                                                            <p>July 2004</p>
+                                                                        </div> -->
+                                                        
+                                                                    </div>
+                                                                        </div>
+                                                                
+                                                                    <p>Selected timeline: <span id="selected"></span></p>
+                                                                
+                                                                </div>
+                                                                    
+                                                                <div id="style"></div>
+                    
+                                                    </div>
+                                                   
+                                                   
+                                                   
+                                                    <div class="tab-pane" id="sup_111" role="tabpanel">
+                                                        
+                                                        <div class="row">
+                                                            <div class="col-md-9">
+                                                                <table id="demo-foo-addrow2" class="table table-bordered table-hover toggle-circle default footable-loaded footable" data-page-size="7">
+                                                                    <thead class="">
+                                                                        <tr>
+                                                                            <th data-hide="phone, tablet" class="footable-visible footable-sortable" style="font-weight:600;">Date<span class="footable-sort-indicator"></span></th>
+                                                                            <th data-hide="phone, tablet" class="footable-visible footable-sortable" style="font-weight:600;">Messages<span class="footable-sort-indicator"></span></th>
+                                                                            <th data-hide="phone, tablet" class="footable-visible footable-sortable" style="font-weight:600;">Status<span class="footable-sort-indicator"></span></th>
+                                                                            <th data-sort-initial="true" data-toggle="true" class="footable-visible footable-first-column footable-sortable footable-sorted" style="font-weight:600;">Name<span class="footable-sort-indicator"></span></th>
+                                                                            
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="footable-even" style="">
+                                                                                <td class="footable-visible">2 May 2019</td>
+                                                                                <td class="footable-visible">Maintainance recommended</td>
+                                                                                <td class="footable-visible"><span class="label label-table label-warning">open</span> </td>
+                                                                                <td class="footable-visible footable-first-column"><span class="footable-toggle"></span>Doris</td>
+                                                                                
+                                                                        </tr>
+                                                                        <tr class="footable-odd" style="">
+                                                                                    <td class="footable-visible">30 Apr 2019</td>
+                                                                                    <td class="footable-visible">Drywall Stripper</td>
+                                                                                    <td class="footable-visible"><span class="label label-table" style="background-color:yellowgreen">Close</span> </td>
+                                                                                    <td class="footable-visible footable-first-column"><span class="footable-toggle"></span>Easer</td>
+                                                                                
+                                                                        </tr>
+                                                                        <tr class="footable-even" style="">
+                                                                                        <td class="footable-visible">30 Apr 2019</td>
+                                                                                        <td class="footable-visible">Maintainance recommended</td>
+                                                                                        <td class="footable-visible"><span class="label label-table label-warning">open</span> </td>
+                                                                                        <td class="footable-visible footable-first-column"><span class="footable-toggle"></span>Easer</td>
+                                                                                        
+                                                                        </tr>
+                                                                        <tr class="footable-odd" style="">
+                                                                                    <td class="footable-visible">29 Apr 2019</td>
+                                                                                    <td class="footable-visible">Strange Noises</td>
+                                                                                    <td class="footable-visible"><span class="label label-table" style="background-color:yellowgreen">Close</span> </td>
+                                                                                    <td class="footable-visible footable-first-column"><span class="footable-toggle"></span>Granville</td>
+                                                                                    
+                                                                        </tr>
+                                                                        <tr class="footable-even" style="">
+                                                                                        <td class="footable-visible">28 Apr 2019</td>
+                                                                                        <td class="footable-visible">Strange Noises</td>
+                                                                                        <td class="footable-visible"><span class="label label-table" style="background-color:yellowgreen">Close</span> </td>
+                                                                                        <td class="footable-visible footable-first-column"><span class="footable-toggle"></span>Granville</td>
+                                                                                        
+                                                                        </tr>
+                                                                        <tr class="footable-odd" style="">
+                                                                                            <td class="footable-visible">27 Apr 2019</td>
+                                                                                            <td class="footable-visible">Traffic Court Referee</td>
+                                                                                            <td class="footable-visible"><span class="label label-table" style="background-color:yellowgreen">Close</span> </td>
+                                                                                            <td class="footable-visible footable-first-column"><span class="footable-toggle"></span>Isidra</td>
+                                                                                            
+                                                                        </tr>
+                                                                        <tr class="footable-even" style="">
+                                                                                                <td class="footable-visible">26 Apr 2019</td>
+                                                                                                <td class="footable-visible">Electrical wire issue</td>
+                                                                                                <td class="footable-visible"><span class="label label-table" style="background-color:yellowgreen">Close</span> </td>
+                                                                                                <td class="footable-visible footable-first-column"><span class="footable-toggle"></span>Judi</td>
+                                                                                                
+                                                                        </tr>
+                                                                    </tbody>
+                                                                    <tfoot>
+                                                                        <tr>
+                                                                            <td colspan="6" class="footable-visible">
+                                                                                <div class="text-right">
+                                                                                    <ul class="pagination">
+                                                                                        <li class="footable-page-arrow disabled"><a data-page="first" href="#first">«</a></li>
+                                                                                        <li class="footable-page-arrow disabled"><a data-page="prev" href="#prev">‹</a></li>
+                                                                                        <li class="footable-page active"><a data-page="0" href="#">1</a></li>
+                                                                                        <li class="footable-page"><a data-page="1" href="#">2</a></li>
+                                                                                        <li class="footable-page"><a data-page="2" href="#">3</a></li>
+                                                                                        <li class="footable-page-arrow"><a data-page="next" href="#next">›</a></li>
+                                                                                        <li class="footable-page-arrow"><a data-page="last" href="#last">»</a></li>
+                                                                                    </ul>
+                                                                                </div>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tfoot>
+                                                                </table>
+                                                            </div>
+                                                            <div class="col-md-3">
+                                                                <div class="row">
+                    
+                                                                    <div class="card card-outline-success">
+                                                                        <div class="card-header">
+                                                                            <h4 class="m-b-0 text-white">OpenSCADA Support</h4>
+                                                                        </div>
+                                                                        <div class="card-body">
+                                                                            <h3 class="card-title">Special title treatment</h3>
+                                                                            <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+                                                                            <a href = "mailto: cus_support@taikishainda.com" class="card-link">OpenSCADA Support link</a><br/>
+                                                                            <a href="#" class="btn btn-inverse">Support</a>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="card card-outline-success" style="width:100%;">
+                                                                            <div class="card-header">
+                                                                                <h4 class="m-b-0 text-white">Siemens Contacts</h4>
+                                                                            </div>
+                                                                            <div class="card-body">
+                                                                                <!-- <h3 class="card-title">Special title treatment</h3> -->
+                                                                                <img class="card-img-top img-responsive" src="/static/img/t3.jpg" alt="" style="width: 70px;">
+                                                                                <p class="card-text">John Alex<br/>Seimens Customer Service</p>
+                                                                                <p class="card-text"><i class="mdi mdi-cellphone-iphone"></i> +91 8754504502 </p>
+                                                                                <a href = "mailto: john.alex@seimens.com" class="card-link">john.alex@seimens.com</a>
+                                                                                
+                                                                                <!-- <a href="#" class="btn btn-inverse">Go somewhere</a> -->
+                                                                            </div><hr>
+                                                                            <div class="card-body">
+                                                                                    <!-- <h3 class="card-title">Special title treatment</h3> -->
+                                                                                    <img class="card-img-top img-responsive" src="/static/img/t4.jpg" alt="" style="width: 70px;">
+                                                                                    <p class="card-text">Alle simon<br/>Seimens Customer Service</p>
+                                                                                    <p class="card-text"><i class="mdi mdi-cellphone-iphone"></i> +91 9784504502</p>
+                                                                                    <a href = "mailto: Alle.simon@seimens.com"  class="card-link">Alle.simon@seimens.com</a>
+                                                                                    <!-- <a href="#" class="btn btn-inverse">Go somewhere</a> -->
+                                                                                </div>
+                                                                        </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            
+                        <div class="tab-pane" id="pus_112" role="tabpanel">
+                            
+                                <div class="tab-pane" id="pus_112" role="tabpanel" style="padding-top:inherit;">
+                                        <div class="card">
+                                            <div class="card-body p-b-0">
+                                                <!-- <h4 class="card-title">Customtab2 Tab</h4>
+                                                <h6 class="card-subtitle">Use default tab with class <code>customtab</code></h6> -->
+                                                <!-- Nav tabs -->
+                                                <ul class="nav nav-tabs customtab2" role="tablist">
+                                                    <li class="nav-item"> <a class="nav-link active show" data-toggle="tab" href="#perf112" role="tab" aria-selected="true"><span class="hidden-sm-up"><i class="ti-home"></i></span> <span class="hidden-xs-down">Performance</span></a> </li>
+                                                    <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#his112" role="tab" aria-selected="false"><span class="hidden-sm-up"><i class="ti-user"></i></span> <span class="hidden-xs-down">History</span></a> </li>
+                                                    <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#sup112" role="tab" aria-selected="false"><span class="hidden-sm-up"><i class="ti-email"></i></span> <span class="hidden-xs-down">Support</span></a> </li>
+                                                </ul>
+                                                <!-- Tab panes -->
+                                                <div class="tab-content">
+                                                    <div class="tab-pane active show" id="perf112" role="tabpanel">
+                                                        <div class="p-20">
+                                                            <h3>PUS_112 Performance</h3>
+                                                            <h4>you can use it with the small code</h4>
+                                                            <p>Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a.</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane p-20" id="his112" role="tabpanel">
+                                                        
+                                                            History
+                    
+                                                    </div>
+                                                    <div class="tab-pane p-20" id="sup112" role="tabpanel">pus_112 Support</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                        </div>
+
+                        <div class="tab-pane" id="BT_111" role="tabpanel">
+                        <!-- <div class="p-20"> -->
+                            <div class="card">
+                                <div class="card-body p-b-0">
+                                    <!-- <h4 class="card-title">Customtab2 Tab</h4>
+                                    <h6 class="card-subtitle">Use default tab with class <code>customtab</code></h6> -->
+                                    <!-- Nav tabs -->
+                                    <ul class="nav nav-tabs customtab2" role="tablist">
+                                        <li class="nav-item"> <a class="nav-link active show" data-toggle="tab" href="#perfoven" role="tab" aria-selected="true"><span class="hidden-sm-up"><i class="ti-home"></i></span> <span class="hidden-xs-down">Performance</span></a> </li>
+                                        <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#ovenhis" role="tab" aria-selected="false"><span class="hidden-sm-up"><i class="ti-user"></i></span> <span class="hidden-xs-down">History</span></a> </li>
+                                        <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#ovensup" role="tab" aria-selected="false"><span class="hidden-sm-up"><i class="ti-email"></i></span> <span class="hidden-xs-down">Support</span></a> </li>
+                                    </ul>
+                                    <!-- Tab panes -->
+                                    <div class="tab-content">
+                                        <div class="tab-pane active show" id="perfoven" role="tabpanel">
+                                            <div class="p-20">
+                                                <h3>Booth Performance</h3>
+                                                <h4>you can use it with the small code</h4>
+                                                <p>Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a.</p>
+                                            </div>
+                                        </div>
+                                        
+                                        
+                                        <div class="tab-pane p-20" id="ovenhis" role="tabpanel">
+                                            <div class="container">
+    
+                                                    <h1><i class="far fa-clock"></i> Last Five Events</h1>
+                                                
+                                                            <div class="timeline-wrapper">
+                                                    <div class="timeline">
+                                                
+                                                
+                                                        <div class="event">
+                                                            <span class="close">&times;</span>
+                                                            <h2>Event 1 Name</h2>
+                                                            <p>Jan 2019</p>
+                                                        </div>
+                                                
+                                                        <div class="event">
+                                                            <span class="close">&times;</span>
+                                                            <h2>Event 2 Name</h2>
+                                                            <p>Feb 2019</p>
+                                                        </div>
+                                                
+                                                        <div class="event">
+                                                            <span class="close">&times;</span>
+                                                            <h2>Event 3 Name</h2>
+                                                            <p>Mar 2019</p>
+                                                        </div>
+                                                
+                                                        <div class="event">
+                                                            <span class="close">&times;</span>
+                                                            <h2>Event 4 Name</h2>
+                                                            <p>Apr 2019</p>
+                                                        </div>
+                                                        <div class="event">
+                                                            <span class="close">&times;</span>
+                                                            <h2>Event 5 Name</h2>
+                                                            <p>May 2019</p>
+                                                        </div>
+                                                    
+                                                    </div>
+                                                        </div>
+                                                
+                                                    <p>Selected timeline: <span id="selected"></span></p>
+                                                
+                                            </div>
+                                            <div id="style"></div>
+                                        </div>
+                                        <div class="tab-pane p-20" id="ovensup" role="tabpanel">24*7 Support</div>
+                                    </div>
+                                </div>
+                            </div> 
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+
+
+
+
+
+{% endblock %}
+{% block script_block%}
+
+              
+<script src="/static/js/jquery.treefilter.js"></script>
+<script src="/static/js/scada/check.js"></script>
+
+{% endblock %}

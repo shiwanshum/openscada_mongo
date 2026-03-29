@@ -1,0 +1,93 @@
+{% extends "base.html"%}
+{% load static %}
+{% load compress %}
+
+{% block style_block%}
+{% compress css %}
+<link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+{% endcompress %}
+{% compress css %}
+<link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css"%}">
+{% endcompress %}
+
+
+<style>
+.all-form input {
+    position: unset !important;
+    left: unset !important;
+    opacity: 1 !important;
+}</style>
+{% endblock %}
+{% block body_block%}
+  
+                <div class="row">
+                   
+                  
+                   <div class="card w-100">
+                    <div class="card-body wizard-content">
+                        <div class="tab-wizard wizard-circle">
+                             <h2>Script status Log Table</h2>
+                                   <table id="scriptlog" class="display responsive nowrap text-center" cellspacing="0" width="100%">
+                                       <thead class="topbar" style="color:#fff;position:relative!important;">
+                                           <tr>
+                                                  <th>Status</th>                                                  
+                                                  <th>Script Name</th>
+                                                  <th>Created Date</th>
+                                                  <th>Last Logged At Date</th>
+                                           </tr>
+                                       </thead>
+                </table>
+                    </div>
+                  </div>
+                    </div>
+                  </div>
+                   
+{% endblock%}
+
+{% block script_block %} 
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+{% compress js %}
+
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+{% endcompress %}
+
+<script>
+
+  $(document).ready(function() {
+          setInterval(function(){
+          var table = $('#scriptlog').DataTable({
+              "paging":   false,
+              "searching": false,
+              'serverSide': true,
+                "destroy": true,
+              'ajax': '/api/data_logs/?format=datatables',
+              'columns': [
+
+              { "data": "status"},
+              { "data": "script_name" },
+              { "data": "created_on" },
+              { "data": "last_logged_at" },
+
+              ],
+              "fnRowCallback": function(row, data, index){
+                  if(data['status'] == false){
+                      $('td', row).css('color', 'red' );
+                  }
+                  else if(data['status'] == true){
+                    $('td', row).css('color', 'green' );
+                  }
+                 
+                }
+
+          });
+
+          },10000);
+
+    });
+
+
+</script>
+{% endblock%}
+              

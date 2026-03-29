@@ -1,0 +1,74 @@
+{% extends "base.html"%}
+{% load static %}
+{% block style_block%}
+<style>
+.all-form input {
+    position: unset !important;
+    left: unset !important;
+    opacity: 1 !important;
+}</style>
+{% endblock %}
+{% block body_block%}
+  
+                <div class="row">
+                   
+                  
+                   <div class="card w-100">
+                    <div class="card-body wizard-content">
+                        <div class="tab-wizard wizard-circle">
+                             <h2>Activity List Table</h2>
+                                   <table id="activitylist" class="display responsive nowrap text-center" cellspacing="0" width="100%">
+                                       <thead class="topbar" style="color:#fff;position:relative!important;">
+                                           <tr>
+                                                   <th>Equip ID</th>
+                                                   <th>User</th>
+                                                   <th>Activity Name</th>
+                                                   <!-- <th>Created By</th> -->
+                                                   <th>Assigned To</th>
+                                                   <th>Created Date</th>
+                                                   <th>Deadline</th>
+                                                   <th>From Date</th>
+                                                   <th>To Date</th>
+                                           </tr>
+                                       </thead>
+                   <tbody>
+                       {% for maint in maintenance %}
+                    <tr>
+                        <td>{{maint.equip_id}}</td>
+                        <td>{{maint.user}}</td>
+                        <td>{{maint.activity_name}}</td>
+                        <td>{{maint.assigned_to}}</td>
+                        <td>{{maint.created}}</td>
+                        <td>{{maint.dead_line}}</td>
+                        {% if maint.dead_line == 'monthly' or maint.dead_line == 'quaterly' or maint.dead_line == 'yearly' %}
+                          <td>{{maint.from_date|date:'M-Y'}}</td>
+                          <td>{{maint.to_date|date:'M-Y'}}</td>
+                        {% else %}
+                          <td>{{maint.from_date|date:'d-M-Y'}}</td>
+                          <td>{{maint.to_date|date:'d-M-Y'}}</td>
+                        {% endif %}
+                    </tr>
+                        {% endfor %}
+                   </tbody>
+                </table>
+                    </div>
+                  </div>
+                    </div>
+                  </div>
+                   
+{% endblock%}
+
+{% block script_block %} 
+<script src="/static/oscda/assets/plugins/moment/min/moment.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.validate.min.js"></script>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css">
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"></script>
+
+<script>
+  $("#activitylist").DataTable();
+
+</script>
+{% endblock%}
+              

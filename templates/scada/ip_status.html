@@ -1,0 +1,172 @@
+{% extends "base.html"%}
+{% load static %}
+{% load compress %}
+
+{% block style_block%}
+<!-- <link href="/static/oscda/assets/plugins/footable/css/footable.core.css" rel="stylesheet"> -->
+{% compress css %}
+<link rel="stylesheet" href="{% static "oscda/assets/plugins/datatables/jquery.dataTables.min.css" %}">
+{% endcompress %}
+{% compress css %}
+<link rel="stylesheet" href="{% static "vendor/DataTables/Responsive-2.2.2/css/responsive.dataTables.min.css"%}">
+{% endcompress %}
+
+
+<style>
+.all-form input {
+    position: unset !important;
+    left: unset !important;
+    opacity: 1 !important;
+}
+</style>
+{% endblock %}
+{% block body_block%}
+<div class="page-titles" style="text-align:center; font-size:20px;">
+    <h2>PLC COMMUNICATION STATUS</h2>
+</div>
+<div class="row">
+    <div class="card w-100">
+       <div class="card-body wizard-content">
+          <div class="tab-wizard wizard-circle">
+             <table id="status" class="text-center" cellspacing="0" width="100%">
+                <thead  style="background-color: #007bff; color:rgb(255, 255, 255);position:relative!important;">
+                   <th scope="col" tabindex="0"  rowspan="1" colspan="1" aria-label="Ideal Cycle: activate to sort column ascending" style="width: 178px; ">Facility Name</th>
+                   <th scope="col" tabindex="0"  rowspan="1" colspan="1" aria-label="Ideal Cycle: activate to sort column ascending" style="width: 178px; ">Ip Address</th>
+                   <th scope="col" tabindex="0"  rowspan="1" colspan="1" aria-label="Ideal Cycle: activate to sort column ascending" style="width: 178px; ">Status</th>
+                </thead>
+                <tbody>
+                   {% for facility in facility %}
+                   <tr id="pop">
+                      <td>{{facility.facility_name}}</td>
+                      <td>{{facility.ip_address}}</td>
+                      <td name='{{facility.ip_address}}'>Network Checking...</td>
+                   </tr>
+                </tbody>
+                {% endfor %}
+             </table>
+          </div>
+       </div>
+    </div>
+ </div>
+                   
+{% endblock%}
+
+{% block script_block %} 
+<!-- <script src="/static/oscda/assets/plugins/moment/min/moment.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.validate.min.js"></script> -->
+<!-- <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css"> -->
+
+<!-- <link rel="stylesheet" href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css"> -->
+
+{% compress js %}
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+{% endcompress %}
+{% compress js %}
+
+<script src="/static/oscda/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+{% endcompress %}
+{% compress js %}
+<script src="{% static "oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js" %}"></script>
+{% endcompress %}
+{% compress js %}
+
+<script src="/static/oscda/assets/plugins/datatables/knockout-latest.js"></script>
+{% endcompress %}
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js"></script> -->
+
+<script>
+    $('#status').DataTable()
+var name;
+var ip;
+setInterval(function() {
+    $('tr').each(function() {
+
+        ip = $(this).children('td:first-child +td').text()
+        var statuss = $(this).children('td:last-child')
+        name = $(this).children('td:last-child').attr('name')
+        // console.log(name);
+        // var ip = "192.168.43.132";
+
+        new ping(ip, function(status, e) {
+            if (status == 'responded') {
+              //  console.log('kkkkk', name);
+                if (name == ip) {
+                    statuss.text('Active  ')
+                    statuss.append('<i class="mdi mdi-checkbox-marked-circle" style="color: #31bd0f;"></i>')
+                }
+
+
+                new ping(ip, function(status, e) { // not sure about this
+                    if (status == 'timeout') {
+                //        console.log('ddd', status);
+                        $('<p>Port 9100 is blocked.</p>').appendTo('#divInfo');
+                    }
+                });
+            } else if (status == 'timeout') {
+                console.log('name', name);
+                if (name == ip) {
+                    statuss.text('Inactive  ')
+                    statuss.append('<i class="mdi mdi-close-circle" style="color: #fb3a3a;"></i>')
+                }
+            }
+        });
+    });
+}, 10000);
+
+
+function ping(ip, callback) {
+
+    if (!this.inUse) {
+        this.status = 'unchecked';
+        this.inUse = true;
+        this.callback = callback;
+        this.ip = ip;
+        var _that = this;
+        this.img = new Image();
+        this.img.onload = function() {
+            _that.inUse = false;
+            _that.callback('responded');
+
+        };
+        this.img.onerror = function(e) {
+            if (_that.inUse) {
+                _that.inUse = false;
+                _that.callback('responded', e);
+            }
+
+        };
+        this.start = new Date().getTime();
+        this.img.src = "http://" + ip;
+        this.timer = setTimeout(function() {
+            if (_that.inUse) {
+                _that.inUse = false;
+                _that.callback('timeout');
+            }
+        }, 15000);
+    }
+}
+
+var PingModel = function(servers) {
+    var self = this;
+    var myServers = [];
+    ko.utils.arrayForEach(servers, function(location) {
+        myServers.push({
+            name: location,
+            status: ko.observable('unchecked')
+        });
+    });
+    self.servers = ko.observableArray(myServers);
+    ko.utils.arrayForEach(self.servers(), function(s) {
+        s.status('checking');
+        new ping(s.name, function(status, e) {
+            s.status(status);
+        });
+    });
+};
+var komodel = new PingModel([
+    ip
+]);
+ko.applyBindings(komodel);
+</script>
+{% endblock%}
+              

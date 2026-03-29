@@ -1,0 +1,650 @@
+{% extends "base.html"%}
+
+{% load static %}
+
+{% load compress %}
+
+{% block body_block %}
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css">
+<style>
+
+  .alert-warning {
+      text-align: center;
+      font-size: large;
+      color: #090752;
+  }
+  .card {
+  margin-bottom: 15px;
+}
+.card_top{
+margin-top: 10px;
+}
+.dt-buttons {
+    
+    margin-bottom: 0px;
+}
+  </style>
+
+
+<div class="row p-t-20">
+  <div class="card col-xl-12 col-lg-12 c0l-md-12">
+     {% if message %}
+     <div class="alert alert-warning" role="alert" >
+        {{message}}
+     </div>
+     {% endif %}
+     <div class="row">
+        <!-- <div class="card_top col-sm-12 col-md-12 col-lg-12">
+           <div class="card">
+              <div class="card-body">
+                 <h4 class="card-title">Upload Equipment List</h4>
+                 <h6 class="card-subtitle">Please check the format of csv from sample file</h6>
+                 <form action="" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <label for="input-file-now-custom-1">CSV File to Upload</label>
+                    <input type="file" id="input-file-now" class="dropify"  name="files"/>
+                    <div class="form-group" style="margin-bottom: 0;">
+                       <div class=" m-t-10 text-right">
+                          <button class="btn btn-success" type="button" onclick="window.open('/static/sample_pdf/proj.csv')"><i class="fas fa-download" aria-hidden="true"></i> Sample File</button>
+                          <button type="submit"  class="btn btn-success" ><i class="fas fa-upload" aria-hidden="true"></i> Upload File</button>
+                       </div>
+                    </div>
+                 </form>
+              </div>
+           </div>
+        </div> -->
+
+        <div class="card-body wizard-content">
+          <div class="tab-wizard wizard-circle">
+             <h2 style="text-align: center; font-weight: 500;">Equipment List Table</h2>
+             <table id="equip_table" class="display responsive text-center" cellspacing="0" width="100%">
+                <div class="dt-buttons">
+                   <button class="btn btn-info btn-rounded " data-toggle="modal" data-target="#exampleModal" tabindex="0" aria-controls="" type="button"><span>Add New Equipment  <i class="mdi mdi-file-excel" aria-hidden="true"></i></span>
+                   </button>
+                   <button type="button" class="btn btn-info btn-rounded" data-toggle="modal" data-target="#add-model">Upload Csv <i class="fas fa-upload" aria-hidden="true"></i></button>
+                   </div>
+                   <thead style="background: #1d88e5; color:#fff; position:relative!important;">
+                      <tr>
+                        <th scope="col">Equip_ID</th>
+                        <th scope="col">Equip_Name</th>
+                        <th scope="col">Equip_Type</th>
+                        <th scope="col">Facility</th>
+                        <th scope="col">Active</th>
+                        <th scope="col">Des</th>
+                        <th scope="col">Created</th>
+                        <th scope="col">Analysis</th>
+                        <th scope="col">ACTION</th>
+                        <th scope="col" style="display:none;">Spec</th>
+                        <th scope="col" style="display:none;">Acc</th>
+                        <th scope="col" style="display:none;"></th>
+                      </tr>
+                   </thead>
+                   <tbody>
+                      {% for equip in equip_id %}
+                      <tr>
+                          <td >{{equip.equip_id}}</td>
+                          <td >{{equip.equip_name}}</td>
+                          <td >{{equip.equip_type}}</td>
+                          <td ><h1 style="display: none;">{{equip.facility_id}}.</h1>{{equip.facility}}</td>
+                          <td >{{equip.active}}</td>
+                          <td >{{equip.des}}</td>
+                          <td >{{equip.created}}</td>
+                          <td >{{equip.analysis}}</td>
+                          
+                          <td scope="col" tabindex="0"  rowspan="1" colspan="1" aria-label="Ideal Cycle: activate to sort column ascending" style="width: 178px;">
+                           <form><button type="button"  class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn"  data-toggle="modal" onclick="get_data()" style="font-size: 15px;"><i class="fas fa-pencil-alt" style="background: #27c6da;color: #fff;padding: 13px;border-radius: 30px;"></i></button>
+                              <button type="submit" class="btn btn-sm btn-icon btn-pure btn-outline delete-row-btn"  onclick="Delete()"  style="font-size: 15px;"><i class="fas fa-trash-alt" style="background: red;color: #fff;padding: 13px 15px;border-radius: 30px;"></i></button>
+                           </form>
+                        </td>
+                        <td style="display:none;">{{equip.spec}}</td>
+                        <td style="display:none;">{{equip.acc}}</td>
+                        <td style="display:none;">{{equip.id}}</td>
+                      </tr>
+                      {% endfor %}
+                   </tbody>
+             </table>
+             </div>
+          </div>
+      </div>
+  </div>
+</div>
+<!-- add Equipment Model -->
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+   aria-hidden="true">
+   <div class="modal-dialog" role="document">
+      <div class="modal-content">
+         <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">Enter Facility Details</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+         </div>
+         <div class="modal-body">
+            <form class="form-horizontal form-material" id="add_tag" method="POST">
+               {% csrf_token %}
+               <div class="form-group">
+                  <div class="row">
+                      <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter Equip_id"
+                           name="equip_id">
+                     </div>
+                    
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter Equip_name"
+                           name="equip_name">
+                     </div>
+                  </div>
+               </div>
+               <div class="form-group ">
+                  <div class="row">
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter Equip_type"
+                           name="equip_type">
+                     </div>
+                     <div class="col">
+                        <label for="facility">Facility Name</label>
+                        <Select name="facility" id="facility" class="form-control">
+                           <option value="">-----------</option>
+                           {% for facility in facility_names %}
+                           <option value="{{facility.facility_name}}">{{facility.facility_name}}</option>
+                           {% endfor %}
+                        </Select>
+                     </div>
+                  </div>
+               </div>
+               <div class="form-group">
+                  <div class="row">
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip Description"
+                           name="des">
+                     </div>
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip spec"
+                           name="spec">
+                     </div>
+                  </div>
+               </div>
+               <div class="form-group">
+                  <div class="row">
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip acc"
+                           name="acc">
+                     </div>
+                     <div class="col">
+                        <Select name="active" id="active" class="form-control">
+                           <option value="">-----------</option>
+                           <option value="True">True</option>
+                           <option value="False">False</option>
+                       </Select>
+                     </div>
+                  </div>
+               </div>
+               <div class="form-group">
+                  <div class="row">
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip Model"
+                           name="model">
+                     </div>
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip manf"
+                           name="manf">
+                     </div>
+                  </div>
+               </div>
+               <div class="form-group">
+                  <div class="row">
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip Agent"
+                           name="agent">
+                     </div>
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip Made_in"
+                           name="made_in">
+                     </div>
+                  </div>
+               </div>
+               <div class="form-group">
+                  <div class="row">
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip width"
+                           name="width">
+                     </div>
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip height"
+                           name="height">
+                     </div>
+                  </div>
+               </div>
+               <div class="form-group">
+                  <div class="row">
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip length"
+                           name="length">
+                     </div>
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip volume"
+                           name="volume">
+                     </div>
+                  </div>
+               </div>
+               <div class="form-group">
+                  <div class="row">
+                     <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip Analysis"
+                           name="analysis">
+                     </div>
+                     <!-- <div class="col">
+                        <input class="form-control" type="text" required="" placeholder="Enter equip volume"
+                            name="volume"> -->
+                  </div>
+               </div>
+         <!-- </div>
+      </div> -->
+      <div class=" modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      <button type="submit" class="btn btn-primary">Save changes</button>
+      </div>
+      </form>
+         </div>
+      </div>
+   </div>
+</div>
+
+<!-- upload csv Modal -->
+
+<div id="add-model" class="modal fade in" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+   <div class="modal-dialog">
+     <div class="modal-content">
+       <div class="modal-header">
+         <h4 class="modal-title" id="myModalLabel" style="text-align:center;">Add Equipment   list</h4>
+         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+       </div>
+       <div class="modal-body">
+         <form class="form p-t-20" method="POST" enctype="multipart/form-data">
+           {% csrf_token %}
+           <!-- <div class="form-group">
+             <label for="exampleInputuname">sample csv</label>
+             <div class="input-group">
+               <div class="input-group-prepend">
+                 <span class="input-group-text" id="basic-addon1">
+                   <i class="mdi mdi-car-service"></i>
+                 </span>
+               </div>
+               <input type="text" class="form-control" id="exampleInputuname4" name ="add" hidden>
+               <input type="text" class="form-control" id="exampleInputuname4" name ="name">
+             </div>
+           </div> -->
+           <div class="form-group">
+             <label for="input-file-max-fs">Upload Equipment list</label>
+             <!-- <input type="file" id="input-file-max-fs4" class="dropify" name ="image" data-max-file-size="0.5M" /> -->
+             <input type="file" id="input-file-now" class="dropify"  name="files"/>
+           </div>
+           <div class="modal-footer">
+             <button type="submit" class="btn btn-success waves-effect waves-light m-r-10">Submit</a>
+             <button type="button" class="btn btn-inverse waves-effect waves-light" data-dismiss="modal">Cancel</button>
+           </div>
+         </div>
+       </form>
+     </div>
+   </div>
+ </div>
+
+
+
+<!-- modadl edit -->
+<div class="modal fade all-form" id="edit_modal">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+     <div class="modal-content">
+        <div class="modal-header">
+           <h4 class="modal-title" id="Title" style="color: #fff;">Edit Equipments Detail</h4>
+           <button type="button" class="close"  style="color: #fff;" data-dismiss="modal" aria-label="Close">
+           <span aria-hidden="true">&times;</span>
+           </button>
+        </div>
+        <div class="modal-body">
+         <form class="form-horizontal form-material" id="add_equip" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+               <div class="row">
+                   <div class="col">
+                     <label for="equip_id">Equip_id</label> 
+                     <input class="form-control" type="text" id="equip_id" required="" placeholder="Enter Equip_id"
+                        name="equip_id">
+                  </div>
+
+                 
+                  <div class="col">
+                     <label for="equip_name">Equip_name</label>
+                     <input class="form-control" type="text" id="equip_nam" required="" placeholder="Enter Equip_name"
+                        name="equip_name">
+                  </div>
+               </div>
+            </div>
+            <div class="form-group ">
+               <div class="row">
+                  <div class="col">
+                     <label for="equip_type">Equip_type</label>
+                     <input class="form-control" type="text" id="equip_type" required="" placeholder="Enter Equip_type"
+                        name="equip_type">
+                  </div>
+                  <div class="col">
+                     <label for="facility">Facility Name</label>
+                     <Select name="facility" id="facilitys" class="form-control">
+                        <option value="">-----------</option>
+                        {% for facility in facility_names %}
+                        <option value="{{facility.id}}.{{facility.facility_name}}">{{facility.facility_name}}</option>
+                        {% endfor %}
+                     </Select>
+                  </div>
+               </div>
+            </div>
+            <div class="form-group">
+               <div class="row">
+                  <div class="col">
+                     <label for="des">Description</label>
+                     <input class="form-control" type="text" id="des" required="" placeholder="Enter equip Description"
+                        name="des">
+                  </div>
+                  <div class="col">
+                     <label for="spec">Spec</label>
+                     <input class="form-control" type="text" id="specs" required="" placeholder="Enter equip spec"
+                        name="spec">
+                  </div>
+               </div>
+            </div>
+            <div class="form-group">
+               <div class="row">
+                  <div class="col">
+                     <label for="acc">Acc</label>
+                     <input class="form-control" type="text" id="accs" required="" placeholder="Enter equip acc"
+                        name="acc">
+                  </div>
+                  <div class="col">
+                     <label for="active">Active</label>
+                     <Select name="active" id="actives" class="form-control">
+                        <option value="">-----------</option>
+                        <option value="True">True</option>
+                        <option value="False">False</option>
+                    </Select>
+                  </div>
+               </div>
+            </div>
+            <!-- <div class="form-group">
+               <div class="row">
+                  <div class="col">
+                     <label for="model">Model</label>
+                     <input class="form-control" type="text" id="models" required="" placeholder="Enter equip Model"
+                        name="model">
+                  </div>
+                  <div class="col">
+                     <label for="manf">Manufacture</label>
+                     <input class="form-control" type="text" id="manfs" required="" placeholder="Enter equip manf"
+                        name="manf">
+                  </div>
+               </div>
+            </div> -->
+            <!-- <div class="form-group">
+               <div class="row">
+                  <div class="col">
+                     <label for="agent">Agent</label>
+                     <input class="form-control" type="text" id="agents" required="" placeholder="Enter equip Agent"
+                        name="agent">
+                  </div>
+                  <div class="col">
+                     <label for="made_in">Made_in</label>
+                     <input class="form-control" type="text" id="made_ins" required="" placeholder="Enter equip Made_in"
+                        name="made_in">
+                  </div>
+               </div>
+            </div>
+            <div class="form-group">
+               <div class="row">
+                  <div class="col">
+                     <label for="width">Width</label>
+                     <input class="form-control" type="text" id="width" required="" placeholder="Enter equip width"
+                        name="width">
+                  </div>
+                  <div class="col">
+                     <label for="height">Height</label>
+                     <input class="form-control" type="text" id="height" required="" placeholder="Enter equip height"
+                        name="height">
+                  </div>
+               </div>
+            </div>
+            <div class="form-group">
+               <div class="row">
+                  <div class="col">
+                     <label for="length">Length</label>
+                     <input class="form-control" type="text" id="length" required="" placeholder="Enter equip length"
+                        name="length">
+                  </div>
+                  <div class="col">
+                     <label for="volume">Volume</label>
+                     <input class="form-control" type="text" id="volume" required="" placeholder="Enter equip volume"
+                        name="volume">
+                  </div>
+               </div>
+            </div> -->
+            <div class="form-group">
+               <div class="row">
+                  <div class="col">
+                     <label for="analysis">Analysis</label>
+                     <Select name="analysis" id="anal" class="form-control">
+                        <option value="">-----------</option>
+                        <option value="TRUE">TRUE</option>
+                        <option value="FALSE">FALSE</option>
+                    </Select>
+                  </div>
+                  <!-- <div class="col"> -->
+                     <input class="form-control" type="text" id="ids"
+                         name="ids" style="display: none;">
+               <!-- </div> -->
+            </div>
+      </div>
+   <!-- </div> -->
+ 
+   </form>
+      </div>
+        <div class="modal-footer b-0">
+        <button  type="submit"  id="save2" onclick="update()"  class="btn btn-success">Save</button>
+        <button type="button" class="btn btn-default waves-effect" data-dismiss="modal">Cancel</button>
+        </div>
+     </div>
+  </div>
+</div>
+
+
+
+{% endblock%}
+
+{% block script_block %}
+<script src="/static/oscda/assets/plugins/moment/min/moment.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.validate.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"></script>
+
+<script>
+
+   $("#equip_table").DataTable();
+
+    window.setTimeout(function() {
+       $(".alert").fadeTo(500, 0).slideUp(500, function() {
+          $(this).remove();
+        });
+    }, 4000);
+    
+  
+    function get_data() {
+    
+        $('tr').each(function() {
+            $(this).click(function() {
+                var equip_id = $(this).children('td:first-child').text();
+                var equip_name = $(this).children('td:first-child +td').text();
+                var equip_type = $(this).children('td:first-child +td +td').text();
+                var facility = $(this).children('td:first-child +td +td +td').text();
+                var active = $(this).children('td:first-child +td +td +td +td').text();
+                var des = $(this).children('td:first-child +td +td +td +td +td').text();
+               //  var created = $(this).children('td:first-child +td +td +td +td +td +td').text();
+                var analysis = $(this).children('td:first-child +td +td +td +td +td +td +td').text();
+                var spec = $(this).children('td:first-child +td +td +td +td +td +td +td +td +td').text()
+                var acc = $(this).children('td:first-child +td +td +td +td +td +td +td +td +td +td').text()
+                var ids = $(this).children('td:first-child +td +td +td +td +td +td +td +td +td +td +td').text()
+               //  console.log(equip_id);
+               //  console.log(equip_name);
+               //  console.log(equip_type);
+               //  console.log(facility);
+               //  console.log(active);
+               //  console.log(des);
+               //  console.log(analysis);
+               //  console.log(spec);
+               //  console.log(acc);
+               //  console.log(ids);
+                document.getElementById("equip_id").value = equip_id
+                document.getElementById("equip_nam").value = equip_name
+                document.getElementById('equip_type').value = equip_type
+                document.getElementById('facilitys').value = facility
+                document.getElementById('actives').value = active
+                document.getElementById('des').value = des
+                document.getElementById('specs').value = spec
+                document.getElementById('accs').value = acc
+                document.getElementById('anal').value = analysis
+                document.getElementById('ids').value = ids
+                $('#edit_modal').modal('show');
+    
+    
+    
+            });
+    
+        });
+    
+    
+    
+    }
+    
+    
+    function update() {
+    
+        var equip_id = document.getElementById("equip_id").value
+        var equip_nam = document.getElementById("equip_nam").value
+        var equip_type = document.getElementById('equip_type').value
+        var facilitys = document.getElementById('facilitys').value
+        var actives = document.getElementById('actives').value
+        var des = document.getElementById('des').value
+        var analysis = document.getElementById('anal').value
+        var spec = document.getElementById('specs').value
+        var acc = document.getElementById('accs').value
+        var ids = document.getElementById('ids').value
+      //   console.log(des)
+        console.log(facilitys)
+        var fac=facilitys.split(".")
+        console.log(fac)
+        for (var i=0; i<=fac.length;i++){
+           var facility=fac[0]
+        }
+    
+        var csrftoken = $("[name*='csrfmiddlewaretoken']").val();
+    
+        function csrfSafeMethod(method) {
+            return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+        }
+        $.ajaxSetup({
+            beforeSend: function(xhr, settings) {
+                if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+                    xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                }
+            }
+        });
+    
+    
+        $.ajax({
+            type: "PUT",
+            url: "/api/configuration/equipment/" + ids + "/",
+            data: {
+                'equip_id': equip_id,
+                'equip_name': equip_nam,
+                'equip_type': equip_type,
+                'facility_id': facility,
+                'active': actives,
+                'des': des,
+                'analysis':analysis,
+                'spec':spec,
+                'acc':acc,
+            },
+            headers: {
+                'X-CSRF-Token': csrftoken
+            },
+            success: function(data) {
+    
+                console.log("data", data)
+    
+    
+                $('#edit_modal').modal('hide');
+                location.reload()
+    
+    
+    
+    
+            }
+    
+    
+    
+        });
+    
+    
+    
+    }
+    
+    
+    
+    
+    function Delete() {
+        $('tr').each(function() {
+            $(this).click(function() {
+               var ids = $(this).children('td:first-child +td +td +td +td +td +td +td +td +td').text()
+
+                console.log(ids);
+    
+                var csrftoken = $("[name*='csrfmiddlewaretoken']").val();
+    
+                function csrfSafeMethod(method) {
+                    return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method));
+                }
+                $.ajaxSetup({
+                    beforeSend: function(xhr, settings) {
+                        if (!csrfSafeMethod(settings.type) && !this.crossDomain) {
+                            xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                        }
+                    }
+                });
+    
+                $.ajax({
+                    type: "DELETE",
+                    url: "/api/configuration/equipment/" + ids + "/",
+                    headers: {
+                        'X-CSRF-Token': csrftoken
+                    },
+                    success: function(data) {
+                        location.reload()
+                    }
+    
+    
+                });
+    
+            });
+    
+        });
+    
+    }
+        
+    
+    
+    </script>
+
+
+
+
+
+
+{% endblock%}

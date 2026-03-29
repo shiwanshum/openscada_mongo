@@ -1,0 +1,56 @@
+equip_id,equip_name,slug,zone_of_facility,equip_type,active,qr_image,qr_image_cdn,image,image_cdn,des,spec,acc,model,manf,agent,made_in,width,height,length,volume,created,facility_name,analysis
+MAR_LHS_111,MAR STAGE-1,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_RHS_111,MAR STAGE-1,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_LHS_112,MAR STAGE-2,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_RHS_112,MAR STAGE-2,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_LHS_113,MAR STAGE-3,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_RHS_113,MAR STAGE-3,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_LHS_114,MAR STAGE-4,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_RHS_114,MAR STAGE-4,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_LHS_115,MAR STAGE-5,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_RHS_115,MAR STAGE-5,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_LHS_116,MAR STAGE-6,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_RHS_116,MAR STAGE-6,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR1,FALSE
+MAR_LHS_117,MAR STAGE-7,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR2,FALSE
+MAR_RHS_117,MAR STAGE-7,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR2,FALSE
+MAR_LHS_118,MAR STAGE-8,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR2,FALSE
+MAR_RHS_118,MAR STAGE-8,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR2,FALSE
+MAR_LHS_119,MAR STAGE-9,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR2,FALSE
+MAR_RHS_119,MAR STAGE-9,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR2,FALSE
+MAR_LHS_110,MAR STAGE-10,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR2,FALSE
+MAR_RHS_110,MAR STAGE-10,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR2,FALSE
+FAF_LHS_111,FAF STAGE-1,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF1,FALSE
+FAF_RHS_111,FAF STAGE-1,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF1,FALSE
+FAF_LHS_112,FAF STAGE-2,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF1,FALSE
+FAF_RHS_112,FAF STAGE-2,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF1,FALSE
+FAF_LHS_113,FAF STAGE-3,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF1,FALSE
+FAF_RHS_113,FAF STAGE-3,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF1,FALSE
+FAF_LHS_114,FAF STAGE-4,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF1,FALSE
+FAF_RHS_114,FAF STAGE-4,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF1,FALSE
+FAF_LHS_115,FAF STAGE-5,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF1,FALSE
+FAF_RHS_115,FAF STAGE-5,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF1,FALSE
+PLA_WIP_111,PLA WIPING ZONE,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_AIR_111,PLA AIR BLOW ,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_MAS_111,PLA MASKING,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_PRM_111,PLA PRIMER ,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_TCB_111,PLA TOP COAT BOOTH,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_INS_111,PLA INSPECTION ZONE ,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PLA_EMR_111,PLA EMERGENCY STOP DATA ANDON,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PTA_ABN_111,PT ABNORMAL ANDON,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+DRY_ABN_111,DRY_OFF ABNORMAL ANDON,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+TCB_ABN_111,TOP_COAT ABNORMAL ANDON,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+PMR_ABN_111,PMR (SPARE) ABNORMAL ANDON,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,CL_ANDON,FALSE
+MAR_EMR_111,MAR EMERGENCY STOP DATA ANDON,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR2,FALSE
+MAR_LOD_111,MAR LOADING LIFTER DATA,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_MAR2,FALSE
+FAF_EMR_111,FAF EMERGENCY STOP DATA,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+FAF_ULO_111,FAF UNLOADING LIFTER DATA,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+FAF_FAR_111,FAF FAR (SLAT CNV) DATA,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+FAF_RER_111,FAF REAR AXLE OIL FILLING,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+BUF_FTM_111,FAF to MAR Buffer,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+BUF_FTM_112,Capacity from FAF to MAR,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+BUF_MTP_111,MAR to PLA Buffer,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+BUF_MTP_112,Capacity from FAF to MAR,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+BUF_PTF_111,PLA to FAF Butter,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+BUF_PTF_112,Capacity from FAF to MAR,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+BUF_NGT_111,Night Storage Actual buffer,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE
+BUF_NGT_112,Night Storage Total buffer,,,Andon,t,,,,,Andon system,Andon system,Andon system,,,,,,,,,,AND_FAF2,FALSE

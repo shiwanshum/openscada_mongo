@@ -1,0 +1,117 @@
+/* CSS Document */
+
+.tf-tree,
+.tf-tree li {
+	list-style: none;
+	padding-left: 0;
+    line-height: 20px;
+    
+}
+
+.tf-tree .tf-child-true>ul {
+	display: none;
+	padding-left: 0;
+}
+
+.tf-tree .tf-child-true {
+	cursor: pointer;
+	position: relative;
+}
+/* 
+.tf-tree .tf-child-true:before {
+	display: block;
+	position: absolute;
+	top: -1px;
+	left: 0;
+	content: "▸";
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	line-height: 20px;
+	text-align: center;
+	transition: .1s linear;
+	color:orangered;
+} */
+
+.tf-tree .tf-child-true.tf-open>div {
+    font-weight: bold;
+    color: white;
+}
+
+.tf-tree .tf-child-true.tf-open>ul {
+	display: block;
+}
+
+.tf-tree .tf-child-true.tf-open:before {
+	-webkit-transform: rotate(90deg);
+}
+
+.tf-tree .tf-child-false {
+	cursor: pointer;
+	position: relative;
+}
+
+.tf-tree .tf-child-false:before {
+	display: block;
+	position: absolute;
+	top: -1px;
+	left: 0;
+	content: "•";
+	width: 20px;
+	height: 20px;
+	font-size: 11px;
+	line-height: 20px;
+	text-align: center;
+}
+
+.tf-tree .tf-closed {
+	font-weight: normal;
+}
+
+.tf-tree .tf-selected {
+	background: #fff;
+	color: #3af;
+	border-radius: 20px;
+}
+
+.tf-tree ul.tf-search-result {
+	display: block
+}
+
+.tf-tree ul.tf-search-result>li {
+	display: none;
+}
+
+.tf-tree ul.tf-search-result>li.tf-search-result {
+	display: block;
+}
+
+
+
+.tab-li-dwn::after {
+    position: absolute;
+    content: '';
+    width: .55em;
+    height: .55em;
+    border-width: 1px 0 0 1px;
+    border-style: solid;
+    border-color: whitesmoke;
+    right: 3em;
+    -webkit-transform: rotate(-45deg) translate(0,-50%);
+    -ms-transform: rotate(-45deg) translate(0,-50%);
+    -o-transform: rotate(-45deg) translate(0,-50%);
+    transform: rotate(-45deg) translate(0,-50%);
+    -webkit-transform-origin: top;
+    -ms-transform-origin: top;
+    -o-transform-origin: top;
+    transform-origin: top;
+    top: 17px;
+    -webkit-transition: all .3s ease-out;
+    -o-transition: all .3s ease-out;
+    transition: all .3s ease-out;
+}
+
+.tf-open .tab-li-dwn::after{
+    transform: rotate(-135deg) translate(0,-50%);
+
+}

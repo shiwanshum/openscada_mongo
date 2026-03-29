@@ -1,0 +1,201 @@
+{% extends "base.html"%}
+{% load static %}
+{% block style_block%}
+<style>
+.all-form input {
+    position: unset !important;
+    left: unset !important;
+    opacity: 1 !important;
+}</style>
+{% endblock %}
+{% block body_block%}
+  
+                <div class="row">
+                   
+                  
+                   <div class="card w-100">
+                    <div class="card-body wizard-content">
+                        <div class="tab-wizard wizard-circle">
+                             <h2>Activity List Table</h2>
+                                   <table id="activitylist" class="display responsive nowrap text-center" cellspacing="0" width="100%">
+                                       <thead class="topbar" style="color:#fff;position:relative!important;">
+                                           <tr>
+                                                   <th>Equip ID</th>
+                                                   <!-- <th>User</th> -->
+                                                   <th>Activity Name</th>
+                                                   <!-- <th>Created By</th> -->
+                                                   <th>Assigned To</th>
+                                                   <th>Created Date</th>
+                                                   <th>Deadline</th>
+                                                   <th>From Date</th>
+                                                   <th>To Date</th>
+                                                   <th>Comments</th>
+                                           </tr>
+                                       </thead>
+                   <tbody>
+                       {% for maint in maintenance %}
+                    <tr  data-toggle="modal" data-target="#id_{{maint.id}}" style="cursor:pointer">
+                        <td>{{maint.equip_id}}</td>
+                        <!-- <td>{{maint.user}}</td> -->
+                        <td>{{maint.activity_name}}</td>
+                        <td>{{maint.assigned_to}}</td>
+                        <td>{{maint.created}}</td>
+                        <td>{{maint.dead_line}}</td>
+                        {% if maint.dead_line == 'monthly' or maint.dead_line == 'quaterly' or maint.dead_line == 'yearly' %}
+                          <td>{{maint.from_date|date:'M-Y'}}</td>
+                          <td>{{maint.to_date|date:'M-Y'}}</td>
+                        {% else %}
+                          <td>{{maint.from_date|date:'d-M-Y'}}</td>
+                          <td>{{maint.to_date|date:'d-M-Y'}}</td>
+                        {% endif %}
+                         <td>{{maint.comments}}</td>
+                    </tr>
+                        {% endfor %}
+                   </tbody>
+                </table>
+                    </div>
+                  </div>
+                    </div>
+                  </div>
+                  
+                
+
+{% for maint in maintenance %}
+  <div class="modal" id="id_{{maint.id}}">
+    <div class="modal-dialog">
+      <div class="modal-content">
+      
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <h4 class="modal-title">Start Activity {{maint.activity_name}}</h4>
+         
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        
+        <!-- Modal body -->
+        <div class="modal-body">
+          <form method="POST" action="/qr/maint/myactivity/">
+             <input type="hidden" name="maint_id" value="{{maint.id}}"/>
+            {% csrf_token %}
+            <div class="all-form">
+                <div class="row" id="con">
+                  <div class="col-md-6">
+                    <label class="control-label">Comments</label>
+                    <textarea rows="4" cols="30" placeholder="Enter comments of activity" type="text" name="comments" /></textarea>
+                  </div>
+                </div>
+              <div class="col-md-6">
+                <label class="control-label">Activity Start Date</label>
+                <input type="date" name="activity_start_date"></div>
+                <div class="col-md-6">
+                <label class="control-label">Activity End Date</label>
+                <input type="date" name="activity_end_date">
+                </div>
+              </div>
+              <div class="form-group" style="float: right;">
+                  <div class="col-sm-12">
+                    <button type="submit" class="btn btn-success" style="font-weight: 500;float:right;padding: 8px 27px;font-size: 16px;" >Submit</button>
+                  </div>
+              </div>
+            </div>
+            </form>
+        </div>
+        
+        <!-- Modal footer -->
+        <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <ul class="timeline">
+                                    <li>
+                                        <div class="timeline-badge danger"><i class="fa fa-bomb"></i> </div>
+                                        <div class="timeline-panel">
+                                            <div class="timeline-heading">
+                                                <h4 class="timeline-title">Activty End Date</h4>
+                                            </div>
+                                            <div class="timeline-body">
+                                                <p>{{maint.activity_end_date}} </p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                     <li class="timeline-inverted">
+                                        <div class="timeline-badge danger"><i class="fa fa-bomb"></i> </div>
+                                        <div class="timeline-panel">
+                                            <div class="timeline-heading">
+                                                <h4 class="timeline-title">Activty Start Date</h4>
+                                            </div>
+                                            <div class="timeline-body">
+                                                <p>{{maint.activity_start_date}} </p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="timeline-badge danger"><i class="fa fa-bomb"></i> </div>
+                                        <div class="timeline-panel">
+                                            <div class="timeline-heading">
+                                                <h4 class="timeline-title">Dead Line</h4>
+                                            </div>
+                                            <div class="timeline-body">
+                                                <p>{{maint.to_date}} </p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="timeline-inverted">
+                                      <div class="timeline-badge info"><i class="fa fa-save"></i> </div>
+                                        <div class="timeline-panel">
+                                            <div class="timeline-heading">
+                                                <h4 class="timeline-title">Assigned to</h4>
+                                            </div>
+                                            <div class="timeline-body">
+                                                <p>{{maint.assigned_to}}</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="timeline-badge info"><i class="fa fa-save"></i> </div>
+                                        <div class="timeline-panel">
+                                            <div class="timeline-heading">
+                                                <h4 class="timeline-title">Created By & Date</h4>
+                                            </div>
+                                            <div class="timeline-body">
+                                                <p>{{maint.user}} & {{maint.created}}</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li class="timeline-inverted">
+                                        <div class="timeline-badge success"><i class="fa fa-graduation-cap"></i> </div>
+                                        <div class="timeline-panel">
+                                            <div class="timeline-heading">
+                                                <h4 class="timeline-title">Activity Name</h4>
+                                            </div>
+                                            <div class="timeline-body">
+                                                <p>{{maint.activity_name}}</p>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </div>
+        </div>
+        </div>
+{% endfor %}
+                   
+{% endblock%}
+
+{% block script_block %} 
+<script src="/static/oscda/assets/plugins/moment/min/moment.min.js"></script>
+<script src="/static/oscda/assets/plugins/wizard/jquery.validate.min.js"></script>
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.10.9/css/jquery.dataTables.min.css">
+<script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="/static/oscda/assets/plugins/datatables-plugins/Buttons-1.5.2/js/dataTables.buttons.min.js"></script>
+
+<script>
+  $("#activitylist").DataTable();
+
+</script>
+{% endblock%}
+              

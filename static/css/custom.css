@@ -1,0 +1,111 @@
+/* your styles go here */
+body{
+  top:0px!important;
+}
+
+.dropdown-menu:after {
+  position: absolute;
+    left: 50%;
+    top: 0;
+    content: '';
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 20px solid #f4f7fa;
+    transform: translate(-50%, -100%);
+}
+#toggle-btn{
+  z-index:100;
+}
+.header{
+  padding-left: 0;
+  padding-right: 0;
+}
+.sidenav-header{
+  background:#393836!important;
+}
+.container-fluid{
+  padding: 5.5px!important;
+}
+.username{
+    position: absolute;
+    left: 85%;
+    transform: translate(-85%);
+    color: #2b90d9;
+}
+.date, .time {
+    color: white;
+    font-weight: 50;
+    font-size: 1.5em;
+    padding: 0px;
+    padding-right: 0px;
+}
+
+.date {
+    border-bottom: 1px solid #eee;
+    text-align: center;
+
+
+}
+
+.time {
+    font-size: 0.8em;
+
+}
+
+.datetime{
+list-style: none;
+float: right;
+}
+
+.table_row{
+  padding:0;
+  margin:10px 0;
+  box-shadow: 0px 0px 17px 3px #333;
+}
+
+.pad20{
+  padding: 20px;
+}
+.dt_pdf_button{
+    /* margin-right: 8px!important;
+    background: #33b35a!important;
+    padding: 10px 25px!important;
+    font-family: inherit!important;
+    border: none!important; */
+}
+
+.dt_print_btn{
+  /* margin-left: 8px!important; */
+  /* background: #33b35a!important; */
+  /* padding: 10px 25px!important;
+  font-family: inherit!important;
+  border: none!important; */
+}
+.dt-buttons{float: left;}
+#table_data{text-align: center;}
+.slogan{
+  text-align: center;
+  left: 50%;
+  top: 58%;
+  position: absolute;
+  transform: translate(-50%,-50%);
+  width: 20%;
+}
+@media screen and (min-width:320px) and (max-width:1120px) {
+  .navbar-brand{display: none;}
+  .brand-text{display: none;}
+  .text-primary{display: none;}
+  .slogan{width: 50%;}
+  .username{display: none;}
+}
+.btn_rad{
+  border-radius: 25px;
+  padding: 4px 15px;
+}
+#trigger{
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translate(-50%, -9%);
+  z-index:100;
+}

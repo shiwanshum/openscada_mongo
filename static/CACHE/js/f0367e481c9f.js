@@ -1,0 +1,2 @@
+;function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',layout:google.translate.TranslateElement.FloatPosition.TOP_LEFT,autoDisplay:false},'google_translate_element');}
+jQuery('.lang-select').click(function(){var theLang=jQuery(this).attr('data-lang');jQuery('.goog-te-combo').val(theLang);location.reload();});

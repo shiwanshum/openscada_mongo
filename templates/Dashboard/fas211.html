@@ -1,0 +1,526 @@
+
+
+{% extends "Dashboard/base.html"%}
+{% load static %}
+{% block body_block %}
+
+<link rel="stylesheet" href="{% static "scada_css/pump_css/pump.css" %}"/>
+<script src="{% static "js/paper.js"%}"></script>
+<script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+
+{# ######Vibration Alarm Alert ############################# #}
+<div  id="vibration"class="alert alert-danger">
+  {# <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a> #}
+  <strong>Vibration Alarm!</strong>Fan encountered Vibration Abnormal.<button class="btn btn-danger" onclick="document.getElementById('id01').style.display='block'" style="width:auto;">Troubleshoot</button>
+</div>
+{# ######Vibration Alarm Alert ############################# #}
+
+
+
+
+
+{# ######Overload Alarm Alert ############################# #}
+<div  id="overload"class="alert alert-danger">
+  {# <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a> #}
+  <strong>Overload Alarm!</strong>Fan encountered Overload Abnormal.<button class="btn btn-danger" onclick="document.getElementById('id02').style.display='block'" style="width:auto;">Troubleshoot</button>
+</div>
+{# ######Overload Alarm Alert ############################# #}
+
+
+
+
+{# ######Vibration Alarm Modal ############################# #}
+
+
+<div id="modalRegister" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <h4 class="modal-title" style="text-align-center: center">Contact</h4>
+            </div>
+            <div class="modal-body">
+              <h3><i class="fa fa-cog"> </i> Bearing Number : Z8544A86A</h3>
+              <h3><i class="fa fa-user"> </i> Supplier Name : Nadi-Airtech</h3>
+              <h3><i class="fa fa-envelope"> </i> Supplier Email : <a href="mailto:sales@nadi-airtech.com">sales@nadi-airtech.com</a></h3>
+              <h3><i class="fa fa-phone"> </i> Supplier Mobile : <a href="9878548997">9878548997</a></h3>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger btn-block" data-dismiss="modalbearing">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# ######Vibration Alarm Modal ############################# #}
+
+{# ######################Popu UP vibration ############################### #}
+
+
+
+
+
+<div id="id01" class="modal">
+
+
+
+  <span onclick="document.getElementById('id01').style.display='none'" class="close" title="Close Modal">&times;</span>
+  <div class="modal-content animate">
+
+  {# <div class="container"> #}
+      <table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th class="text-center" scope="col">#</th>
+        <th class="text-center" scope="col">Problem</th>
+        <th class="text-center" scope="col">Description</th>
+        <th class="text-center" scope="col">Documents</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1</th>
+        <td class="text-center" >How to Re-greasing & Cleaning</td>
+        <td class="text-center" >For machines with regreasing system, relubrication intervals, grease quantity and grease grade are provided on the lubricant
+plate. Additional data can be taken from the main machine rating plate.
+Grade of grease for standard motors (IP55) UNIREX N3 - ESSO.</td>
+        <td class="text-center"> <a href="/static/manuals/regreasing.pdf" target="_blank">Read More from Manual</a></td>
+
+      </tr>
+      <tr>
+        <th scope="row">2</th>
+        <td class="text-center">How to Drain Condensate</td>
+        <td class="text-center">If there are condensation drain holes present, open these at regular intervals, depending on climatic conditions.</td>
+        <td class="text-center" ><a href="/static/manuals/drain.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+      <tr>
+        <th scope="row">3</th>
+        <td class="text-center" >How to Repair/Change Bearing</td>
+        <td class="text-center" >Refer to the rating plate or the catalog for the designations of the bearings being used.</td>
+        <td class="text-center" ><a href="/static/manuals/bearing.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+      <tr>
+        <th scope="row">4</th>
+        <td class="text-center" >How to perform Removal</td>
+        <td class="text-center" >Before commencing removal, you should mark how each of the fastening elements has been assigned, as well as how
+internal connections are arranged. This simplifies subsequent reassembly.</td>
+        <td class="text-center" ><a href="/static/manuals/removal.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+      <tr>
+        <th scope="row">5</th>
+        <td class="text-center" >How to perform Installation</td>
+        <td class="text-center" >Avoid damaging the windings protruding out of the stator enclosure when assembling the end shield.</td>
+        <td class="text-center" ><a href="/static/manuals/install.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+      <tr>
+        <th scope="row">6</th>
+        <td class="text-center" >Spare Part List</td>
+        <td class="text-center" >Detailed Parts List</td>
+        <td class="text-center" ><a href="/static/manuals/parts.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+      <tr>
+        <th scope="row">7</th>
+        <td class="text-center" >Motor Exploded Drawings</td>
+        <td class="text-center" >For Installation or Removal Please refer the drawings.</td>
+        <td class="text-center" ><a href="/static/manuals/motordwg.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+
+      <tr>
+        <th scope="row">8</th>
+        <td class="text-center" >Equipment Supplier Details</td>
+        <td class="text-center" > For Motors:<a href="mailto:mark.fagan@greenmountfans.co.uk">mark.fagan@greenmountfans.co.uk</a> Conatct No: 44-(0)-1204364362
+          <br>For Fans: <a href="mailto:mark.fagan@greenmountfans.co.uk">mark.fagan@greenmountfans.co.uk</a> Conatct No: 44-(0)-1204364362
+        <br> For Auto Damper: <a href="mailto:teknopoint@rediffmail.com">teknopoint@rediffmail.com</a> Contact No:9870009963
+      <br> For Pumps : <a href="mailto:apvksb@gmail.com">apvksb@gmail.com</a> Conatct No:9971392602 </td>
+        <td class="text-center" ><a href="/static/manuals/contact.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+    </tbody>
+  </table>
+    {# </div> #}
+
+</div>
+</div>
+<script>
+// Get the modal
+var modal = document.getElementById('id01');
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+
+
+
+
+
+
+
+
+{# ######################Popu UP ############################### #}
+
+{# ######################Popu UP vibration ############################### #}
+
+
+
+
+
+<div id="id02" class="modal">
+
+
+
+  <span onclick="document.getElementById('id02').style.display='none'" class="close" title="Close Modal">&times;</span>
+  <div class="modal-content animate">
+
+  {# <div class="container"> #}
+      <table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th class="text-center" scope="col">#</th>
+        <th class="text-center" scope="col">Problem</th>
+        <th class="text-center" scope="col">Description</th>
+        <th class="text-center" scope="col">Documents</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1</th>
+        <td class="text-center" >Bearing Change</td>
+        <td class="text-center" >Root cause for bearings problem usually such as rusty due to condensation process,ball in housing broken,grease was burn out,a ball bearing nest broken and overload or motor shaft connected with load is not alignment properly.</td>
+        <td class="text-center"> <a href="/static/manuals/ED.pdf" target="_blank">Read More from Manual</a></td>
+
+      </tr>
+      <tr>
+        <th scope="row">2</th>
+        <td class="text-center">Cleaning Paint Dust</td>
+        <td class="text-center">Keeping the motor clean and free of dust or debris is a great way to ensure it’s using energy efficiently. Not only that, but it’s easy to do and will only take a few minutes to do. Just follow these easy steps to clean your furnace motor:</td>
+        <td class="text-center" ><a href="/static/manuals/fan.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+      <tr>
+        <th scope="row">3</th>
+        <td class="text-center" >Check Load Balance</td>
+        <td class="text-center" >When an electric motor fails to start, runs intermittently, runs hot, or continually trips its overcurrent device, there my be a variety of causes. Sometimes the trouble lies within the power supply, including branch circuit conductors or motor controller. Another possibility is that the driven load is jammed, binding or mismatched. If the motor itself has developed a fault, the fault may be a burnt wire or connection, a winding failure including insulation deterioration, or a deteriorating bearing.</td>
+        <td class="text-center" ><a href="/static/manuals/ed.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+      <tr>
+        <th scope="row">3</th>
+        <td class="text-center" >Check Belt Tightness</td>
+        <td class="text-center" >If you keep the innumerable V-belts in your plant working efficiently, it can pay big dividends—in the form of lower power usage, longer belt life and improved machine uptime.</td>
+        <td class="text-center" ><a href="/static/manuals/fan.pdf" target="_blank">Read More from Manual</a></td>
+      </tr>
+    </tbody>
+  </table>
+    {# </div> #}
+
+</div>
+</div>
+
+<script>
+// Get the modal
+var modal = document.getElementById('id02');
+
+// When the user clicks anywhere outside of the modal, close it
+window.onclick = function(event) {
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+</script>
+
+{# ###########Pop up 2 Ends Here######################## #}
+
+{# ######Main Page Starts here ############################# #}
+<section class="dashboard-header section-padding">
+  <div class="container-fluid">
+    <div class="row d-flex align-items-md-stretch">
+      <!-- To Do List-->
+       <!-- <div class="col-lg-3 col-md-6"> -->
+        <!-- <div class="card to-do">
+          <h2 class="display h4">To do List</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+          <ul class="check-lists list-unstyled">
+            <li class="d-flex align-items-center">
+              <input type="checkbox" id="list-1" name="list-1" class="form-control-custom">
+              <label for="list-1">Similique sunt in culpa qui officia</label>
+            </li>
+            <li class="d-flex align-items-center">
+              <input type="checkbox" id="list-2" name="list-2" class="form-control-custom">
+              <label for="list-2">Ed ut perspiciatis unde omnis iste</label>
+            </li>
+            <li class="d-flex align-items-center">
+              <input type="checkbox" id="list-3" name="list-3" class="form-control-custom">
+              <label for="list-3">At vero eos et accusamus et iusto </label>
+            </li>
+            <li class="d-flex align-items-center">
+              <input type="checkbox" id="list-4" name="list-4" class="form-control-custom">
+              <label for="list-4">Explicabo Nemo ipsam voluptatem</label>
+            </li>
+            <li class="d-flex align-items-center">
+              <input type="checkbox" id="list-5" name="list-5" class="form-control-custom">
+              <label for="list-5">Similique sunt in culpa qui officia</label>
+            </li>
+            <li class="d-flex align-items-center">
+              <input type="checkbox" id="list-6" name="list-6" class="form-control-custom">
+              <label for="list-6">At vero eos et accusamus et iusto </label>
+            </li>
+            <li class="d-flex align-items-center">
+              <input type="checkbox" id="list-7" name="list-7" class="form-control-custom">
+              <label for="list-7">Similique sunt in culpa qui officia</label>
+            </li>
+            <li class="d-flex align-items-center">
+              <input type="checkbox" id="list-8" name="list-8" class="form-control-custom">
+              <label for="list-8">Ed ut perspiciatis unde omnis iste</label>
+            </li>
+          </ul>
+        </div> -->
+      <!-- </div> -->
+      <!-- Pie Chart2-->
+      <div class="col-lg-3 col-md-6">
+        <div class="card project-progress">
+          <h2 class="display h4"><span><strong>DE-OXIDIZING EXHAUST FAN FAS-211</strong></span></h2>
+          <p> </p>
+          <div class="equipcontainert">
+            <img id="fas211" class="img-fluid"src="{% static "mimics/fan/fant1grey.png" %}" alt="" >
+            <p></p>
+
+
+            <button id="start_fan" type="submit" class="btn btn-success btn-block" value="Startfan"name="mybtn">Start Fan</button>
+
+
+
+            <p></p>
+            <button id="stop_fan" type="button" class="btn btn-danger btn-block">Stop-Fan </button>
+            <p></p>
+            <button id="pmdays" type="button"  data-toggle="modal" data-target="#myModal" class="btn btn-warning btn-block">Set Periodic Maintenance </button>
+            <p></p>
+
+          <a  class="btn btn-info btn-block" href="/static/qrcode/fas-211.png" target="_blank"> Download QR Code</a>
+
+          </div>
+        </div>
+      </div>
+      <!-- Pie Chart2-->
+      <div class="col-lg-3 col-md-6">
+        <div class="card project-progress">
+          <h2 class="display h4"><span><strong>DE-OXIDIZING EXHAUST FAN FAS-211</strong></span></h2>
+          <p></p>
+          <div class="pie-chart">
+       {# <div class="container"> #}
+       <table class="table">
+         <thead>
+           <td class="display h4"><strong>Real Time Data</strong></td>
+           <td class="display h4"><strong>Values</strong></td>
+         </thead>
+         <tbody>
+           <tr class="table-primary">
+             <td class="display h1"><strong>Current I</strong></td>
+             <td id="data_curr" class="display h1"> <strong></strong></td>
+           </tr>
+           <tr class="table-success">
+             <td class="display h1"><strong>Voltage V</strong></td>
+             <td id="data_voltage" class="display h1"> <strong></strong></td>
+            </tr>
+            <tr class="table-primary">
+              <td class="display h1"><strong>Temperature</strong></td>
+              <td id="data_temp" class="display h1"><strong></strong></td>
+            </tr>
+            <tr class="table-success">
+              <td class="display h1"><strong>Frequency</strong></td>
+              <td id="data_freq" class="display h1"><strong></strong></td>
+             </tr>
+             <tr class="table-primary">
+               <td class="display h1"><strong>Vibration</strong></td>
+               <td id="data_vib" class="display h1"><strong></strong></td>
+             </tr>
+             <tr class="table-success">
+               <td class="display h1"><strong>Maintenance</strong></td>
+               <td id="data_main" class="display h1"><strong></strong></td>
+              </tr>
+
+         </tbody>
+       </table>
+
+{# </div> #}
+
+
+
+          </div>
+        </div>
+      </div>
+      <p></p>
+      <!-- Line Chart -->
+      <!-- Pie Chart2-->
+      <div class="col-lg-6 col-md-12 flex-lg-last flex-md-first align-self-baseline">
+        <div class="card sales-report">
+          <h2 class="display h4">Running Current Graph  <span><strong>DE-OXIDIZING EXHAUST FAN FAS-211</strong></span></h2>
+          <p></p>
+          <div class="line-chart">
+            <canvas id="pumpchart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="myModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <h4 class="modal-title">Please Input the Next Periodic Maintenance Schedule in Days</h4>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+
+
+        <!-- Modal body -->
+        <div class="modal-body">
+          <div class="input-group mb-3">
+             <div class="input-group-append">
+                <span class="input-group-text" id="basic-addon2">Days</span>
+             </div>
+             <input type="text" id="pmd" name="pmdays" class="form-control" aria-label="Default" aria-describedby="inputGroup-sizing-default">
+
+          </div>
+       </div>
+
+
+        <!-- Modal footer -->
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger btn-block" data-dismiss="modal">Close</button>
+        </div>
+        </div>
+        </div>
+        </div>
+
+
+{# Section 2 carries Qr Code & the details #}
+
+
+
+
+
+
+
+
+
+
+
+
+{# <div class="hidden-xl-up"> #}
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead class="thead-dark" >
+        <tr>
+
+        <th class="text-center" scope="col">#</th>
+        <th class="text-center" scope="col">SystemID</th>
+        <th class="text-center" scope="col">EquipmentNo.</th>
+        <th class="text-center" scope="col">Description</th>
+        <th class="text-center" scope="col">Specification</th>
+        <th class="text-center" scope="col">Accesories</th>
+        <th class="text-center" scope="col">Manufacturer</th>
+        </tr>
+      </thead>
+      <tr class="table-warning" style="font-weight:bold">
+        <th class="text-center" scope="row">1</th>
+        <td class="text-center" scope="row">PPP</td>
+        <td class="text-center" scope="row">FAS 211</td>
+        <td class="text-center" >Common Exhaust fan for De-Oxidizing, Conversion & SAM</td>
+        <td  class="text-center" scope="row">Type : Multi blade
+Spec. : 75 CMM x 40 mmAq x 1.1 kW
+Style : Single suction (Square)
+Drive : Direct with Coupling
+Material :
+Casing : MS with FRP inside
+Impeller : SS 304
+Shaft : EN8
+Direction :  CCW-UB
+Paint spec. : Interior = No paint / Exterior = Maker STD,
+Temp. : Running = 30 deg.C/ Start = 10 deg.C
+P.S. : 415 VAC x 50 Hz x 3 Phase x 1400 RPM (BBL)
+Startup method : Direct</td>
+        <td  class="text-center" scope="row">1) Outside Paint : Maker standard
+2) Inside Paint : No Paint
+3) Pulley/Belt Cover shall be removable confirming to OSHA regulations. w/ Belt Tension checking hole.
+4) Companion Flange (Suction & Discharge)
+5) Access Door : Flush type leak tight
+6) Suction/Disch Measure Tap w/Plug - 3/8"Size
+7) Housing Drain  w/Plug - 1" Size
+8) Extend Grease Tube
+9) Viberation Pad Isolator
+10)Double Base Frame
+11)Set bolt/nut w/beveled washer.</td>
+
+        <td  class="text-center" scope="row">Nadi-Airtech</td>
+
+      </tr>
+    </table>
+
+  </div>
+
+{# </div> #}
+
+
+
+
+
+
+
+
+
+
+      <footer class="main-footer">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-6">
+            <p>OpenSCADA &copy; 2018-2019</p>
+          </div>
+          <div class="col-sm-6 text-right">
+            <p>Design by <a href="https://taikishaindia.com" class="external">OpenSCADA</a></p>
+            <!-- Please do not remove the backlink to us unless you support further theme's development at https://bootstrapious.com/donate. It is part of the license conditions and it helps me to run Bootstrapious. Thank you for understanding :)-->
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+    <!-- JavaScript files-->
+    {# <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script> #}
+    <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+    <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+    <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+    <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+    <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+    <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+    <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+    <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+
+
+
+
+    <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+    <script src="{% static "js/charts-home.js"%}"></script>
+    <script src="{% static "js/paper.js"%}"></script>
+    <script src="{% static "js/equipchart.js"%}"></script>
+    <script src="{% static "js/slider.js"%}"></script>
+    {# <script src="{% static "js/highchart.js"%}"></script> #}
+    <script src="{% static "js/datarefreshfan.js"%}"></script>
+    <!-- Main File-->
+    <script src="{% static "js/front.js"%}"></script>
+
+
+
+
+
+
+
+  {% endblock %}

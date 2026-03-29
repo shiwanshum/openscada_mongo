@@ -1,0 +1,189 @@
+/* svg */
+/* svg */
+#svg8{
+  position: relative;
+  /* top: 50px; */
+  /* left: -230px; */
+  width: 100%;
+  height: 91%;
+  overflow: hidden;
+  transition: all 0.5s ease-in-out;
+  padding: 5px;
+
+}
+
+#temp  {
+  font-family: digital !important;
+
+
+}
+#tspan4291{
+  font-family: digital !important;
+}
+#tspan4317 {
+  font-family: digital !important;
+}
+#tspan4289 {
+  font-family: digital !important;
+}
+
+#tspan4315 {
+  font-family: digital !important;
+}
+
+#tspan4286 {
+  font-family: digital !important;
+}
+
+#tspan4313 {
+  font-family: digital !important;
+}
+
+#tspan4284 {
+  font-family: digital !important;
+}
+
+#tspan4311 {
+  font-family: digital !important;
+}
+#tspan4282 {
+  font-family: digital !important;
+}
+
+#tspan4309 {
+  font-family: digital !important;
+}
+
+#tspan4272 {
+  font-family: digital !important;
+}
+
+#tspan4299 {
+  font-family: digital !important;
+}
+
+#tspan4270 {
+  font-family: digital !important;
+}
+
+#tspan4301 {
+  font-family: digital !important;
+}
+
+#tspan4266 {
+  font-family: digital !important;
+}
+
+#tspan4268 {
+  font-family: digital !important;
+}
+
+#tspan4305 {
+  font-family: digital !important;
+}
+
+#tspan4280 {
+  font-family: digital !important;
+}
+
+#tspan4307 {
+  font-family: digital !important;
+}
+
+#tspan4264 {
+  font-family: digital !important;
+}
+
+#tspan4276 {
+  font-family: digital !important;
+}
+
+#tspan4297 {
+  font-family: digital !important;
+}
+
+#tspan4274 {
+  font-family: digital !important;
+}
+
+#tspan4319 {
+  font-family: digital !important;
+}
+
+#tspan4323 {
+  font-family: digital !important;
+}
+
+
+
+
+
+
+#tspan1653{
+
+  font-family: digital !important;
+}
+@font-face {
+    font-family: digital;
+    src: url('/static/vendor/digital-7/digital-7 (italic).ttf');
+}
+
+
+
+#primerfan{
+  cursor: pointer;
+  tooltip: "view Trend";
+}
+
+#primerfan1{
+  cursor: pointer;
+}
+/* 
+.sidebar_menu{
+  display: none;
+  position: absolute;
+  height: 450px;
+  bottom: 0;
+    overflow: hidden;
+  width: 70%;
+  background-color: rgba(17,17,17,0.9);
+    opacity: 0.9;
+  left: 50%;
+  transition: all 0.5s ease-in-out;
+  margin-bottom: -400px;
+  padding-bottom: 50px;
+  transform: translate(-50%);
+
+
+
+
+} */
+/*
+.hide_menu{
+  margin-bottom:  0;
+  padding: 16px;
+}
+
+.toggle_menu{
+  position: fixed;
+  padding: 15px 20px 15px 15px;
+  margin-top: 70px;
+  background-color: #648b79;
+  cursor: pointer;
+  z-index: 1000000;
+  font-size: 2em;
+}
+.border{
+  stroke:blue !important;
+  stroke-width:7;
+}
+
+#svg8.bottom_active{
+  height: calc(91% - 190px);
+  transition: all 0.5s ease-in-out;
+
+}
+
+.hide_footer{
+  margin-bottom: -50px !important;
+} */

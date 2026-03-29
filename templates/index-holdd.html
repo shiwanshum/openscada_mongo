@@ -1,0 +1,484 @@
+
+
+{% extends "base.html"%}
+{% load static %}
+{% block style_block %}
+<style media="screen">
+  .left-sidebar{
+    display:none !important;
+  }
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"/>
+<link href="/static/oscda/assets/plugins/sweetalert/sweetalert.css" rel="stylesheet" type="text/css">
+
+<link href="/static/oscda/assets/plugins/toast-master/css/jquery.toast.css" rel="stylesheet">
+
+
+{% endblock %}
+{% block body_block %}
+
+
+
+
+<div class="row">
+
+
+  <div class="col-xl-12 col-lg-12 col-md-12">
+    <div class="card">
+    <div class="card-body">
+
+     <!-- <img src="/static/img/404-1.jpg"  alt="" style="width:100%;" > -->
+</div>
+    </div>
+  </div>
+
+
+</div>
+
+
+
+  {% endblock %}
+  {% block script_block %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+      <script src="/static/oscda/assets/plugins/sweetalert/sweetalert.min.js"></script>
+  <script src="/static/oscda/assets/plugins/toast-master/js/jquery.toast.js"></script>
+
+    <script type="text/javascript">
+
+
+
+    $('#Linebut1').click(function () {
+        console.log("clicked");
+                $("#line11").show();
+                $("#path894").show();
+                $("#dummy1").hide();
+
+                $.ajax({
+                    contentType: "application/json",
+                    method: "POST",
+                    url: "https://192.160.1.246:39320/iotgateway/write",
+                    data: [{   "id": "TSS.TSS.Temperature.Y45",    "v": "true"}],
+                    success: function (data) {
+                      console.log(data);
+
+                    }
+
+                          // console.log("from ajax");
+                    // passive: true,
+                  });
+
+
+
+    });
+    $('#Linebut2').click(function () {
+        console.log("clicked");
+        // $("#line2").show();
+        // $("#path894-3").show();
+        // $("#dummy2").hide();
+
+        $("#line2error").show();
+
+
+
+
+    });
+    $('#Linebut3').click(function () {
+        console.log("clicked");
+
+        $("#line3").show();
+        $("#path894-8").show();
+        $("#dummy3").hide();
+
+    });
+    $('#Linebut4').click(function () {
+        console.log("clicked");
+        $("#line4").show();
+        $("#path894-9").show();
+        $("#dummy4").hide();
+    });
+    $('#Linebut5').click(function () {
+        console.log("clicked");
+
+        $("#line5").show();
+        $("#path894-92").show();
+        $("#dummy5").hide();
+
+          });
+          $('#Linebut6').click(function () {
+              console.log("clicked");
+              $("#line2").hide();
+              $("#line3").hide();
+              $("#line4").hide();
+              $("#line5").hide();
+              $("#line6").hide();
+              $("#line11").hide();
+              $("#path981").hide();
+              $("#path894").hide();
+              $("#dummy1").show();
+              $("#path894-3").hide();
+              $("#dummy2").show();
+              $("#path894-8").hide();
+              $("#dummy3").show();
+              $("#path894-92").hide();
+              $("#dummy4").show();
+              $("#path894-91").hide();
+              $("#dummy5").show();
+              $("#path894-9").hide();
+              $("#dummy6").show();
+
+
+          });
+
+          $('#Error').click(function () {
+            $("#path981").show();
+            $.toast({
+             heading: '<h3>Overload Alarm!</h3>',
+             text: 'Fan encountered Overload Abnormal.<div class ="row"><button class="btn btn-success" data-toggle="modal" data-target=".bs-example-modal-lg" style="padding:7px;">Troubleshoot</button> <a class="btn btn-warning" href="{%url "Dashboard:overflow" %}" style="padding:7px;border-bottom:none;margin:0 3px;">Click Here For Troubleshoot by Flow Chart</a></div>',
+             position: 'top-right',
+             loaderBg:'#00ff00',
+             icon: 'error',
+             hideAfter: 3000,
+             // stack: 6
+           });
+
+          });
+
+
+
+
+
+
+
+
+   </script>
+    <script type="text/javascript">
+    var check1 =  false;
+    var check2 =  false;
+    var check3 =  false;
+    var check4 =  false;
+    var check5 =  false;
+      function auto_load(){
+           $.ajax({
+               url: "/pozyx_dat/",
+               // passive: true,
+               success: function(data){
+                x_cord = data.data.coordinates.x
+                y_cord = data.data.coordinates.y
+
+                document.getElementById("xcord").value = x_cord;
+                document.getElementById("ycord").value = y_cord;
+                if ((x_cord >= 29950) &&  (x_cord <= 30350 ) && (y_cord >= 72250 ) && (y_cord <= 72350 )  ){
+                    check1 =  true;
+                    $("#line1error").hide();
+                    $("#line11").show();
+                    $("#path894").show();
+                    $("#dummy1").hide();
+                    $.toast({
+                     heading: '<h3 class="text-white">Point 1 hitted!</h3>',
+                     text: 'Signal sent to Graco System.',
+                     position: 'mid-center',
+                    loaderBg:'#1e88e5',
+                     cssClass: "text-white",
+                     icon: 'success',
+                     hideAfter: 3000,
+                     stack: 1
+                   });
+
+                    }
+                    else {
+                      $("#path894").hide();
+                      $("#dummy1").show();
+                    }
+                    if ((x_cord >= 29400) &&  (x_cord <= 29850 ) && (y_cord >= 72390 ) && (y_cord <= 72750)){
+                          if(check1 == true){
+                            check2 = true;
+                            $("#line2error").hide();
+                            $("#line2").show();
+                            $("#path894-3").show();
+                            $("#dummy2").hide();
+                            $.toast({
+                              heading: '<h3 class="text-white">Point 2 hitted!</h3>',
+                              text: 'Signal sent to Graco System.',
+                              position: 'mid-center',
+                              loaderBg:'#1e88e5',
+                              cssClass: "text-white",
+                              icon: 'success',
+                              hideAfter: 3000,
+                              stack: 1
+                            });
+                          }else{
+
+                            $("#line1error").show();
+                          !function($) {
+                              "use strict";
+                              var SweetAlert = function() {};
+                              SweetAlert.prototype.init = function() {
+                                swal({
+                                      title: "Missed Step 1",
+                                      text: "I will close in 2 seconds.",
+                                      type: "error",
+                                      timer: 2000,
+                                      showConfirmButton: false,
+                                  });
+
+                              },
+                              //init
+                              $.SweetAlert = new SweetAlert, $.SweetAlert.Constructor = SweetAlert
+                          }(window.jQuery),
+                          //initializing
+                          function($) {
+                              "use strict";
+                              $.SweetAlert.init()
+                          }(window.jQuery);
+                          }
+
+                    }
+                    else{
+                      $("#path894-3").hide();
+                      $("#dummy2").show();
+                    }
+
+                  if ((x_cord >= 28400) &&  (x_cord < 28500) && (y_cord >= 72800 ) && (y_cord <= 73400 )  ){
+                    if(check2 == true && check1 == true){
+                      check3 = true;
+                      $("#line3error").hide();
+                        $("#line3").show();
+                        $("#path894-8").show();
+                        $("#dummy3").hide();
+                        $.toast({
+                         heading: '<h3 class="text-white">Point 3 hitted!</h3>',
+                         text: 'Signal sent to Graco System.',
+                         position: 'mid-center',
+                        loaderBg:'#1e88e5',
+                         cssClass: "text-white",
+                         icon: 'success',
+                         hideAfter: 3000,
+                         stack: 1
+                       });
+                     }else{
+                       // $("#line2").style("stroke", "#ff00000");
+                         // $("#line3").show();
+                         // document.getElementById('line2').style.fill='#ff0000';
+                         $("#line2error").show();
+                         $("#line1error").show();
+                       !function($) {
+                           "use strict";
+                           var SweetAlert = function() {};
+                           SweetAlert.prototype.init = function() {
+                             swal({
+                                   title: "Missed Step 2",
+                                   text: "I will close in 2 seconds.",
+                                   type: "error",
+                                   timer: 2000,
+                                   showConfirmButton: false,
+                               });
+
+                           },
+                           //init
+                           $.SweetAlert = new SweetAlert, $.SweetAlert.Constructor = SweetAlert
+                       }(window.jQuery),
+                       //initializing
+                       function($) {
+                           "use strict";
+                           $.SweetAlert.init()
+                       }(window.jQuery);
+                     }
+
+                        }
+                        else{
+                          $("#path894-8").hide();
+                          $("#dummy3").show();
+                        }
+                        // else{
+                        //     $("#line3").hide();
+                        // }
+                        if ((x_cord >= 27800) &&  (x_cord <= 28190 ) && (y_cord >= 72700 ) && (y_cord <= 73400 )  ){
+                          if(check2 == true && check1 == true && check3 == true){
+                              check4 = true;
+                                $("#line4error").hide();
+                              $("#line4").show();
+                              $("#path894-9").show();
+                              $("#dummy4").hide();
+                              $.toast({
+                               heading: '<h3 class="text-white">Point 4 hitted!</h3>',
+                               text: 'Signal sent to Graco System.',
+                               position: 'mid-center',
+                              loaderBg:'#1e88e5',
+                               cssClass: "text-white",
+                               icon: 'success',
+                               hideAfter: 3000,
+                               stack: 1
+                             });
+                           }
+                             else{
+                               $("#line4error").show();
+                               $("#line3error").show();
+                               $("#line2error").show();
+                               $("#line1error").show();
+
+
+
+                               !function($) {
+                                   "use strict";
+                                   var SweetAlert = function() {};
+                                   SweetAlert.prototype.init = function() {
+                                     swal({
+                                           title: "Missed Step 3",
+                                           text: "I will close in 2 seconds.",
+                                           type: "error",
+                                           timer: 2000,
+                                           showConfirmButton: false,
+                                       });
+
+                                   },
+                                   //init
+                                   $.SweetAlert = new SweetAlert, $.SweetAlert.Constructor = SweetAlert
+                               }(window.jQuery),
+                               //initializing
+                               function($) {
+                                   "use strict";
+                                   $.SweetAlert.init()
+                               }(window.jQuery);
+                             }
+                              }
+                              else{
+                                $("#path894-9").hide();
+                                $("#dummy4").show();
+                              }
+                              if ((x_cord >= 27200) &&  (x_cord <= 27800) && (y_cord >= 72400 ) && (y_cord <= 72600 )  ){
+                                if(check2 == true && check1 == true && check3 == true && check4 == true){
+                                    check5 = true;
+                                    $("#line5error").hide();
+                                    $("#line5").show();
+                                    $("#path894-92").show();
+                                    $("#dummy5").hide();
+                                    $.toast({
+                                     heading: '<h3 class="text-white">Point 5 hitted!</h3>',
+                                     text: 'Signal sent to Graco System.',
+                                     position: 'mid-center',
+                                    loaderBg:'#1e88e5',
+                                     cssClass: "text-white",
+                                     icon: 'success',
+                                     hideAfter: 3000,
+                                     stack: 1
+                                   });
+                                 }
+                                   else{
+                                     $("#line5error").show();
+
+                                     $("#line4error").show();
+                                     $("#line3error").show();
+                                     $("#line2error").show();
+                                     $("#line1error").show();
+                                     !function($) {
+                                         "use strict";
+                                         var SweetAlert = function() {};
+                                         SweetAlert.prototype.init = function() {
+                                           swal({
+                                                 title: "Missed Step 4",
+                                                 text: "I will close in 2 seconds.",
+                                                 type: "error",
+                                                 timer: 2000,
+                                                 showConfirmButton: false,
+                                             });
+
+                                         },
+                                         //init
+                                         $.SweetAlert = new SweetAlert, $.SweetAlert.Constructor = SweetAlert
+                                     }(window.jQuery),
+                                     //initializing
+                                     function($) {
+                                         "use strict";
+                                         $.SweetAlert.init()
+                                     }(window.jQuery);
+                                   }
+
+                                    }
+                                    else{
+                                      $("#path894-92").hide();
+                                      $("#dummy5").show();
+                                    }
+                                    if ((x_cord >= 27300) &&  (x_cord <= 27580 ) && (y_cord >=  71750 ) && (y_cord <=  71950 )  )
+                                      {
+                                        if(check2 == true && check1 == true && check3 == true && check4 == true && check5 == true)
+                                          {
+
+                                            $("#path894-1").show();
+                                            $("#dummy6").hide();
+                                            $.toast({
+                                                heading: '<h3 class="text-white">Success</h3>',
+                                                text: 'Signal sent to Graco System.',
+                                                position: 'mid-center',
+                                                loaderBg:'#1e88e5',
+                                                cssClass: "info text-white",
+                                                icon: 'success',
+                                                hideAfter: 3000,
+                                                stack: 1
+                                              });
+                                              $("#line5").hide();
+                                              $("#line4").hide();
+                                              $("#line3").hide();
+                                              $("#line2").hide();
+                                              $("#line11").hide();
+
+                                              location.reload();
+                                            }
+                                        else{
+                                          $("#line5error").show();
+
+                                          $("#line4error").show();
+                                          $("#line3error").show();
+                                          $("#line2error").show();
+                                          $("#line1error").show();
+                                          !function($) {
+                                              "use strict";
+                                              var SweetAlert = function() {};
+                                              SweetAlert.prototype.init = function() {
+                                                swal({
+                                                      title: "Missed Step 5",
+                                                      text: "I will close in 2 seconds.",
+                                                      type: "error",
+                                                      timer: 2000,
+                                                      showConfirmButton: false,
+                                                  });
+
+                                              },
+                                              //init
+                                              $.SweetAlert = new SweetAlert, $.SweetAlert.Constructor = SweetAlert
+                                          }(window.jQuery),
+                                          //initializing
+                                          function($) {
+                                              "use strict";
+                                              $.SweetAlert.init()
+                                          }(window.jQuery);
+                                            }
+                                      }
+                                    else
+                                     {
+                                        $("#path894-1").hide();
+                                        $("#dummy6").show();
+                                      }
+
+
+
+
+               }
+           });
+      }
+
+      $(document).ready(function(){
+         auto_load();
+      });
+
+      // setInterval(auto_load,100);
+
+
+
+
+
+    </script>
+
+
+
+  {% endblock %}

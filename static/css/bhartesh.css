@@ -1,0 +1,516 @@
+.row {
+    margin: 0
+}
+span#time {
+font-weight: bold;
+}
+.con_range {
+position: absolute;
+left: 15px;
+top: 1px;
+color: #fff;
+font-size: 18px;
+font-weight: bold;
+}
+
+.flot-base {
+    direction: ltr;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    width: 100%!important;
+    height: 172%!important;
+}
+
+a.vie_all_data {
+    position: absolute;
+    right: 0px;
+    background: red;
+    color: #fff !important;
+    padding: 5px 17px;
+    font-weight: bold;
+    top:0
+}
+
+.start_rotate {
+    transform: matrix(-0.125, 0, 0, 0.125, -23.0307, -0.049984) rotate(90deg) translateY(141px) translateX(-141px);
+}
+
+.start_rotate path#path1533 {
+    fill: #ec4545 !important;
+}
+
+.start_rotate path#path1535 {
+    fill: #ec4545 !important;
+}
+
+.start_rota {
+    fill: #b71111 !important
+}
+/*g#g1537 {
+transform: matrix(-0.125, 0, 0, 0.125, -23.0307, -0.049984) rotate(90deg) translateY(141px) translateX(-141px);
+}*/
+
+.valves {
+    width: 35%;
+    position: absolute;
+    top: -134px;
+    left: 0;
+}
+
+h6#valve_staus {
+    font-size: 80px;
+margin: 75px 0;
+left: 40px;
+position: relative;
+}
+
+.danger_alkalinity {
+    background: red !Important;
+    animation: alkalinity 200ms infinite alternate;
+}
+
+@keyframes alkalinity {
+    0% {
+        box-shadow: 0px 0px 15px 0px rgba(255, 0, 0, 1);
+    }
+    25% {
+        box-shadow: 0px 0px 50px 0px rgba(255, 0, 0, 1);
+    }
+    50% {
+        box-shadow: 0px 0px 15px 0px rgba(255, 0, 0, 1);
+    }
+    100% {
+        box-shadow: 0px 0px 50px 0px rgba(255, 0, 0, 1);
+    }
+}
+
+center.col-md-4 {
+    padding: 0 0 20px 0;
+    border: 5px solid #fff;
+    background: #16bb16;
+    border-radius: 20px;
+}
+
+.display-3 {
+    background: #16bb16;
+    font-weight: bold;
+    line-height: 1.2;
+    font-size: 10em;
+    display: inherit;
+    color: #fff;
+    margin: 0;
+    padding-top: 5px;
+}
+
+h6.text-mut {
+    font-size: 29px;
+    color: #000;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.detail_card.row button {
+    background: #000 !important;
+    border: none !important;
+    padding: 10px 21px !important;
+    position: absolute;
+    top: -8px;
+    right: 25px;
+}
+
+.nav-item h3 {
+    text-align: center;
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 auto !important;
+    transform: unset !important;
+    top: 20px !important;
+}
+
+.container-fluid {
+    padding-bottom: 0;
+}
+
+.page-wrapper {
+    padding-bottom: 0;
+}
+
+ #valve_staus.red.green {
+    font-size: 50px;
+    color: green;
+    margin: 70px 0px;
+}
+
+h6#analyzer_select.normal {
+    font-size: 20px;
+    color: #fff;
+    position: absolute;
+    right: 4%;
+}
+
+h6#analyzer_select.red {
+    font-size: 20px;
+    color: red;
+    position: absolute;
+    right: 4%;
+}
+
+h6#analyzer_status.normal {
+    font-size: 20px;
+    color: white;
+    position: absolute;
+    right: 4%;
+    margin: 35px 0px;
+}
+
+h6#analyzer_status.red {
+    font-size: 20px;
+    color: red;
+    position: absolute;
+    right: 4%;
+    margin: 35px 0px;
+}
+
+.alk_alarm_off {
+    display: none;
+}
+
+@media only screen and (min-width:768px) and (max-width:1279px) {
+    .display-3 {
+font-size: 3em;
+}
+small#mg_l { 
+width: 8%;
+font-size: 20px;
+}
+small#mg_ml { 
+width: 8%;
+font-size: 20px;
+}
+.nav-item h3 {
+width: 43% !important;
+font-size: 19px;
+font-weight: bold;
+}
+.container-fluid {
+padding: 0 0px 25px 0px;
+}
+h6.text-mut.col-md-6 {
+font-size: 15px;
+margin: 12px 0;
+flex: 0 0 70%;
+max-width: 70%;
+text-align: left;
+}
+
+a.col-md-6 {
+flex: 0 0 30%;
+max-width: 30%;
+}
+h6#valve_staus {
+font-size: 30px;
+margin: 19px 0;
+}
+.valves {
+width: 40%;
+top: -195px;
+}
+button {
+padding: 5px 10px !important;
+top: 4px;
+right: 10px;
+}
+}
+
+@media only screen and (min-width:768px) and (max-width:880px) {
+    h6.text-mut.col-md-6 {
+        font-size: 12px;
+    }
+    button {
+        font-size: 12px !important;
+    }
+}
+
+@media only screen and (min-width:960px) and (max-width:1279px) {
+    .valves {
+        width: 28%;
+        top: -197px;
+    }
+}
+
+@media only screen and (min-width:1280px) and (max-width:1439px) {
+    .display-3 {
+        font-size: 6em;
+        padding-top:15px;
+    }
+    h6.text-mut {
+        font-size: 15px;
+    }
+    .valves {
+        top: -175px;
+    }
+    h6#valve_staus {
+        font-size: 47px;
+        margin: 45px 0;
+    }
+    h5.dan-red {
+        font-size: 24px !important;
+        padding:80px 0 33px 0 !important;
+    }
+}
+
+@media only screen and (min-width:1440px) and (max-width:1550px) {
+    .display-3 {
+font-size:7em;
+padding-top:15px;
+}
+h5.dan-red {
+    font-size: 24px !important;
+    padding:80px 0 40px 0 !important;
+}
+h6.text-mut {
+font-size: 18px;
+}
+.valves {
+top: -166px;
+}
+h6#valve_staus {
+font-size: 50px;
+margin: 48px 0;
+}
+}
+
+@media only screen and (min-width:1551px) and (max-width:1700px) {
+    .display-3 {
+font-size: 7.5em;
+padding-top:15px;
+}
+h6.text-mut {
+font-size: 18px;
+}
+.valves {
+top: -160px;
+}
+h6#valve_staus {
+font-size: 70px;
+margin: 50px 0;
+}
+}
+
+@media only screen and (min-width:1701px) and (max-width:1862px) {
+    .display-3 {
+font-size: 8em;
+padding-top:15px;
+}
+.valves {
+width: 36%;
+top: -155px;
+}
+h6#valve_staus {
+font-size: 60px;
+margin: 50px 0;
+}
+}
+
+@media only screen and (min-width:1863px) and (max-width:1891px) {
+    .display-3 {
+font-size: 9em;
+padding-top:15px;
+}
+.valves {
+width: 36%;
+top: -145px;
+}
+h6#valve_staus {
+font-size: 75px;
+margin: 50px 0;
+}
+}
+
+@media only screen and (min-width:2001px) and (max-width:2400px) {
+    .valves {
+width: 37%;
+top: -137px;
+}
+}
+
+@media only screen and (min-width:2401px) and (max-width:3000px) {
+    .valves {
+width: 40%;
+top: -80px;
+}
+}
+
+@media only screen and (max-width:767px) {
+    .nav-item h3 {
+font-size: 15px;
+left: 30px !important;
+}
+a.hello {
+ position: unset;
+padding: 3px 8px;
+margin: 10px auto;
+
+}
+.display-3 {
+font-size: 4em;
+}
+h6.text-mut.col-md-6 {
+position: absolute;
+left: -65px;
+top: 68px;
+font-size:15px
+}
+.unclp {
+position: fixed !important;
+width: 190px !important;
+left: -75px !important;
+bottom: 35px !important;
+}
+a.vie_all_data {
+position: unset;
+background: red;
+color: #fff !important;
+padding: 1px 5px;
+font-weight: bold;
+font-size: 14px;
+margin: 0 auto;
+}
+h6#valve_staus {
+font-size: 30px;
+margin: 25px 0;
+}
+.card h3 {
+font-size: 14px;
+}
+.valves {
+width: 28%;  
+top: -213px;
+}
+a.col-md-6 {
+position: absolute;
+right: -18px;
+top: 76px;
+}
+button.btn.btn-success {
+padding: 2px 5px !important;
+}
+body.fix-header.fix-sidebar.card-no-border.mini-sidebar.show-sidebar .unclp{
+display:none
+}
+}
+.stick-pos-ribbon {
+    position: relative!important;
+    z-index: 0 !important;
+    top: -28px !important;
+    left: -15px !important;
+}
+.nav-item h3 {
+text-align: center;
+width: 100% !important;
+left: 0 !important;
+right: 0 !important;
+margin: 0 auto !important;
+transform: unset !important;
+top: 20px !important;
+z-index: -1 !important;
+}
+.stick-pos {
+    position: relative!important;
+    z-index: 0 !important;
+}
+
+.dt_subtitle {
+    width: 40%;
+    padding-left: 15px;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.dt_date_range {
+    width: 60%;
+    text-align: end;
+    padding-right: 15px;
+    margin: 0;
+    display: inline-flex;
+}
+
+.dt_date_range_label {
+    text-align: start;
+    width: 18%;
+    margin-top: 8px;
+}
+input.bn-sbt {
+background: #00BCD4;
+color: #fff;
+padding: 8px 38px !important;
+text-transform: uppercase;
+font-weight: bold;
+}
+form {
+    background: #2f9ead;
+padding: 20px 11px;
+box-shadow: 18px 17px 56px -25px #0000;
+border-radius: 5px;
+position: absolute;
+right:20px
+}
+
+form.left_top.form-inline input {
+padding: 7px 10px;
+margin: 0 7px;
+border: none;
+border-radius: 3px;
+cursor:pointer
+}
+.card {
+padding: 20px;
+}
+h4.card-title {
+color: #000;
+font-weight: bold;
+font-size: 24px;
+}
+button.dt-button:hover {
+background: black !important;
+}
+.alk_alarm_off {
+    display: none;
+}
+@media only screen and (min-width:768px) and (max-width:1279px){
+form{
+    position:unset;
+}
+form.left_top.form-inline input {
+width: 100%;
+margin: 5px 0;
+padding: 18px !important;
+}
+}
+@media only screen and (min-width:1280px) and (max-width:1600px){
+form {
+right: 20px;
+width: 57%;
+top: 20px;
+}
+form.left_top.form-inline input {
+width: 31%;
+}
+}
+h3.card-title {
+    color: #000;
+    font-weight: bold;
+}
+h3.box-title.m-t-40 {
+    color: #000;
+    font-weight: bold;
+}
+h5.dan-red {
+    padding: 95px 0 64px 0;
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    display: none;
+}

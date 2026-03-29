@@ -1,0 +1,293 @@
+{% extends "base.html"%}
+{% load static %}
+{% block body_block %}
+
+<link rel="stylesheet" href="{% static "scada_css/pump_css/vib.css" %}"/>
+<!-- <script src="{% static "js/paper.js"%}"></script> -->
+<!-- <script src="{%static "vendor/jquery/jquery.min.js"%}"></script> -->
+
+<script src="{% static "vendor/flowchart/dist/flowsvg.js"%}"></script>
+<!-- <script src="{% static "vendor/flowchart/dist/flowsvg.min.js"%}"></script> -->
+<script src="{% static "vendor/flowchart/dist/svg.js"%}"></script>
+<!-- <script src="{% static "vendor/flowchart/dist/jquery.scrollTo.min.js"%}"></script> -->
+
+
+<style>
+a:hover {
+    text-decoration:underline;
+}
+#SvgjsSvg1000{
+  width: 100%;
+  height:458px;
+}
+</style>
+<div class="row page-titles">
+<a class="btn btn-info"href="#">Back to PUT-211</a>
+</div>
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title text-center">Vibration Troubleshoot Guide Step by Step
+              <a href="/static/manuals/detail.pdf" target="_blank"> Click here</a> For Detailed Manual
+            </h4>
+            <div id="drawing" style="margin:10px auto; width:100%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<script>
+///////////////////// start flow chart ////////////////////////////////////////////////////////////
+    flowSVG.draw(SVG('drawing'));
+    flowSVG.config({
+        interactive: true,
+        showButtons: false,
+        connectorLength: 60,
+        scrollto: true
+    });
+    flowSVG.shapes(
+        [
+            {
+			label: 'knowPolicy',
+			type: 'decision',
+			text: [
+				'Check Belt Condition ',
+                'for if loosen/',
+                'wears out?'
+			],
+			yes: 'beltreplace',
+			no: 'couPling'
+		},
+    {
+        label: 'beltreplace',
+        type: 'finish',
+        text: [
+            'For Tightening of Belt',
+            'Please follow this Manual'
+        ],
+        links: [
+            {
+                text: 'Click Here For Manuals',
+                url: "/static/manuals/vbelt.pdf",
+                target: '_blank'
+
+            }],
+
+
+
+        tip: {title: 'Note',
+        text:
+        [
+            'PLease Inform others',
+            'before repairing',
+            'or replacing the Belt',
+
+            'to comply.'
+        ]}
+    },
+    {
+			label: 'couPling',
+			type: 'decision',
+			text: [
+                'Check for Coupling',
+                'and its tightness',
+                'for Manuals click on Yes',
+                'else click on No',
+            ],
+            yes: 'couplereplace',
+			no: 'MountingBase'
+		},
+    {
+        label: 'couplereplace',
+        type: 'finish',
+        text: [
+            'For Tightening of Coupling',
+            'Please follow this Manual'
+        ],
+        links: [
+            {
+                text: 'Click Here For Manuals',
+                url: '/static/manuals/coupling.pdf',
+                target: '_blank'
+
+            }],
+
+
+
+        tip: {title: 'Note',
+        text:
+        [
+            'PLease Inform others',
+            'before repairing',
+            'or replacing the Belt',
+
+            'to comply.'
+        ]}
+    },
+    {
+			label: 'MountingBase',
+			type: 'decision',
+			text: [
+                'Check Mounting Base ',
+                '& Bolts for its tightness',
+                'for Manuals click on Yes',
+                'else click on No',
+            ],
+            yes: 'basereplace',
+			no: 'bearing'
+		},
+    {
+        label: 'basereplace',
+        type: 'finish',
+        text: [
+            'For Tightening of ',
+             'Mounting Base & Bolts',
+            ' Please follow this Manual'
+        ],
+        links: [
+            {
+                text: 'Click Here For Manuals',
+                url: '/static/manuals/base.pdf',
+                target: '_blank'
+
+            }],
+
+
+
+        tip: {title: 'Note',
+        text:
+        [
+            'PLease Inform others',
+            'before repairing',
+            'or replacing the Belt',
+
+            'to comply.'
+        ]}
+    },
+    {
+      label: 'bearing',
+      type: 'decision',
+      text: [
+                'Check for Bearing',
+                'and its repair',
+                'for Manuals click on Yes',
+                'else click on No',
+            ],
+            yes: 'bearingreplace',
+      no: 'service'
+    },
+    {
+        label: 'bearingreplace',
+        type: 'finish',
+        text: [
+            'For Repair of Bearing',
+            'Please follow this Manual'
+        ],
+        links: [
+            {
+                text: 'Click Here For Manuals',
+                url: '/static/manuals/bearing.pdf',
+                target: '_blank'
+
+            }],
+
+
+
+        tip: {title: 'Note',
+        text:
+        [
+            'PLease Inform others',
+            'before repairing',
+            'or replacing the Belt',
+
+            'to comply.'
+        ]}
+    },
+
+    {
+      label: 'service',
+      type: 'decision',
+      text: [
+                'Call for Service',
+                'centre for its repair',
+                'for Contacts click on Yes',
+                'else click on No',
+            ],
+            yes: 'contacts',
+      no: 'sv'
+    },
+
+    {
+        label: 'contacts',
+        type: 'finish',
+        text: [
+            'Click Below',
+            'For Contact Lists'
+        ],
+        links: [
+            {
+                text: 'Click Here For Contacts',
+                url: '/static/manuals/contact.pdf',
+                target: '_blank'
+
+            }],
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ]);
+</script>
+
+
+
+
+
+
+
+
+    <!-- JavaScript files-->
+    {# <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script> #}
+    <script src="{%static "vendor/jquery/jquery.min.js"%}"></script>
+    <script src="{% static "vendor/popper.js/umd/popper.min.js"%}"> </script>
+    <script src="{% static "vendor/bootstrap/js/bootstrap.min.js"%}"></script>
+    <script src="{% static "js/grasp_mobile_progress_circle-1.0.0.min.js"%}"></script>
+    <script src="{% static "vendor/jquery.cookie/jquery.cookie.js"%}"> </script>
+    <script src="{%static "vendor/chart.js/Chart.min.js"%}"></script>
+    <script src="{% static "vendor/jquery-validation/jquery.validate.min.js"%}"></script>
+    <script src="{% static "vendor/hullaballo/js/hullabaloo.js"%}"></script>
+
+
+
+
+    <script src="{%static "vendor/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"%}"></script>
+    <script src="{% static "js/charts-home.js"%}"></script>
+    <script src="{% static "js/paper.js"%}"></script>
+    <script src="{% static "js/equipchart.js"%}"></script>
+    <script src="{% static "js/slider.js"%}"></script>
+    {# <script src="{% static "js/highchart.js"%}"></script> #}
+    <script src="{% static "js/datarefreshfan.js"%}"></script>
+    <!-- Main File-->
+    <script src="{% static "js/front.js"%}"></script>
+
+
+
+
+
+
+
+  {% endblock %}

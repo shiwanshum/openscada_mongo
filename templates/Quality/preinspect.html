@@ -1,0 +1,553 @@
+
+
+{% extends "base.html"%}
+{% load static %}
+{% block body_block %}
+<style>
+body{
+  overflow: hidden;
+}
+.card{
+  display: none;
+}
+  </style>
+
+<div class="row page-titles" style="height:50px !important;">
+
+  <div class="col-md-2" style="align:center;" >Inspection Stage 1 </div>
+  </div>
+
+
+
+  
+<div class="row">
+  <div class="col-lg-4 ">
+    
+    <div class="" style="margin-bottom: 5px;">
+      <div class="card-body">
+
+      <select id="tab_id" class="select_mat">
+        {% for vin in vin_no %}
+
+        <option  id="{{vin.id}}" value="opt_{{vin.id}}" class="nav-link"  onclick="load_body('{{vin.vinno}}')">{{vin.vinno}}</option>
+
+        {% endfor %}
+    </select>
+    
+      <button  class="trigger"  value="opt_1_next" type="button" class="btn btn-rounded btn-block btn-info m-t-10" name="1" >Click Here to Load Parts</button>
+      
+       <!-- <button  id="clear" type="button" class="btn btn-rounded btn-block btn-info m-t-10" name="button">Click Here to Clear</button> -->
+      </div>
+    </div>
+
+
+{% for vin in vin_no %}
+        <input type="hidden" class="val_id" value="{{vin.id}}" >
+  <div class="card" id="opt_{{vin.id}}">
+    <div class="card-title text-center">
+      Recorded Data
+    </div>
+    <div class="card-body">
+        <img id="modelimg" src="{{vin.model.model_photo.url}}" style= "width: 100%; height: 250px;" alt="No VIN NO. SELECTED YET">
+       <h4 style="font-size: 25px !important;"> VIN NO: <span id="vinno" >{{vin.vinno}} -- Model: <span id="model" >{{vin.model}}
+          </span> </h4>
+      <div class="row">
+         <div class="form-group col-md-4 ">
+            <label>Model</label>
+            <input id="model" type="text" class="form-control" value="{{vin.model}}"  disabled></div>
+
+            <div class="form-group col-md-4 ">
+                <label>Color</label>
+                <input id="color" type="text" class="form-control"  value="{{vin.color}}" disabled> </div>
+                <div class="form-group col-md-4 ">
+                  <label>PT Zone 1 Temp</label>
+                  <input id="ptzone1" type="text" class="form-control" value="{{vin.ptzone1temp}}" disabled><span style="margin-left:-20px;">°C</span></div>
+                  
+          </div>
+
+        <div class="row">
+
+         
+              <div class="form-group col-md-4 ">
+                  <label>PT Zone 2 Temp</label>
+                  <input id="ptzone2" type="text" class="form-control" value="{{vin.ptzone2temp}}" disabled><span style="margin-left:-20px;">°C</span></div>
+                  <div class="form-group col-md-4 ">
+                    <label>Dry Oven In Temp</label>
+                    <input id="drytempin" type="text" class="form-control" value="{{vin.dryofftempin}}" disabled><span style="margin-left:-20px;">°C</span></div>
+                    <div class="form-group col-md-4">
+                      <label>Dry Oven Out Temp</label>
+                      <input id="drytempout" type="text" class="form-control" value="{{vin.dryofftempout}}" disabled><span style="margin-left:-20px;">°C</span></div>
+        </div>
+
+        <div class="row">
+          <div class="form-group col-md-3">
+              <label>Booth In Temp</label>
+              <input id="boothtempin" type="text" class="form-control" value="{{vin.paintboothtempin}}" disabled><span style="margin-left:-20px;">°C</span></div>
+          <div class="form-group col-md-3 ">
+              <label>Booth Out Temp</label>
+              <input id="boothtempout" type="text" class="form-control"  value="{{vin.paintboothtempout}}" disabled><span style="margin-left:-20px;">°C</span></div>
+              <div class="form-group col-md-3 ">
+                <label>Booth In Humidity</label>
+                <input id="boothhumidin" type="text" class="form-control" value="{{vin.paintboothhumidityin}}" disabled><span style="margin-left:-20px;">%</span></div>
+                <div class="form-group col-md-3 ">
+                  <label>Booth Out Humidity</label>
+                  <input id="boothhumidout" type="text" class="form-control" value="{{vin.paintboothhumidityout}}" disabled><span style="margin-left:-20px;">%</span></div>
+        </div>
+
+        <div class="row">
+       
+        
+
+        </div>
+
+    <!-- </div> -->
+
+    </div>
+    
+  </div>
+  {% endfor %}
+
+</div>
+
+
+
+<div class="col-lg-8 col-md-12 col-sm-12 ">
+  <div class="row">
+      {% for body in model_parts %}
+       <div class="right_div card" id="opt_{{body.model_id}}_next" style="display: none" >
+          <h3>Parts details of <b>{{body.model_id__model_name}}</b> model</h3>
+            
+            <img id="modelimg" src="{{body.parts_photo.url}}" style= "width: 100%; height: 250px;" alt="Parts Image">
+            <h4 style="font-size: 25px !important; animation: flash 1.5s;animation-iteration-count: infinite;" >Part Name: <span id="vinno" >{{body.parts_name}}</span> </h4>
+            
+          
+        </div>
+      {% endfor %}
+        </div>
+
+
+    <div class="modal fade" id="myModal">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+          <!-- Modal Header -->
+          <div class="modal-header">
+            <h4 class="modal-title text-center">Select Defect Reasons</h4>
+            <button type="button" class="close" data-dismiss="modal">&times;</button>
+          </div>
+
+          <!-- Modal body -->
+          <form method="post" action=".">
+            {% csrf_token %}
+          <div class="modal-body">
+            <!-- <div class="table-responsive m-t-40"> -->
+                <table id="example" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                    <thead class="topbar" style="color:#fff;position:relative!important;">
+                        <tr>
+                            <th>Defect Reasons</th>
+                            <th>Select</th>
+
+                          </tr>
+                        </thead>
+                      </table>
+                    <!-- </div> -->
+                  </div>
+
+</div></div>
+
+
+
+
+
+
+          <br>
+          <!-- Modal footer -->
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary btn-block modalsubmit" data-dismiss="modal">
+               Submit Observation
+            </button>
+            <button type="button"   class="btn btn-secondary modalclose" data-dismiss="modal">Close</button>
+          </div>
+        </form>
+        </div>
+      </div>
+    </div>
+
+  {% endblock %}
+  {% block script_block %}
+    <script src="/static/oscda/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+
+    <script type="text/javascript">
+
+    $('.modalclose').click(function () {
+      console.log("Empty");
+        $("#example").DataTable().clear();
+
+    });
+
+function load_body(v_no){
+
+  $.ajax({
+    url: "/preinspect/",
+    method: "POST",
+    data: {"vin_no": v_no},
+    success:function (data){
+      console.log(data);
+    }
+  });
+}
+    </script>
+  <!-- <script type="text/javascript">
+    var trigger = 0;
+var el = document.getElementById('seconds-counter');
+function incrementSeconds() {
+    trigger += 1;
+
+    if (trigger  <= 7){
+      vinno = "TSS-001"
+        $("#vinno").html(vinno);
+        load = true;
+        document.getElementById('partsdata').innerHTML = "";
+        get_data();
+
+      }
+      if ((trigger >= 8) &&  (trigger <= 9 )){
+
+          load = false;
+
+        }
+
+    if ((trigger >= 10) &&  (trigger <= 17 ) ){
+      vinno = "TSS-002"
+        $("#vinno").html(vinno);
+        load = true;
+        document.getElementById('partsdata').innerHTML = "";
+        get_data();
+        }
+    if ((trigger >= 18) &&  (trigger <= 19 )){
+
+        load = false;
+
+      }
+
+
+    if ((trigger >= 20) &&  (trigger <= 27 ) ){
+      vinno = "TSS-003"
+        $("#vinno").html(vinno);
+        load = true;
+        document.getElementById('partsdata').innerHTML = "";
+        get_data();
+          }
+          if ((trigger >= 28) &&  (trigger <= 29 )){
+
+              load = false;
+
+            }
+
+    if ((trigger >= 30) &&  (trigger <= 37 ) ){
+      vinno = "TSS-003"
+        $("#vinno").html(vinno);
+        load = true;
+        document.getElementById('partsdata').innerHTML = "";
+        get_data();
+
+      }
+      if ((trigger >= 38) &&  (trigger <= 39 )){
+
+          load = false;
+
+        }
+
+    if ((trigger >= 40) &&  (trigger <= 48 ) ){
+      vinno = "TSS-004"
+        $("#vinno").html(vinno);
+        load = true;
+        document.getElementById('partsdata').innerHTML = "";
+        get_data();
+        }
+        if ((trigger >= 48) &&  (trigger <= 49 )){
+
+            load = false;
+
+          }
+    if ((trigger >= 50) &&  (trigger <= 59 ) ){
+      vinno = "TSS-004"
+        $("#vinno").html(vinno);
+        load = true;
+        document.getElementById('partsdata').innerHTML = "";
+        get_data();
+        }
+    if ((trigger >= 60)){
+
+        trigger = 0;
+
+      }
+
+}
+
+
+  // var vinno = document.getElementById('vinno').innerHTML;
+  // seconds += 1;
+
+  var timeleft = 10;
+  var trigger
+  var vinno
+  var load = false;
+
+
+
+  setInterval(incrementSeconds,1000);
+
+  </script> -->
+  <!-- <script type="text/javascript">
+
+function get_data() {
+  var vinno = document.getElementById('vinno').innerHTML;
+  var model = document.getElementById('model').value;
+
+  $.ajax({
+
+     type: "POST",
+      url: "/inspection1/",
+      passive: true,
+      data: {'vinno': vinno , 'model':model},
+      async: true,
+      success:function (response) {
+
+          // vinno1 = response[0].vinno
+          // part = response.parts[0].parts_name
+          model = response.data[0].model
+          color = response.data[0].color
+          var ptzone1temp = response.data[0].ptzone1temp
+          var ptzone2temp = response.data[0].ptzone2temp
+          var ptzone3temp = response.data[0].ptzone3temp
+          var ptzone4temp = response.data[0].ptzone4temp
+          var ptzone5temp = response.data[0].ptzone5temp
+          var dryofftempin = response.data[0].dryofftempin
+          var dryofftempout = response.data[0].dryofftempout
+          var paintboothtempin = response.data[0].paintboothtempin
+          var paintboothtempout = response.data[0].paintboothtempout
+          var paintboothhumidityin = response.data[0].paintboothhumidityin
+          var paintboothhumidityout = response.data[0].paintboothhumidityout
+         // document.getElementById("vinnoform").value = vinno1;
+         document.getElementById("model").value = model;
+         document.getElementById("color").value = color;
+         document.getElementById("ptzone1").value = ptzone1temp;
+         document.getElementById("ptzone2").value = ptzone2temp;
+         // document.getElementById("ptzone3").value = ptzone3temp;
+         document.getElementById("drytempin").value = dryofftempin;
+         document.getElementById("drytempout").value = dryofftempout;
+         document.getElementById("boothtempin").value = paintboothtempin;
+         document.getElementById("boothtempout").value = paintboothtempout;
+         document.getElementById("boothhumidin").value = paintboothhumidityin;
+         document.getElementById("boothhumidout").value = paintboothhumidityout;
+         for (var i = 0; i < response.parts.length; i++) {
+           part_cat = response.parts[i].parts_name;
+           // console.log(part_cat);
+           // array[i]
+         var div = document.createElement("div");
+           // div.style.width = "100px";
+           // div.style.height = "100px";
+           // div.style.background = "red";
+           // div.style.color = "white";
+           div.classList.add("col-lg-2");
+
+
+           div.innerHTML = '<div id="created" class="card" style="height:271px !important;" > <img  src="'+ response.parts[i].image +'"  alt="" style= "width: 100%; height: 140px;"> <div  class="card-body"> <h6 id="part_name_data"> '+ response.parts[i].parts_name +' </h6> <button id="'+ response.parts[i].parts_name  +'" onclick="partsreason('+ response.parts[i].id +')" type="button" class="btn btn-rounded btn-block btn-info m-t-10"  data-toggle="modal" data-target="#myModal">Click here</button> </div> </div>';
+           $('#part_name_data').innerHTML = response.parts[i].parts_name;
+          document.getElementById("partsdata").appendChild(div);
+          // console.log(div);
+          // $('#partsdata').append('<div class="col-lg-2 col-md-6 col-sm-6 "><div class="card"> <img  src="/static/quality/img/bonet.png"  alt="" style= "width: 100%; height: 140px;"> <div id="parts_name_data" class="card-body">  </div>  </div> </div>');
+          // $('#parts_name_data').innerHTML = response.parts[i].parts_name;
+            }
+
+
+
+
+
+
+         if (vinno == "TSS-001"){
+           document.getElementById("modelimg").src = "/media/quality/model_imgs/tesla.jpg";
+
+         }
+         else if (vinno == "TSS-002"){
+           document.getElementById("modelimg").src = "/media/quality/model_imgs/tesla.jpg";
+
+         }
+         else if (vinno == "TSS-003"){
+           document.getElementById("modelimg").src = "/media/quality/model_imgs/Mahindra-Marazzo-Gallery-thumb-02.jpg";
+
+         }
+         else if (vinno == "TSS-004"){
+           document.getElementById("modelimg").src = "/media/quality/model_imgs/gallery-img-01.jpg";   }
+
+
+
+
+       }
+
+
+     });
+}
+
+
+  $('#trigger').click(function () {
+    get_data();
+  });
+ </script> -->
+
+  <script type="text/javascript">
+
+  function partsreason(name) {
+    var butid = name;
+
+    $.ajax({
+
+       type: "POST",
+        url: "/partsreason/",
+        passive: true,
+        data: {'butid': butid },
+        async: true,
+        success:function (response) {
+          // var data_log = response.data.reason_name;
+
+          console.log(" id is : " + response.data[0].reason_id);
+
+          var table = $('#example').DataTable( {
+            searching: false,
+            retrieve: true,
+            destroy: true,
+
+            "displayLength": 6,
+            ordering: false,
+
+          });
+          for (var i = 0; i < response.data.length; i++) {
+            table.row.add([response.data[i].reason_name,'<input type="checkbox" id="'+ response.data[i].reason_id +'" value="'+ response.data[i].reason_name +'"><label for="'+ response.data[i].reason_id +'">Check Here</label>' ]);
+            table.draw();
+          }
+
+        }
+
+
+
+
+
+
+
+      });
+    }
+
+    </script>
+
+    <script type="text/javascript">
+
+
+
+
+
+    $('.modalsubmit').click(function () {
+          $.ajax({
+
+         type: "POST",
+          url: "/preinspect/",
+          passive: true,
+          data: {'butid': "Hello" },
+          async: true,
+          success:function (response) {
+
+          }
+
+        });
+
+
+
+    })
+
+    </script>
+
+<script>
+// $('#tab_id').change(function() {
+
+//   var id = $(this).val()
+//   console.log("Vin no" , id);
+  
+//   var data = {
+//     "csrfmiddlewaretoken" : "{{ csrf_token }}",
+//       "vin_no": id
+//   }
+
+//   $.ajax({
+
+// type: "POST",
+// url: "/api/inspection/inspect_new_model/",
+// // passive: true,
+// data: data,
+// // async: true,
+// success:function (response) {
+// console.log(response);
+// }
+
+
+
+// });
+
+
+// });
+
+
+$('#tab_id').change(function(){
+  var ids = $(this).children(":selected").attr("id");
+  $('.right_div').hide();
+
+    var myID = $(this).val();
+    $('.card').each(function(){
+        myID === $(this).attr('id') ? $(this).show() : $(this).hide();
+        $(".trigger").attr("value", ""+myID+"_next")
+        $(".trigger").attr("name", ids)
+                
+    });
+});
+
+$(".trigger").click(function(){
+var by_name = $(this).attr("name")
+ $.ajax({
+
+          type: "POST",
+          url: "/preinspect/",
+          data: {
+            "val_id": by_name 
+          },
+          success:function (data) {
+            console.log(data)
+          
+          }
+
+        });
+  var parts = $(this).val();
+  $('.right_div').each(function(){
+        parts === $(this).attr('id') ? $(this).show() : $(this).hide();
+                
+    });
+
+});
+
+
+// $('.tab_id').change(function(){
+//     var myID = $(this).val();
+//     $('.partsdata').each(function(){
+//         myID === $(this).attr('id') ? $(this).show() : $(this).hide();
+//         $("#trigger").attr("id", myID)
+//     });
+// });
+
+$('#opt_1').show()
+
+
+</script>
+
+
+
+
+
+  {% endblock %}
